@@ -1,0 +1,7 @@
+F:\outdll\NSP.Robin.WebApi.dll
+F:\outdll\NSP.Robin.WebApi.pdb
+F:\南山婆\NSP.Robin.WebApi\NSP.Robin.WebApi\obj\Debug\NSP.Robin.WebApi.csproj.AssemblyReference.cache
+F:\南山婆\NSP.Robin.WebApi\NSP.Robin.WebApi\obj\Debug\NSP.Robin.WebApi.csproj.CoreCompileInputs.cache
+F:\南山婆\NSP.Robin.WebApi\NSP.Robin.WebApi\obj\Debug\NSP.Robi.BDF97D41.Up2Date
+F:\南山婆\NSP.Robin.WebApi\NSP.Robin.WebApi\obj\Debug\NSP.Robin.WebApi.dll
+F:\南山婆\NSP.Robin.WebApi\NSP.Robin.WebApi\obj\Debug\NSP.Robin.WebApi.pdb
