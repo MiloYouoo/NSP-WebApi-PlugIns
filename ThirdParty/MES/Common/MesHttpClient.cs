@@ -53,19 +53,40 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Common
 
         public MesApiResponse PostWithAccessToken(string apiUrl, string jsonBody, string failurePrefix)
         {
+            return PostWithAccessToken(apiUrl, jsonBody, failurePrefix, includePayloadInError: false);
+        }
+
+        public MesApiResponse PostWithAccessToken(
+            string apiUrl,
+            string jsonBody,
+            string failurePrefix,
+            bool includePayloadInError)
+        {
             string token = GetAccessToken();
             string url = apiUrl + "?access_token=" + Uri.EscapeDataString(token);
             string responseText = PostJson(url, jsonBody);
             var response = JsonConvert.DeserializeObject<MesApiResponse>(responseText);
             if (response == null)
             {
-                throw new InvalidOperationException(failurePrefix + "，返回无法解析：" + responseText);
+                string message = failurePrefix + "，返回无法解析：" + responseText;
+                if (includePayloadInError)
+                {
+                    message += "；请求JSON：" + (jsonBody ?? string.Empty);
+                }
+
+                throw new InvalidOperationException(message);
             }
 
             if (response.Code != 200)
             {
-                throw new InvalidOperationException(
-                    failurePrefix + "：" + (response.Message ?? responseText));
+                string message = failurePrefix + "：" + (response.Message ?? responseText);
+                if (includePayloadInError)
+                {
+                    message += "；请求JSON：" + (jsonBody ?? string.Empty);
+                    message += "；MES返回：" + responseText;
+                }
+
+                throw new InvalidOperationException(message);
             }
 
             return response;

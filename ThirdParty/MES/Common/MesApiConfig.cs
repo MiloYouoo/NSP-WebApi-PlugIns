@@ -13,5 +13,11 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Common
 
         /// <summary>提前多少秒刷新 Token，避免临界过期。</summary>
         public const int TokenRefreshBufferSeconds = 120;
+
+        /// <summary>
+        /// 金蝶文件服务器基础地址（与 FRELATIVEPATH 拼接为完整附件 URL，对应 ShareDataModel.WJUrl）。
+        /// ShareDataModel 不可用时可在此配置兜底地址。
+        /// </summary>
+        public const string FileServerBaseUrl = "http://172.31.2.18:8099";
     }
 }

@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\\u5357\u5C71\u5A46\\NSP.Robin.WebApi\\NSP.Robin.WebApi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{93D11697-6F08-4444-BCEA-D77DEBE45CA4}|NSP.Robin.WebApi.csproj|f:\\\u5357\u5C71\u5A46\\nsp.robin.webapi\\nsp.robin.webapi\\thirdparty\\mes\\outstockapply\\serviceplugin\\stkoutstockapplysync2mesoperationplugin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{93D11697-6F08-4444-BCEA-D77DEBE45CA4}|NSP.Robin.WebApi.csproj|solutionrelative:thirdparty\\mes\\outstockapply\\serviceplugin\\stkoutstockapplysync2mesoperationplugin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StkOutStockApplySync2MesOperationPlugIn.cs",
+              "DocumentMoniker": "F:\\\u5357\u5C71\u5A46\\NSP.Robin.WebApi\\NSP.Robin.WebApi\\ThirdParty\\MES\\OutStockApply\\ServicePlugIn\\StkOutStockApplySync2MesOperationPlugIn.cs",
+              "RelativeDocumentMoniker": "ThirdParty\\MES\\OutStockApply\\ServicePlugIn\\StkOutStockApplySync2MesOperationPlugIn.cs",
+              "ToolTip": "F:\\\u5357\u5C71\u5A46\\NSP.Robin.WebApi\\NSP.Robin.WebApi\\ThirdParty\\MES\\OutStockApply\\ServicePlugIn\\StkOutStockApplySync2MesOperationPlugIn.cs",
+              "RelativeToolTip": "ThirdParty\\MES\\OutStockApply\\ServicePlugIn\\StkOutStockApplySync2MesOperationPlugIn.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-24T11:18:39.39Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
