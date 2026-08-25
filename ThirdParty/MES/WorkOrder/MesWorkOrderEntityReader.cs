@@ -28,10 +28,11 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder
             string billId = MesWorkOrderMapper.GetBillId(billEntity);
             string billNo = ReadString(billEntity, "BillNo", "FBillNo");
             string remark = ReadRemark(billEntity);
-            DateTime planStartDate = ReadDateTime(billEntity, "PlanStartDate", "FPlanStartDate");
-            DateTime planFinishDate = ReadDateTime(billEntity, "PlanFinishDate", "FPlanFinishDate");
+            DateTime firmStartDate = ReadDateTime(billEntity, "FirmStartDate", "FFirmStartDate");
+            DateTime firmFinishDate = ReadDateTime(billEntity, "FirmFinishDate", "FFirmFinishDate");
+            string prdDeptId = ReadBaseId(billEntity, "PrdDeptId", "FPrdDeptId", "FPRDDEPTID");
             string productionDepartmentCode = ReadBaseNumber(
-                billEntity, "PrdDeptId", "FPRDDEPTID", "PrdDeptID", "WorkShopId", "FWorkShopId");
+                billEntity, "PrdDeptId", "FPrdDeptId", "FPRDDEPTID");
             string isCommerceBom = ReadCheckbox(billEntity, "F_DSSCDD", "F_DSSCDD");
             string saleOrderNo = ReadString(billEntity, "SaleOrderNo", "FSaleOrderNo");
             string saleOrderEntrySeq = ReadSeq(billEntity, "SaleOrderEntrySeq", "FSaleOrderEntrySeq");
@@ -50,8 +51,9 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder
                 BillId = billId,
                 BillNo = billNo,
                 Remark = remark,
-                PlanStartDate = planStartDate,
-                PlanFinishDate = planFinishDate,
+                FirmStartDate = firmStartDate,
+                FirmFinishDate = firmFinishDate,
+                PrdDeptId = prdDeptId,
                 ProductionDepartmentCode = productionDepartmentCode,
                 IsCommerceBom = isCommerceBom,
                 SaleOrderNo = saleOrderNo,
@@ -198,6 +200,42 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder
             }
 
             return "0";
+        }
+
+        private static string ReadBaseId(DynamicObject row, params string[] keys)
+        {
+            foreach (string key in keys)
+            {
+                try
+                {
+                    object val = row[key];
+                    if (val == null)
+                    {
+                        continue;
+                    }
+
+                    if (val is DynamicObject dyn)
+                    {
+                        object id = dyn["Id"] ?? dyn["id"] ?? dyn["FDEPTID"];
+                        if (id != null && !string.IsNullOrWhiteSpace(id.ToString()))
+                        {
+                            return id.ToString();
+                        }
+                    }
+
+                    string text = val.ToString().Trim();
+                    if (!string.IsNullOrWhiteSpace(text) && text != "0")
+                    {
+                        return text;
+                    }
+                }
+                catch
+                {
+                    // 实体上无此属性时跳过
+                }
+            }
+
+            return string.Empty;
         }
 
         private static string ReadBaseNumber(DynamicObject row, params string[] keys)

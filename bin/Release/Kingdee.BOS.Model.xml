@@ -1,0 +1,4175 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.Model</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.Model.Base.BaseModel">
+            <summary>
+            基础资料维护界面Model层
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.SetContext(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.DynamicForm.IResourceServiceProvider)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="businessInfo"></param>
+            <param name="provider"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.SetCombinedValue(System.String,System.String,System.Object,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="combinedKey"></param>
+            <param name="valueKey"></param>
+            <param name="value"></param>
+            <param name="row"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.SetItemValueByField(System.String,System.String,System.String,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="key"></param>
+            <param name="fieldKey"></param>
+            <param name="fieldValue"></param>
+            <param name="row"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.SetItemValueByNumber(System.String,System.String,System.Int32)">
+            <summary>
+            请求根据基础资料的代码，设置基础资料完整信息
+            </summary>
+            <param name="key">基础资料字段Key</param>
+            <param name="number">代码</param>
+            <param name="row">所在分录行，从0开始</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.SetItemValueByNumbers(System.String,System.String[],System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="key"></param>
+            <param name="numbers"></param>
+            <param name="startRow"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.LoadFieldDataWithCoreFilter(Kingdee.BOS.Core.Objects.BatchBaseDataQueryInputParam)">
+            <summary>
+            批量获取需要插入的单据体基础资料数据
+            </summary>
+            <param name="queryParam"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.LoadFieldDataWithCoreFilter(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,System.String[],System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="baseDataField"></param>
+            <param name="numbers"></param>
+            <param name="startRow"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.SetItemValueByIDFromClient(System.String,System.Object,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="key"></param>
+            <param name="id"></param>
+            <param name="row"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.AddRecentSearchDataLog(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField)">
+            <summary>
+            记录模糊查询最近选择的数据
+            </summary>
+            <param name="dynamicObj"></param>
+            <param name="baseDataField"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.SetItemValueGetField(System.String,Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField@,System.Int32@)">
+            <summary>
+            获取对应的基础资料字段：SetItemValueByNumber的专用子函数
+            </summary>
+            <param name="key"></param>
+            <param name="field"></param>
+            <param name="baseDataField"></param>
+            <param name="row"></param>
+            <returns>基础资料字段获取不成功，或者基础资料字段配置不正确，则返回false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.LoadFieldDataWithCoreFilter(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,System.Object,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            根据基础资料的内码，内置过滤条件，读取数据包
+            </summary>
+            <param name="field"></param>
+            <param name="pkValue"></param>
+            <param name="activeRow"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.LoadFieldDataWithCoreFilterImport(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,System.Object,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            针对wish特殊分支
+            </summary>
+            <param name="field"></param>
+            <param name="pkValue"></param>
+            <param name="activeRow"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.LoadReferenceData(Kingdee.BOS.Orm.Metadata.DataEntity.DynamicObjectType,System.Object)">
+            <summary>
+            根据ORM模型、对象主键，获取对象的ORM数据包
+            </summary>
+            <param name="dt">ORM数据模型</param>
+            <param name="pkValue">主键值</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.LoadReferenceDataBatch(Kingdee.BOS.Orm.Metadata.DataEntity.DynamicObjectType,System.Object[])">
+            <summary>
+            根据ORM模型、对象主键，获取对象的ORM数据包
+            </summary>
+            <param name="dt">ORM数据模型</param>
+            <param name="pkValue">主键值</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.LoadReferenceDataBatch(Kingdee.BOS.Orm.Metadata.DataEntity.DynamicObjectType,Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter)">
+            <summary>
+            传入动态实体类型及查询内码的SQL构建参数，获取动态实体对象集合。
+            </summary>
+            <param name="dt">动态实体类型。</param>
+            <param name="queryParemeter">查询内码的SQL构建参数。</param>
+            <returns>获取动态实体对象集合。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetFileStorgaeType">
+            <summary>
+            返回当前系统启用的存储类型。
+            0为数据库，1为文件服务器，2为亚马逊云存储，3为金蝶·个人云存储，4为金蝶·企业云存储。
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.LoadFileInfos(System.String[])">
+            <summary>
+            传入文件编码，返回指定文件信息集合。
+            </summary>
+            <param name="fileIds">文件编码。</param>
+            <returns>返回指定文件信息集合。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetPermissionOrg(System.String)">
+            <summary>
+            获取拥有某权限的组织列表
+            </summary>
+            <param name="permissionItemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.UpdateFlexFieldValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.String,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="field"></param>
+            <param name="key"></param>
+            <param name="obj"></param>
+            <param name="value"></param>
+            <param name="row"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.SetRelatedFlexGroupdFieldValue(Kingdee.BOS.Core.Metadata.FieldElement.RelatedFlexGroupField,System.String,System.Object,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.FieldElement.Field@)">
+            <summary>
+            设置维度代理字段内容
+            </summary>
+            <param name="relatedFlexGroupField"></param>
+            <param name="value"></param>
+            <param name="obj"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.WriteLog(Kingdee.BOS.Core.Log.LogObject)">
+            <summary>
+            写上机操作日志
+            </summary>
+            <param name="logObject"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.BatchWriteLog(System.Collections.Generic.List{Kingdee.BOS.Core.Log.LogObject})">
+            <summary>
+            
+            </summary>
+            <param name="logObjects"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.InitDataMonitor">
+            <summary>
+            初始化业务数据监控
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetAllowFieldList(System.String[],Kingdee.BOS.Core.Permission.FieldInv)">
+            <summary>
+            获取字段权限列表
+            </summary>
+            <param name="ids"></param>
+            <param name="fieldInv"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.FuncPermissionAuth(System.String[],System.String,System.String,System.Boolean)">
+            <summary>
+            功能权限验证
+            </summary>
+            <param name="ids">一组业务对象</param>
+            <param name="strPermissionItemId">权限项内码</param>
+            <param name="strFuncName">权限项名称：可选</param>
+            <param name="bUseFilterScope">是否应用数据范围，默认应用：可选</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.UseFilterScope(System.String)">
+            <summary>
+            是否使用数据范围，新增不使用
+            </summary>
+            <param name="strPermissionItemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetFormForPermission">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.FuncPermissionAuth(System.Collections.Generic.IEnumerable{Kingdee.BOS.Orm.DataEntity.DynamicObject},System.String,System.String,System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="datas"></param>
+            <param name="strPermissionItemId"></param>
+            <param name="strFuncName"></param>
+            <param name="bUseFilterScope"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetBusinessObjects(System.String[],System.String)">
+            <summary>
+            获得符合权限验证的业务对象
+            </summary>
+            <param name="ids"></param>
+            <param name="strPermissionItemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.CreateBusinessObjectsWithNoId(System.String)">
+            <summary>
+            构建功能权限验证参数对象(没有ID的场景)；
+            </summary>
+            <param name="strPermissionItemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.CreateBusinessObject(System.String[])">
+            <summary>
+            创建BusinessObject列表
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetDataForPermission(System.String[])">
+            <summary>
+            
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.CreateBusinessObject(System.Collections.Generic.IEnumerable{Kingdee.BOS.Orm.DataEntity.DynamicObject})">
+            <summary>
+            创建业务对象集合
+            </summary>
+            <param name="datas"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetBillNoFieldKey">
+            <summary>
+            获得单据编号字段的key
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.PermissionAuthUseFilter(System.Collections.Generic.List{Kingdee.BOS.Core.Permission.BusinessObject},System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Permission.PermissionAuthResult},System.String)">
+            <summary>
+            使用过滤进行权限验证
+            </summary>
+            <param name="lstBizObjects"></param>
+            <param name="strPermissionItemId"></param>
+            <param name="results"></param>
+            <param name="strFuncName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.IsHadDataRuleFilter(System.Collections.Generic.List{Kingdee.BOS.Core.Permission.PermissionAuthResult})">
+            <summary>
+            是否有数据规则过滤条件
+            </summary>
+            <param name="results"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.FilterByDataRule(System.Collections.Generic.List{System.String},System.String)">
+            <summary>
+            根据数据规则过滤数据
+            </summary>
+            <param name="ids"></param>
+            <param name="strPermissionItemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.AddMessageToPermissionResult(Kingdee.BOS.Core.Permission.BusinessObject,System.String,System.String,Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Core.Permission.PermissionAuthResult)">
+            <summary>
+            添加提示信息到权限结果上
+            </summary>
+            <param name="businessObject"></param>
+            <param name="strFormName"></param>
+            <param name="strFuncName"></param>
+            <param name="field"></param>
+            <param name="result"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetOrgFieldName">
+            <summary>
+            主组织或使用组织字段名
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetEntityType(Kingdee.BOS.Core.Metadata.EntityElement.Entity)">
+            <summary>
+            
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetOrgValue(Kingdee.BOS.Core.Permission.BusinessObject,Kingdee.BOS.Core.Permission.PermissionAuthResult,System.String)">
+            <summary>
+            获得组织字段的值
+            </summary>
+            <param name="dctPkBizObjects"></param>
+            <param name="result"></param>
+            <param name="strOrgKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetOrgName(Kingdee.BOS.Core.Permission.BusinessObject,Kingdee.BOS.Core.Permission.PermissionAuthResult)">
+            <summary>
+            获得组织字段的名称
+            </summary>
+            <param name="lstBizObjects"></param>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.GetErrorMessage(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="strFuncName"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.DynamicForm.DynamicFormModel.BosPlatformParameter">
+            <summary>
+            BOS平台参数设置。
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.GetEntryPKValue(System.String,System.Int32)">
+            <summary>
+            获取分录实体指定行的主键值
+            </summary>
+            <param name="key">实体标识</param>
+            <param name="row">行号</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.SetEntryPKValue(System.String,System.Object,System.Int32)">
+            <summary>
+            设置分录实体指定行的主键值
+            通常不需要，因为在保存时orm机制会自动更新
+            </summary>
+            <param name="key">实体标识</param>
+            <param name="value">主键值</param>
+            <param name="row">行号</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.Load(System.Object)">
+            <summary>
+            加载指定业务单据数据包
+            </summary>
+            <param name="pk"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.LoadAttachmentFileInfos(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取附件字段（文件服务器）,填充附件文件信息数据包
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.AuthPermissionBeforeSave">
+            <summary>
+            保存之前的权限判断
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.AuthPermissionBeforeSubmit">
+            <summary>
+            保存之前的权限判断
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.BuildOperationResultForPermission(System.String)">
+            <summary>
+            组装失败的保存之前的权限判断结果
+            </summary>
+            <param name="results"></param>
+            <param name="strPermissionItemName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.Draft(Kingdee.BOS.Orm.OperateOption)">
+            <summary>
+            暂存数据
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.UpdateDateTimeFieldInfo``1(System.DateTime)">
+            <summary>
+            更新当前单据相关日期类型字段到数据库系统日期
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.SetWebApiModifyDaterValue(Kingdee.BOS.Core.Metadata.FieldElement.ModifyDateField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.DateTime,System.Int32)">
+            <summary>
+            设置WebApi修改时间字段值，有值不修改，没值选取创建时间字段值后取系统当前时间。
+            </summary>
+            <param name="modifyField"></param>
+            <param name="dObject"></param>
+            <param name="index"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.UpdateUserFieldInfo``1">
+            <summary>
+            更新当前单据相关用户类型字段到当前操作员
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.SetWebApiModifyerValue(Kingdee.BOS.Core.Metadata.FieldElement.ModifyerField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Int32)">
+            <summary>
+            设置WebApi修改人字段值，有值不修改，没值选取创建人字段值后取上下文用户值。
+            </summary>
+            <param name="modifyField"></param>
+            <param name="dObject"></param>
+            <param name="index"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.InitModifierInfo(System.DateTime)">
+            <summary>
+            更新当前单据修改人/修改日期
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.InitCreateDateFieldInfo(System.DateTime)">
+            <summary>
+            更新当前单据创建日期
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.Delete(Kingdee.BOS.Orm.OperateOption)">
+            <summary>
+            增加服务选项控制,是否忽略警告
+            </summary>
+            <param name="option"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.Copy(System.Object,System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="pk"></param>
+            <param name="isCopyLinkEntry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.CopyEntity(Kingdee.BOS.Core.Metadata.EntityElement.Entity,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Boolean)">
+            <summary>
+            复制实体(类型不限)的数据; 复制完毕后，对未参与复制的字段填充默认值;
+            </summary>
+            <param name="entity">实体</param>
+            <param name="srcObj">源单数据包</param>
+            <param name="isCopyLinkEntry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.CopyHeadEntity(Kingdee.BOS.Core.Metadata.EntityElement.Entity,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Boolean)">
+            <summary>
+            复制单据头，子单据头数据； 未参与复制的字段，应用默认值
+            </summary>
+            <param name="entity"></param>
+            <param name="srcObj"></param>
+            <param name="isCopyLinkEntry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.CopyEntryEntity(Kingdee.BOS.Core.Metadata.EntityElement.Entity,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Boolean)">
+            <summary>
+            复制单据体数据，内置嵌套复制子单据体；复制完毕，补充默认行数，填充未复制字段默认值
+            </summary>
+            <param name="entity"></param>
+            <param name="srcObj"></param>
+            <param name="isCopyLinkEntry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.CreateNewData(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            新增单据，更新单据编号字段的值
+            </summary>
+            <param name="newObject"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.InitMainFieldOrg">
+            <summary>
+            新增单据，给主业务组织赋初始化值
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.CheckContainsOrgFunsinfo(System.String,System.String)">
+            <summary>
+            检查组织职能列表中, 是否包含了指定职能
+            </summary>
+            <param name="strOrgFun">指定职能</param>
+            <param name="strOrgFuncs">职能列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.SetStdDefaultOrg">
+            <summary>
+            标准版设置主业务组织（单据）
+            创建组织和使用组织（基础资料）默认值
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.UpdateBillNo(System.Boolean)">
+             <summary>
+            更新单据编号字段的值
+             </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.SynDataFromDB(System.Collections.Generic.List{System.String})">
+            <summary>
+            从数据库读取指定的字段到模型，操作成功后，仅刷新指定的少数字段值
+            </summary>
+            <param name="keys"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.CreateBusinessObject(System.String[])">
+            <summary>
+            构建功能权限验证参数对象；重载基类，对于当前单据，直接采用本模型加载的数据包，无需到数据库获取
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.CreateBusinessObjectsWithNoId(System.String)">
+            <summary>
+             构建功能权限验证参数对象(没有ID的场景)；重载基类，对于当前单据，需要验证使用组织或主组织的权限
+            </summary>
+            <param name="strPermissionItemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.BillModel.CreateCurrBusinessObject(System.String)">
+            <summary>
+            构建当前单据的功能验权参数对象
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Bill.BillModel.BillCustomLayout">
+            <summary>
+            用户自定义布局
+            </summary>
+        </member>
+        <member name="E:Kingdee.BOS.Model.Bill.BillModel.AfterSave">
+            <summary>
+            当保存后触发
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Bill.BillModel.CurrentNewBillNoInfo">
+            <summary>
+            新增单据时的单据编号相关信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Bill.BillModel.AttachmentKeys">
+            <summary>
+            用于单据体附件的删除
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.Bill.IntegratedBillModel">
+            <summary>
+            單據（集成平台）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.CommonFilter.FilterModel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.CommonFilter.FilterModel.filterSchemeList">
+            <summary>
+            过滤方案列表，与数据库交互，实现数据存取
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.CommonFilter.FilterModel.filterSchemeDynamicType">
+            <summary>
+            过滤方案存取使用的ORM模型
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.CommonFilter.FilterModel.filterSchemeBusinessInfo">
+            <summary>
+            过滤方案存储业务模型
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.#ctor(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SetContext(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.DynamicForm.IResourceServiceProvider)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="businessInfo"></param>
+            <param name="provider"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.InitiObject">
+            <summary>
+            初始化关键变量; 派生类可重载，附加其需要初始化的辅助对象
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetSchemeEntityInstance">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.PostBack(System.String,System.Object,System.Int32)">
+            <summary>
+            重载客户端传回数据处理，以接收传入的过滤方案标准配置
+            </summary>
+            <param name="key"></param>
+            <param name="value"></param>
+            <param name="row"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SetValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Object,System.Int32)">
+            <summary>
+            服务端程序/插件请求更新模型数据
+            </summary>
+            <param name="field"></param>
+            <param name="value"></param>
+            <param name="row"></param>
+            <remarks>
+            和PostBack对比使用，适用于由服务端程序更新模型数据，并需要同步更新到客户端的情形；
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SetValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            服务端程序/插件请求更新模型数据
+            </summary>
+            <param name="field"></param>
+            <param name="activeRow"></param>
+            <param name="value"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SerializeCustomFilter">
+            <summary>
+            序列化自定义条件对象
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.DeserializeCustomFilter(System.String)">
+            <summary>
+            反序列自定义条件对象
+            </summary>
+            <param name="xml"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.InitFieldList(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            初始化过滤字段列表
+            </summary>
+            <param name="formmetadata"></param>
+            <param name="filterMetadata"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetFormId(System.String)">
+            <summary>
+            过滤对象业务FormId在不同场景下的特殊处理
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetFormatFormId">
+            <summary>
+            获得根据不同场景下存储在数据库中的表单参数标识，比如选单列表、联查列表、不同业务场景同一业务对象列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetSchemeList">
+            <summary>
+            请求读取、并返回过滤器方案列表
+            (排除已隐藏方案并按照用户设置的前后位置排序)
+            </summary>        
+            <returns></returns>
+            <remarks>
+            本函数一般在Model层初始化完毕，View层请求LoadData之后调用；
+            此时，FilterObject等辅助对象已经创建，并初始化完毕
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetAllSchemeList">
+            <summary>
+            获取所有过滤方案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.IsExistsScheme(System.String)">
+            <summary>
+            存在名称为name的方案否
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetFilterSchemeByName(System.String)">
+            <summary>
+            get filter scheme by schemename
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.LoadInitDefaultScheme">
+            <summary>
+            加载初始默认方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.LoadSchemeByOpenParam(System.String)">
+            <summary>
+            插件传递filterschemeid，用此方法返回方案；
+            本方法需要在GetSchemeList()方法之后调用；
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetSchemeByOpenParam(System.String)">
+            <summary>
+            根据传递参数filterschemeid，进入方案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.LoadDefaultScheme">
+            <summary>
+            加载默认方案；在初始化列表后，往往需要加载默认方案进行使用；
+            本方法需要在GetSchemeList()方法之后调用；
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.LoadDefaultSchemeV2(System.Boolean)">
+            <summary>
+            加载默认方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.LoadDefaultSchemeV2(System.Boolean,System.Collections.Generic.List{Kingdee.BOS.Core.CommonFilter.FilterScheme})">
+            <summary>
+            加载默认方案
+            </summary>
+            <param name="listDefaultSchemeEnabled">是否启用列表默认方案</param>
+            <param name="schemeList">过滤掉个人隐藏的方案列表</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.LoadDirectEnterScheme(System.Boolean@)">
+            <summary>
+            
+            </summary>
+            <param name="existDirectEnterScheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetPresetDefaultScheme">
+            <summary>
+            获取预设缺省方案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetDefaultScheme">
+            <summary>
+            获得默认过滤方案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetNextDirectEnterScheme">
+            <summary>
+            获得下次直接进入方案
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.LoadSchemeList(System.String)">
+            <summary>
+            从数据库读取过滤方案列表,并加载默认方案明细内容
+            </summary>
+            <param name="formID"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.BuildExtendName(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            构建共享过滤方案扩展名称
+            如果是其他用户创建的共享方案，则在方案名称后面加上创建人，例如：demo（张三共享） 表示是张三创建的共享方案；
+            如果是当前登录用户创建的共享方案，则方案名称之后直接加上“共享”，例如：demo（共享） 表示是demo创建的共享方案
+            </summary>
+            <param name="scheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.ReBuildExtendName(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            重新构建共享过滤方案扩展名称
+            </summary>
+            <param name="scheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.ClearScheme">
+            <summary>
+            清除方案数据
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.ExpendFilterScheme(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            把从数据库中抓取的过滤方案展开模型实体数据包中（this.DataObject + SchemeEntity）；
+            可以通过重载本方法，让派生类捕获其私有的配置
+            </summary>
+            <param name="filterscheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SetSchemeEntity(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            
+            </summary>
+            <param name="filterscheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.CollapseSchemeEntity(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            把本模型实体数据包(this.DataObject + SchemeEntity)中的数据收集到用于存储的过滤方案对象中；
+            </summary>
+            <returns>返回的对象可以直接用于提交数据库存储</returns>
+            <param name="filterScheme">待收集信息的方案数据对象</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.CollapseSchemeEntityDetail(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            收集明细配置信息到用于存储数据的对象FilterScheme中；
+            本方法为虚方法，派生类重载以实现个性配置项添加
+            </summary>
+            <param name="filterscheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.Load(System.String)">
+            <summary>
+            请求加载指定的过滤方案明细信息，并把信息展开到模型实体数据包中
+            </summary>
+            <param name="schemeId"></param>
+            <returns>展开后的过滤方案明细数据对象SchemeEntity</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.MegerSchemeSetting">
+            <summary>
+            合并自定义用户参数的过滤方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.Load(Kingdee.BOS.Core.CommonFilter.SchemeEntity)">
+            <summary>
+            请求替换过滤方案明细信息
+            </summary>
+            <param name="schemeentity">需要新缓存到模型层的过滤方案明细信息</param>
+            <remarks>
+            主要应用于序时簿调用过滤器界面时，传入之前已经配置好，但没有存储到数据库中的方案明细
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.ParseSetting(System.Boolean)">
+            <summary>
+            尝试解析用户配置，把配置信息赋给辅助对象(FilterObject等)；
+            如果用户配置有误，如过滤条件设置不完整，则应该抛出错误，给出提示
+            </summary>
+            <param name="throwError">是否往外抛出错误</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SetIsolationOrgList">
+            <summary>
+            设置方案中的组织信息；
+            用户的组织角色变更后，现在获取的组织不一定适应；
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetInputMutilOrgIds(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            根据外界传入的隔离组织、用户有权的组织列表，分析出默认当选组织；用","隔开
+            </summary>
+            <param name="permissionOrgList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetFilterParameter">
+            <summary>
+            返回过滤方案配置及据此配置产生的SQL子句
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetQuickFilterString">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetFilterParameter(Kingdee.BOS.Core.CommonFilter.IRegularFilterParameter)">
+            <summary>
+            返回过滤方案配置及据此配置产生的SQL子句
+            </summary>
+            <param name="regularFilterParameter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.DeleteScheme(System.String)">
+            <summary>
+            删除当前选择的方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetNewFilterScheme">
+            <summary>
+            返回一个方案数据空对象；以便外围组件使用
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.InsertScheme(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            插入新方案
+            </summary>
+            <param name="filterscheme">新方案数据对象; 仅需要填写方案整体信息，方案明细信息从本组件缓存中自动抓取</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SubmitFilterParameter(Kingdee.BOS.Core.CommonFilter.SchemeEntity)">
+            <summary>
+            完成配置,提交过滤
+            </summary>
+            <param name="scheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.UpdateScheme(Kingdee.BOS.Core.CommonFilter.SchemeEntity)">
+            <summary>
+            更新过滤方案
+            </summary>
+            <param name="scheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.UpdateNextEntryScheme(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            更新下次进入方案
+            </summary>
+            <param name="newScheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.UpdateNextEntryScheme(System.String,System.String)">
+            <summary>
+            更新下次进入方案
+            </summary>
+            <param name="SchemeId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SaveSchemeToExportCenter">
+            <summary>
+            保存过滤方案到引出中心
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SaveSchemeToExportCenter(System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Collections.Generic.List{Kingdee.BOS.SqlParam},System.Int32,System.Int32)">
+            <summary>
+            保存过滤方案到引出中心
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="getDataSql">不包含分页的取数SQL</param>
+            <param name="headSummarySql">单据头汇总SQL</param>
+            <param name="entrySummarySql">单据体汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <param name="totalRowCount">总行数</param>
+            <param name="totalBillCount">总单据数</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SaveSchemeToExportCenter(Kingdee.BOS.Core.DynamicForm.DynamicFormOpenParameter,Kingdee.BOS.Core.CommonFilter.FilterParameter)">
+            <summary>
+            保存过滤方案到打印/引出中心
+            </summary>
+            <p>应用场景：</p>
+            1. 打印中心；
+            2. 引出中心
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SaveSchemeToExportCenter(System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Collections.Generic.List{Kingdee.BOS.SqlParam},System.Int32,System.Int32,Kingdee.BOS.Core.DynamicForm.DynamicFormOpenParameter,Kingdee.BOS.Core.CommonFilter.FilterParameter)">
+            <summary>
+            保存过滤方案到引出中心
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="getDataSql">不包含分页的取数SQL</param>
+            <param name="headSummarySql">单据头汇总SQL</param>
+            <param name="entrySummarySql">单据体汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <param name="totalRowCount">总行数</param>
+            <param name="totalBillCount">总单据数</param>
+            <param name="openParameter">引出中心构建View需要的OpenParameter</param>
+            <param name="treeViewFilterParameter">引出中心构建TreeView构建树形目录对应的过滤条件</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.LoadExportFilterScheme(System.String)">
+            <summary>
+            加载引出过滤方案
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetFilterSchemeFromList(System.String)">
+            <summary>
+            从过滤方案列表中检索指定方案的数据对象
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.RecoverFilterScheme(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            用新的方案数据对象替换掉列表中现有的；
+            列表中初始的数据对象，仅包含名称代码等关键信息，不能用于保存操作；
+            在加载了方案明细资料后，已经有了完整的信息，需要进行替换
+            </summary>
+            <param name="filterscheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetFilterField(System.String)">
+            <summary>
+            从已有的字段列表中获取标识为key的过滤字段；
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.SetDefaultSummaryFields">
+            <summary>
+            报表过滤界面，按设计时定义的默认分组汇总字段设置汇总字段
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.IsSpecialCharQueryEnabled">
+            <summary>
+             是否支持特殊字符查询
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetSpecialChars">
+            <summary>
+            获取特殊字符
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.CommonFilter.FilterModel.GetBaseDataByKey(System.Object,System.String)">
+            <summary>
+            获取基础资料Id值
+            </summary>
+            <param name="obj"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.ListType">
+            <summary>
+            列表类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.RegularFilterParameter">
+            <summary>
+            列表固定过滤参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.EventsProxy">
+            <summary>
+            模型插件代理
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.IsBlankSplitQueryEnabled">
+            <summary>
+            是否启用多关键字的模糊查询，空格作为条件分隔符
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.FilterObject">
+            <summary>
+            高级过滤对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.QuickFilterObject">
+            <summary>
+            快捷过滤对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.BatchFilterObject">
+            <summary>
+            批量过滤对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.SortObject">
+            <summary>
+            排序对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.ColumnObject">
+            <summary>
+            显示隐藏对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.SummaryObject">
+            <summary>
+            汇总对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.StatusFilterObject">
+            <summary>
+            状态过滤实体
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.IsolationOrgId">
+            <summary>
+            隔离组织Id; 
+            接收外围传入的隔离组织, 限定过滤界面的隔离组织列表可选组织, 控制过滤条件中基础资料字段的隔离组织;
+            </summary>
+            <remarks>
+            具有最高优先级;
+            如单据维护界面, 打开基础资料的列表;
+            此时要求基础资料按使用组织隔离;
+            则在列表上打开过滤界面时, 其可选的组织有且只有一个;
+            即隔离组织, 需要逐层传递, 单据维护界面->基础资料列表->过滤界面, 
+            </remarks>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.MutilIsolationOrgIds">
+            <summary>
+            输入属性：传入多个组织做隔离的属性
+            </summary>
+            <remarks>
+            优先级次于MutilIsolationOrgIds,但高于输出的IsolationOrgList
+            </remarks>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.ForbidCheckOrgsPermission">
+            <summary>
+            不验证组织权限（默认为false）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.IsolationOrgList">
+            <summary>
+            已选择的隔离组织Id列表; 过滤界面设置的隔离组织列表, 具有较低优先级
+            </summary>
+            <remarks>
+            如果IsolationOrgId有值, 则本界面只可选该组织 
+            </remarks>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.SchemeEntity">
+            <summary>
+            当前编辑的过滤方案明细信息，用于缓存用户编辑的临时数据；
+            本对象仅包含标准过滤方案明细信息；其他用户自定义的字段，通过标准的动态表单字段读取、设置方式管理
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.BaseDataParentFormId">
+            <summary>
+            基础资料字段父对象（数据验权）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.IsExportCenter">
+            <summary>
+            是否引出中心引出
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.SchemeUserParaKey">
+            <summary>
+            过滤方案用户参数key
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.FilterObjectFormId">
+            <summary>
+            过滤对应的对应元数据id（子类可重写）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.CommonFilter.FilterModel.IsMergeColFieldIndex">
+            <summary>
+            是否合并过滤方案的列顺序
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.DynamicForm.BaseDataCache">
+            <summary>
+            基础资料缓存管理
+            </summary>
+            <remarks>
+            本类修改为缓存过滤条件与内码之间的关系，避免服务端读取内码的过程
+            </remarks>
+        </member>
+        <member name="F:Kingdee.BOS.Model.DynamicForm.BaseDataCache._maxCacheCount">
+            <summary>
+            每基础资料，最多缓存数量，避免缓存过渡膨胀
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.DynamicForm.BaseDataCache._removeCacheCount">
+            <summary>
+            缓存个数达到后，一次移出的数量；腾出空间以存储新读取的基础资料
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.DynamicForm.BaseDataCache._dctBDDataCache">
+            <summary>
+            缓存的基础资料数据包; 非静态,生命周期短
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.BaseDataCache.Clear">
+            <summary>
+            清除全部缓存；适合在新打开一张单据时调用，避免缓存不断膨胀
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.BaseDataCache.Load(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter)">
+            <summary>
+            按条件读取基础资料；优选从缓存中检索符合条件的数据包，其次从应用服务器读取
+            </summary>
+            <param name="context">上下文环境</param>
+            <param name="field">基础资料字段</param>
+            <param name="loadParam">读取参数</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter">
+            <summary>
+            按过滤条件过滤出的基础资料数据包集合
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter.#ctor(Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter,Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            构造函数
+            </summary>
+            <param name="queryParam"></param>
+            <param name="dynamicObjs"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter.EqualsQueryParam(Kingdee.BOS.Context,Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter)">
+            <summary>
+            判断本组件存储的数据过滤条件是否与目标参数包吻合；
+            如果吻合，则可以认为本组件存储的数据包符合参数查询的预期，可以被直接使用
+            </summary>
+            <param name="queryParam"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter.EqualsIsolationOrg(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64},System.Collections.Generic.List{System.Int64})">
+            <summary>
+            判断两个隔离组织列表包含的组织是否一样；
+            因为顺序可能不同，进行循环判断
+            </summary>
+            <param name="list1"></param>
+            <param name="list2"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter.Filter">
+            <summary>
+            过滤条件, 数据集合要符合条件
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter.IsolationOrgList">
+            <summary>
+            隔离组织
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter.IsShowApproved">
+            <summary>
+            仅显示已审核
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter.IsShowUsed">
+            <summary>
+            仅显示未禁用
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.DynamicForm.BDObjectsWithFilter.Ids">
+            <summary>
+            符合条件的基础资料内码
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.Import.ImportModel">
+            <summary>
+            引入使用Model 
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Import.ImportModel._flexFieldDataDic">
+            <summary>
+            保存引入的弹性域数据包
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Import.ImportModel.SetFlexFieldDataDic(System.String,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            保存弹性域字段数据包
+            </summary>
+            <param name="key"></param>
+            <param name="dyObject"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Import.ImportModel.UpdateFlexFieldValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.String,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            更新弹性域字段,使用引入时已经加载的数据包，不需要再使用LoadSingle加载数据包，提高引入性能
+            </summary>
+            <param name="field"></param>
+            <param name="key"></param>
+            <param name="obj"></param>
+            <param name="value">id</param>
+            <param name="row"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Model.ListFilter.ListFilterModel">
+            <summary>
+            单据序时簿过滤条件界面Model层
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.ListFilter.ListFilterModel._defaultSelectEntity">
+            <summary>
+            根据元数据解析出的实体默认选择
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.ListFilter.ListFilterModel._elementkey">
+            <summary>
+            快捷过滤、条件过滤、高级过滤，排序中去掉某些特殊的字段：
+            82473单据体图片(文件服务), 60014附件(文件服务), 84附件(数据库), 60016多选附件(文件服务), 83富文本。
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.ListFilter.ListFilterModel.imageFields">
+            <summary>
+            图片字段集合（高级过滤和排序不支持）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.ListFilter.ListFilterModel.listModelPlugInProxy">
+            <summary>
+            过滤model层插件模型
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.ListFilter.ListFilterModel.dicBillParams">
+            <summary>
+            单据配置参数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.CreateFilterField(System.String)">
+            <summary>
+            创建一个FilterField对象；
+            不考虑可见性，主要用为外部调用；
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.CreateEntityAppearanceMap">
+            <summary>
+            为了提高性能，故针对实体提供一个检索表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.SetVchInfoAssociateFields(Kingdee.BOS.Core.Metadata.QueryElement.VchInfoEntityTable,Kingdee.BOS.Core.CommonFilter.FilterEntity)">
+            <summary>
+            设置凭证实体关联查询的字段信息
+            </summary>
+            <param name="table"></param>
+            <param name="filterEntity"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.InitFieldList(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            初始化单据过滤界面可选字段列表
+            </summary>
+            <param name="formmetadata">关联的单据元数据据</param>
+            <param name="filterMetadata"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.AddSeqToSortObject(System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Core.Metadata.EntityElement.Entity},Kingdee.BOS.Core.Metadata.QueryElement.SelectField,System.Int32)">
+            <summary>
+            将序号字段增加到排序对象中
+            </summary>
+            <param name="dicEntrySeq"></param>
+            <param name="selectField"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.GetFlexPropAppearance(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Core.Metadata.FormMetadata}@)">
+            <summary>
+            获取弹性域纬度实际指向的外观类；需要据此外观类构建值编辑器
+            </summary>
+            <param name="selectField">弹性域纬度描述，如辅助属性.颜色</param>
+            <param name="relateFlexField">弹性域关联字段，如单据上的辅助属性</param>
+            <param name="dctFlexFormMetadata">缓存，缓存弹性域元数据，避免重复加载</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.AddColumnField(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance)">
+            <summary>
+            添加字段到可选显示隐藏列集合
+            </summary>
+            <param name="selectField">待添加字段</param>
+            <param name="fieldAppearance">字段对应的模版</param>
+            <param name="refFieldAppearance">弹性域字段纬度对应的实际模版</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.AddSortField(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance)">
+            <summary>
+            添加字段到可选排序列集合
+            </summary>
+            <param name="selectField">待添加字段</param>
+            <param name="fieldAppearance">字段对应的模版</param>
+            <param name="refFieldAppearance">弹性域字段纬度对应的实际模版</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.CreateFilterField(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance)">
+            <summary>
+            创建字段，根据一些信息
+            </summary>
+            <param name="selectField"></param>
+            <param name="fieldAppearance"></param>
+            <param name="refFieldAppearance"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.AddFilterField(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance)">
+            <summary>
+            添加字段到高级过滤对象列集合
+            </summary>
+            <param name="selectField">待添加字段</param>
+            <param name="fieldappearance">字段对应的模版</param>
+            <param name="refFieldAppearance">弹性域字段纬度对应的实际模版</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.AddCombinedFilterField(Kingdee.BOS.Core.Metadata.QueryElement.SelectField)">
+            <summary>
+            添加组合过滤字段
+            </summary>
+            <param name="selectField"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.FilterSelectFields(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.QueryElement.SelectField},Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            通过权限判断，去掉没有权限的字段
+            </summary>
+            <param name="selectFields"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.InitiObject">
+            <summary>
+            初始化关键变量; 重载基类方法，附加需要初始化的辅助对象
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.ExpendFilterScheme(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            把数据库读取出来的方案明细资料，展开到方案明细临时管理对象上，以便随意编辑；
+            重载基类方法，展开实体选择配置；标准过滤器不包含实体选择，只有单据序时簿才有；
+            </summary>
+            <param name="filterscheme"></param>
+            <remarks>
+            基类已经根据加载的内容重新构建了SchemeEntity对象，因此，默认实体选择，需要单独变量存储
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.ParseSetting(System.Boolean)">
+            <summary>
+            尝试解析配置；通过把配置信息传递个辅助对象，由辅助对象进行解析其合理性；
+            重载基类方法，主要优先根据分录选择信息，限定其他辅助对象的字段范围
+            </summary>
+            <param name="throwError"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.GetFilterParameter(Kingdee.BOS.Core.CommonFilter.IRegularFilterParameter)">
+            <summary>
+            获得过滤条件参数
+            </summary>
+            <param name="regularFilterParameter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.ChangeEntitySelection(System.String)">
+            <summary>
+            分录选择重新选择，需要调整相关辅助管理对象的字段可选范围
+            </summary>
+            <param name="selection"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.GetLookupConfigExt(System.String)">
+            <summary>
+            获取基础资料字段模糊查询的配置信息
+            包括显示的列信息，总宽度
+            </summary>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.UpdateBaseDataFieldLookupConfig(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Core.Metadata.FieldElement.Field)">
+            <summary>
+            更新基础资料字段的模糊查询配置       
+            </summary>
+            <param name="config">原配置信息</param>
+            <param name="field"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.UpdateBaseDataFieldLookupConfig(Kingdee.BOS.JSON.JSONObject,System.String)">
+            <summary>
+            更新基础资料字段的模糊查询配置
+            </summary>
+            <param name="config">原模糊配置</param>
+            <param name="formId">基础资料字段的基础资料类型标识</param>       
+        </member>
+        <member name="M:Kingdee.BOS.Model.ListFilter.ListFilterModel.UpdateNextEntryScheme(System.String,System.String)">
+            <summary>
+            更新下次自动进入过滤方案
+            </summary>
+            <param name="formid"></param>
+            <param name="SchemeId"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.EntityObject">
+            <summary>
+            分录选择管理对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.IsDspDetailInfo">
+            <summary>
+            显示表体
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.GetDataSql">
+            <summary>
+            不包含分页的取数SQL
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.HeadSummarySql">
+            <summary>
+            单据头汇总SQL
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.EntrySummarySql">
+            <summary>
+            单据体汇总SQL
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.SqlParams">
+            <summary>
+            取数SQL参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.TotalRowCount">
+            <summary>
+            总行数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.TotalBillCount">
+            <summary>
+            总单据数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.IsMergeColFieldIndex">
+            <summary>
+            列表用户参数合并过滤方案列顺序
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.SchemeEntity">
+            <summary>
+            当前编辑的过滤方案明细信息，用于缓存用户编辑的临时数据；
+            本对象仅包含标准过滤方案明细信息；其他用户自定义的字段，通过标准的动态表单字段读取、设置方式管理
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ListFilter.ListFilterModel.SelectFields">
+            <summary>
+            用于合并过滤条件之后对自定义字段过滤
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.SetContext(Kingdee.BOS.Context)">
+            <summary>
+            设置上下文
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetBillCount">
+            <summary>
+            当前查询单据数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetListRowCount">
+            <summary>
+            当前访问的列表总行数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetPagingRowCount">
+            <summary>
+            分页取数的行数（仅在最后一页时取数）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetData(System.Int32,System.Int32,System.Boolean,System.String)">
+            <summary>
+            分页取数
+            </summary>
+            <param name="start">开始行号</param>
+            <param name="rows">分页的记录数</param>
+            <param name="needRefreshTree"></param>
+            <param name="orderInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetData(System.Int32,System.Int32,System.Boolean,System.String,System.Boolean)">
+            <summary>
+            分页取数
+            </summary>
+            <param name="start">开始行号</param>
+            <param name="rows">分页的记录数</param>
+            <param name="needRefreshTree"></param>
+            <param name="orderInfo"></param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            单据体字段汇总
+            </summary>
+            <param name="summaryFields"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetHeadFieldSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            单据头字段汇总
+            </summary>
+            <param name="summaryHeadFields"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetData(Kingdee.BOS.Core.List.ListSelectedRowCollection)">
+            <summary>
+            获取同步的数据要
+            </summary>
+            <param name="rows"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetDataSqlWithoutPage">
+            <summary>
+            获取不包含分页的取数SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心取数；
+            <returns>取数SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetHeadSummarySql(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取单据头合计SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>单据头合计SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetEntitySummarySql(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取单据体合计SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>单据体合计SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetListDataForExportCenter(System.Int32,System.Int32,System.Boolean,System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam},System.Int32)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="start">起始行数</param>
+            <param name="rows">取数行数</param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <param name="getDataSql">不包含分页的取数SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <param name="totalRowCount">总行数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetHeadSummaryDataForExportCenter(System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam})">
+            <summary>
+            获取单据头汇总数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="headSummarySql">单据头汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy.GetEntrySummaryDataForExportCenter(System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam})">
+            <summary>
+            获取单据体汇总数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="entrySummarySql">单据体汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.DataAccessPolicy.IDataAccessPolicy._sqlbuilder">
+            <summary>
+            为了兼容老接口属性定义
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.BillCount">
+            <summary>
+            单据数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.ListRowCount">
+            <summary>
+            列表总行数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.SetContext(Kingdee.BOS.Context)">
+            <summary>
+            设置上下文
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetListRowCount">
+            <summary>
+            列表总行数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetPagingRowCount">
+            <summary>
+            列表总行数（分页加载时为考虑性能，只在访问最后一页时才获取行数）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetPKData">
+            <summary>
+            获取PK,不常用，单独拎个方法
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.ExecuteBatch(System.Collections.Generic.List{System.String})">
+            <summary>
+            批量执行SQL语句
+            </summary>
+            <param name="sqlArray">SQL列表</param>        
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetDataSqlWithoutPage">
+            <summary>
+            获取不包含分页的取数SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心取数；
+            <returns>取数SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetHeadSummarySql(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取单据头合计SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>单据头合计SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetEntitySummarySql(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取单据体合计SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>单据体合计SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetListDataForExportCenter(System.Int32,System.Int32,System.Boolean,System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam},System.Int32)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="start">起始行数</param>
+            <param name="rows">取数行数</param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <param name="getDataSql">不包含分页的取数SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <param name="totalRowCount">总行数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetHeadSummaryDataForExportCenter(System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam})">
+            <summary>
+            获取单据头汇总数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="headSummarySql">单据头汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy.GetEntrySummaryDataForExportCenter(System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam})">
+            <summary>
+            获取单据体汇总数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="entrySummarySql">单据体汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.DataAccessPolicy.AbstractDataAccessPolicy._sqlbuilder">
+            <summary>
+            ListModel 改造未完成，外部需要使用
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess">
+            <summary>
+            引出主键临时表模式直接SQL数据访问类
+            <p>应用场景</p>
+            1. 按列表引出,超出指定行数后,按主键临时表模式取数；
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess">
+            <summary>
+            直接SQL数据访问
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetData(System.Int32,System.Int32,System.Boolean,System.String,System.Boolean)">
+            <summary>
+            分页取数
+            </summary>
+            <param name="start">开始行号</param>
+            <param name="rows">分页的记录数</param>
+            <param name="needRefreshTree"></param>
+            <param name="orderInfo"></param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetListRowCount">
+            <summary>
+            列表总行数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetBillCount">
+            <summary>
+            通过用户参数判断是否要取单据记录数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetListData(System.Int32,System.Int32,System.String,System.Boolean)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="tableName">表名</param>
+            <param name="start">开始行</param>
+            <param name="rows">每页的行数</param>
+            <param name="orderInfo"></param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <returns>返回数据集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取汇总数据（表体）
+            </summary>
+            <param name="summaryFields">需要汇总的Field</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetHeadFieldSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取汇总数据（表头）
+            </summary>
+            <param name="summaryHeadFields"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetDataSqlWithoutPage">
+            <summary>
+            获取不包含分页的取数SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心取数；
+            <returns>取数SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetHeadSummarySql(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取单据头合计SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>单据头合计SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetEntitySummarySql(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取单据体合计SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>单据体合计SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetListDataForExportCenter(System.Int32,System.Int32,System.Boolean,System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam},System.Int32)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="start">起始行数</param>
+            <param name="rows">取数行数</param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <param name="getDataSql">不包含分页的取数SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <param name="totalRowCount">总行数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetHeadSummaryDataForExportCenter(System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam})">
+            <summary>
+            获取单据头汇总数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="headSummarySql">单据头汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetEntrySummaryDataForExportCenter(System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam})">
+            <summary>
+            获取单据体汇总数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="entrySummarySql">单据体汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.GetDataSql">
+            <summary>
+            取数SQL
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.HeadSummarySql">
+            <summary>
+            单据头合计SQL
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccess.EntitySummarySql">
+            <summary>
+            单据体合计SQL
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess._pkNames">
+            <summary>
+            相关实体主键集合
+            Key:临时表字段名,Value:源表字段名
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess._getDataSqlList">
+            <summary>
+            正常(即不按主键临时表模式)直接SQLBuilder生成的SQL集合
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.#ctor(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.QueryElement.QueryInfo,Kingdee.BOS.Core.CommonFilter.FilterParameter,Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter)">
+            <summary>
+            构造方法
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.CreateListSqlBuilder">
+            <inheritdoc />
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.GetData(System.Int32,System.Int32,System.Boolean,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.GetData(System.Int32,System.Int32,System.Boolean,System.String,System.Boolean)">
+            <summary>
+            分页取数
+            </summary>
+            <param name="start">开始行号</param>
+            <param name="rows">分页的记录数</param>
+            <param name="needRefreshTree"></param>
+            <param name="orderInfo"></param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.CreatePrimaryTableWithData(System.String)">
+            <summary>
+            根据列表取数SQL创建临时表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.GetListData(System.Int32,System.Int32,System.String,System.Boolean)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="start">开始行</param>
+            <param name="rows">每页的行数</param>
+            <param name="orderInfo"></param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <returns>返回数据集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.GetListDataForExportCenter(System.Int32,System.Int32,System.Boolean,System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam},System.Int32)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="start">起始行数</param>
+            <param name="rows">取数行数</param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <param name="getDataSql">不包含分页的取数SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <param name="totalRowCount">总行数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.GetEntityPkNames">
+            <summary>
+            获取列表中每个显示的实体的主键
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.IsFirstGetData">
+            <summary>
+            判断是否首次取数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLExportDataAccess.PrimaryKeyTable">
+            <summary>
+            主键临时表（包含相关实体主键和一个序号列)
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess">
+            <summary>
+            列表从物理临时表中获取数据
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.#ctor(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.QueryElement.QueryInfo,Kingdee.BOS.Core.CommonFilter.FilterParameter,Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter,Kingdee.BOS.Core.List.PlugIn.ListModelPlugInProxy)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="queryInfo"></param>
+            <param name="filterParameter"></param>
+            <param name="sqlbuilderparameter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.CreateListSqlBuilder">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetData(System.Int32,System.Int32,System.Boolean,System.String,System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="needRefreshTree"></param>
+            <param name="orderInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.ExecuteBatchWithoutQueryDb(System.Collections.Generic.List{System.String})">
+            <summary>
+            批量执行SQL语句
+            </summary>
+            <param name="sqlArray">SQL列表</param>        
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetData(System.Int32,System.Int32,System.Boolean,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="needRefreshTree"></param>
+            <param name="orderInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetListData(System.String,System.String)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="tableName">表名</param>
+            <returns>返回数据集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetListData(System.String,System.Int32,System.Int32,System.String)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="tableName">表名</param>
+            <param name="start">开始行</param>
+            <param name="rows">每页的行数</param>
+            <returns>返回数据集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetListData(System.String,System.Int32,System.Int32,System.String,System.Boolean)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="tableName">表名</param>
+            <param name="start">开始行</param>
+            <param name="rows">每页的行数</param>
+            <returns>返回数据集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetRowCount">
+            <summary>
+            返回序时薄总行数
+            </summary>
+            <returns>总行数</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetListRowCount">
+            <summary>
+            列表总行数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetBillCount">
+            <summary>
+            获取单据记录数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.CreateListSqlAndTempTable">
+            <summary>
+            创建列表sql以及生成临时表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取汇总数据（表体）
+            </summary>
+            <param name="summaryFields">需要汇总的Field</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetHeadFieldSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取汇总数据（表头）
+            </summary>
+            <param name="summaryHeadFields"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccess.GetTableName">
+            <summary>
+            获取临时表表名
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccessTreeList.GetTreeListData(System.Int32,System.Int32,Kingdee.BOS.Core.Metadata.FormElement.FormGroup,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            生成节点数据（临时表取数）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccessTreeList.GetTreeListData(System.Int32,System.Int32,Kingdee.BOS.Core.Metadata.FormElement.FormGroup,System.String,System.Boolean)">
+            <summary>
+            生成节点数据（临时表取数）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.TempTableDataAccessTreeList.IsTreeModel(Kingdee.BOS.Core.Metadata.FormElement.FormGroup)">
+            <summary>
+            是否树模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccessTreeList.GetTreeListData(System.Int32,System.Int32,Kingdee.BOS.Core.Metadata.FormElement.FormGroup,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            生成节点数据（直接sql取数）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccessTreeList.GetTreeListData(System.Int32,System.Int32,Kingdee.BOS.Core.Metadata.FormElement.FormGroup,System.String,System.Boolean)">
+            <summary>
+            生成节点数据（直接sql取数）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.DirectSQLDataAccessTreeList.IsTreeModel(Kingdee.BOS.Core.Metadata.FormElement.FormGroup)">
+            <summary>
+            是否树模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.ViewDataAccess.GetListData(System.String,System.String)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="tableName">表名</param>
+            <returns>返回数据集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.ViewDataAccess.GetListData(System.String,System.Int32,System.Int32,System.String)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="tableName">表名</param>
+            <param name="start">开始行</param>
+            <param name="rows">每页的行数</param>
+            <returns>返回数据集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.ViewDataAccess.GetListData(System.String,System.Int32,System.Int32,System.String,System.Boolean)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="tableName">表名</param>
+            <param name="start">开始行</param>
+            <param name="rows">每页的行数</param>
+            <returns>返回数据集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.ViewDataAccess.GetRowCount">
+            <summary>
+            返回序时薄总行数
+            </summary>
+            <param name="tableName">表名</param>
+            <returns>totalrowcount：总行数；billrowcount：单据行数</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.ViewDataAccess.CreateListSqlAndTempTable">
+            <summary>
+            创建列表sql以及生成临时表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.ViewDataAccess.GetSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取汇总数据（表体）
+            </summary>
+            <param name="summaryFields">需要汇总的Field</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.DataAccessPolicy.ViewDataAccess.GetHeadFieldSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取汇总数据（表头）
+            </summary>
+            <param name="summaryHeadFields"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListModel">
+            <summary>
+            序时薄模型类
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel.dropTempTableAfterGetData">
+            <summary>
+            是否在完成取数后删除临时表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetListModel(System.String,Kingdee.BOS.Core.DynamicForm.FormOperationEnum)">
+            <summary>
+            根据权限项重构列表模型
+            </summary>
+            <param name="permissionItemId"></param>
+            <param name="operatioEnum"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetFilterByOrgCount(System.String,System.Collections.Generic.List{System.Int64},Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter)">
+            <summary>
+            按照组织个数返回过滤条件
+            </summary>
+            <param name="strOrgKey"></param>
+            <param name="lstOrgs"></param>
+            <param name="parameter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.ResetSqlBuilder(Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter)">
+            <summary>
+            重置SqlBuilder
+            </summary>
+            <param name="parameter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.AddFuncPermissionDataScope(Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter)">
+            <summary>
+            加上功能权限隔离的数据范围
+            </summary>
+            <param name="sqlbuilderparameter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.CreateAllowFieldList(Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            获得具有查看权限的列
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.CreateBusinessObject(System.String[])">
+            <summary>
+            创建BusinessObject列表
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.IsAllowViewField(Kingdee.BOS.IDataRow,System.String)">
+            <summary>
+            字段是否允许查看
+            </summary>
+            <param name="dr">数据行</param>
+            <param name="fieldKey">字段标识</param>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel.fsubEntryId">
+            <summary>
+            子分录键名称
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel.tempTableNameList">
+            <summary>
+            用临时表模式取数时产生的临时表名
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel._entityPKFieldKeys">
+            <summary>
+            当前显示的各实体，及其主键字段在DataRow数据包中的FieldName；
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel._filtermodel">
+            <summary>
+            单据类型字段名
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel._filterParameter">
+            <summary>
+            过滤条件参数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel._sqlbuilder">
+            <summary>
+            序时薄查询语句构造器
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel._isolationOrgId">
+            <summary>
+            界面调用参数OpenParameter传入的使用组织内码; 
+            如F8检索时，传入的使用组织；
+            此使用组织隔离级别最高，如非0，以此为准，其他的隔离组织忽略
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.ListModel._isolationOrgList">
+            <summary>
+            过滤方案FilterParameter传入的使用组织列表；
+            来自于过滤界面、过滤方案；
+            属于比较普通的隔离条件，如IsolationOrgId非0，忽略此列表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.AddNotVisibleListHeaderField(System.Collections.Generic.List{Kingdee.BOS.Core.List.ListHeader},System.String)">
+            <summary>
+            添加不可见字段
+            </summary>
+            <param name="extListheader"></param>
+            <param name="strFieldName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.SetBillBusinessInfo(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            Set Bill BusinessInfo
+            </summary>
+            <param name="businessInfo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.RefreshByTable">
+            <summary>
+            临时表方式时刷新
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.RefreshByView(System.Int32)">
+            <summary>
+            视图方式时刷新
+            </summary>
+            <param name="type"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetGroupInfo(System.String)">
+            <summary>
+            获取分组信息
+            </summary>
+            <returns>分组信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetSelectSql">
+            <summary>
+            获得查询语句
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetData(System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="needRefreshTree"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetData(System.Int32,System.Int32,System.Boolean,System.Boolean)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="needRefreshTree"></param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetData(System.Int32,System.Int32,System.Boolean,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="needRefreshTree"></param>
+            <param name="orderInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetListData(System.Int32,System.Int32,System.Boolean,System.String,System.Boolean)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="needRefreshTree"></param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetPKData">
+            <summary>
+            获取当前查询的所有主键
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetRowCount">
+            <summary>
+            返回序时薄单据记录数
+            </summary>
+            <param name="tableName">表名</param>
+            <param name="pk">主键字段：ex：FID</param>
+            <returns>billrowcount：单据行数</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetRowCount(System.String)">
+            <summary>
+            序时薄的总行数，等同于GetAllRecordsCount，性能优化不断调整导致接口增加和失效，临时表-视图-直接查询的变迁
+            </summary>
+            <param name="tableName">表名</param>
+            <returns>总行数</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetPagingRowCount">
+            <summary>
+            序时薄的总行数（仅在最后一页时取数）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取汇总数据
+            </summary>
+            <param name="summaryFields">需要汇总的Field</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetAllRecordsCount">
+            <summary>
+            获取所有记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetTotalBillCount">
+            <summary>
+            获取总单据数量
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.FastLocate(System.String,System.Object)">
+            <summary>
+            根据指定的字段KEY值进行快速定位，返回对应的行号集合
+            </summary>
+            <param name="tablename"></param>
+            <param name="key"></param>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetFormateInfo(System.String)">
+            <summary>
+            返回格式化信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="formid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.DropALLTable">
+            <summary>
+            清除临时表
+            </summary>
+            <remarks>Johnny Ding调整为共用函数,以方便外围调用者强制清除</remarks>
+        </member>
+        <!-- 对于成员“M:Kingdee.BOS.Model.List.ListModel.InitParam”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.Model.List.ListModel.IsSingleForQuery">
+            <summary>
+            对于分配型基础资在F8查询时，多个组织下的同一个基础资料，名称相同时只显示一条
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.CreateSqlBuilder">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.ResetSqlBuilder(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.QueryElement.QueryInfo,Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter,System.String)">
+            <summary>
+            重置SqlBuilder
+            </summary>
+            <param name="cxt"></param>
+            <param name="queryInfo"></param>
+            <param name="parameter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.CreateSqlBuilderParameter">
+            <summary>
+            create sql builder parameter
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.SetTrackQueryParameter(Kingdee.BOS.Core.List.ListOpenParameter,Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter)">
+            <summary>
+            设置联查参数
+            </summary>
+            <param name="listOpenParameter"></param>
+            <param name="sqlbuilderparameter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.IsAllowDspSeq">
+            <summary>
+            判断是否显示序号列。
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.InitListPrePolicy">
+            <summary>
+            初始化列表预处理策略组件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.AddMustLoadFields(Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter)">
+            <summary>
+            执行列表预处理策略，添加必须加载的字段/列
+            </summary>
+            <param name="sqlbuilderparameter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.BuildDefaultSortString">
+            <summary>
+            构建列表取数默认的排序子句: FID, FEntryId
+            </summary>
+            <remarks>
+            最理想是输出 FBillNo,FSeq, 但是这两个字段通常无索引，有性能压力
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.Dispose(System.Boolean)">
+            <summary>
+            重载基类销毁对象函数, 销毁本派生类相关的对象;
+            </summary>
+            <param name="disposing">销毁时机：显式调用强制销毁(true)/隐式调用自动销毁(false)</param>
+            <remarks></remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.UpdateBillNo(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+             <summary>
+            更新单据编号字段的值
+             </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.CopyDynamicData(Kingdee.BOS.Core.Metadata.EntityElement.Entity,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Boolean,System.Int32)">
+            <summary>
+            分录单行对拷
+            </summary>
+            <param name="entity">实体模型</param>
+            <param name="oldObj">源行</param>
+            <param name="newObj">目标行</param>
+            <param name="isCopyLinkEntry"></param>
+            <param name="depth">当前递归调用的深度</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.Copy(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Boolean,System.Boolean)">
+            <summary>
+            单个单据复制
+            </summary>
+            <param name="source"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.SetDefaultCreateOrg(Kingdee.BOS.Core.DynamicForm.IDynamicFormModel)">
+            <summary>
+            设置默认创建组织
+            </summary>
+            <param name="model"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.SetDefaultBillStatus(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            设置默认单据状态
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.BatchCopy(System.Collections.Generic.List{System.Object},System.Boolean)">
+            <summary>
+            批量复制
+            </summary>
+            <param name="pks"></param>
+            <param name="isCopyLinkEntry"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.BatchDraft(System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject})">
+            <summary>
+            批量保存
+            </summary>
+            <param name="objs"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.IsAllowExportCenter">
+            <summary>
+            是否允许引出中心
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetDataSqlWithoutPage">
+            <summary>
+            获取不包含分页的取数SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心取数；
+            <returns>取数SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetHeadSummarySql(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取单据头合计SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>单据头合计SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetEntrySummarySql(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取单据体合计SQL语句
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>单据体合计SQL语句</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetSqlParams">
+            <summary>
+            获取取数SQL参数
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <returns>取数SQL参数</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetDataForExportCenter(System.Int32,System.Int32,System.Boolean,System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam},System.Int32)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="start">起始行数</param>
+            <param name="rows">取数行数</param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <param name="getDataSql">不包含分页的取数SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <param name="totalRowCount">总行数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetHeadSummaryDataForExportCenter(System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam})">
+            <summary>
+            获取单据头汇总数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="headSummarySql">单据头汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetEntrySummaryDataForExportCenter(System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam})">
+            <summary>
+            获取单据体汇总数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="entrySummarySql">单据体汇总SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.SetQueryLimitParam(System.Boolean,Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.CommonFilter.FilterMetaData)">
+            <summary>
+            设置列表查询限制参数
+            </summary>
+            <param name="allowLimit">是否允许限制</param>
+            <param name="meta">业务对象元数据</param>
+            <param name="filterMeta">过滤元数据</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.IsQueryLimitValidByUser(System.Boolean)">
+            <summary>
+            是否过滤查询限制条件生效(用户参数)
+            </summary>
+            <param name="bosConfigUsed">是否应用BOS平台参数设置</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.GetRuntimeFilterSql(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.CommonFilter.FilterMetaData,System.String)">
+            <summary>
+            解释过滤条件设置，输出运行时SQL表达式
+            </summary>
+            <param name="meta">业务对象元数据</param>
+            <param name="filterMeta">过滤元数据</param>
+            <param name="filterSetting">过滤条件设置</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.CreateListQueryControlFilter(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.CommonFilter.FilterMetaData,System.String,System.Int32)">
+            <summary>
+            创建列表查询限制过滤条件
+            </summary>
+            <param name="meta">业务对象元数据</param>
+            <param name="filterMeta">过滤元数据</param>
+            <param name="dateFieldName">日期字段</param>
+            <param name="queryDays">查询天数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListModel.DropTempTable">
+            <summary>
+            清除列表取数过程中产生的所有临时表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.SqlbuilderFilter">
+            <summary>
+            列表过滤条件
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.PermissionItemId">
+            <summary>
+            进入列表时，改属性表明该验证哪个权限项的权限
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.ParentFormId">
+            <summary>
+            父窗体id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.QueryInfo">
+            <summary>
+            列表查询元数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.TableName">
+            <summary>
+            临时表名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.PkFieldName">
+            <summary>
+            主键名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.PKEntryFieldName">
+            <summary>
+            表体分录键名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.PKSubEntryFieldName">
+            <summary>
+            表体子分录键名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.IsIsolationOrg">
+            <summary>
+            是否需要组织隔离
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.ListSql">
+            <summary>
+            列表取数SQL
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.RowCount">
+            <summary>
+            已经获取的序时薄记录总数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.Limit">
+            <summary>
+            每页行数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.StartRow">
+            <summary>
+            开始行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.allowViewFieldList">
+            <summary>
+            单据可以查看/编辑的字段列表;
+            key:业务对象内码；value:有权限的列的标识集合
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.FieldKeyMap">
+            <summary>
+            字段名和SelectFieldKey的映射关系
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.EventsProxy">
+            <summary>
+            列表模型插件代理
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.FilterParameter">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.ListModel.IsBusy">
+            <summary>
+            是否繁忙的标识，IsBusy=true，则所有菜单点击后显示“请耐心等待”
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListFilterTrackModelService.CreateSqlBuilderParameter">
+            <summary>
+            重现构建sql参数，只查询单据内码和实体内码
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListFilterTrackModelService.AddExtListHeader(System.Collections.Generic.List{Kingdee.BOS.Core.List.ListHeader},System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.QueryElement.EntityTable})">
+            <summary>
+            
+            </summary>
+            <param name="extListheader"></param>
+            <param name="selectedEntityTables"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.AbstractListPrePolicy">
+            <summary>
+            列表预处理策略接口，抽象基类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.IListPrePolicy">
+            <summary>
+            列表预处理策略接口；
+            </summary>
+            <remarks>
+            通过实现本接口，对列表的必须加载字段、排序、过滤等进行预处理
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListPrePolicy.IListPrePolicy.GetMustLoadFields(Kingdee.BOS.Model.List.ListModel,Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter)">
+            <summary>
+            返回必须加载的字段集合
+            </summary>
+            <param name="model"></param>
+            <param name="sqlbuilderparameter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListPrePolicy.AbstractListPrePolicy.GetMustLoadFields(Kingdee.BOS.Model.List.ListModel,Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter)">
+            <summary>
+            返回必须加载的字段集合
+            </summary>
+            <param name="model"></param>
+            <param name="sqlbuilderparameter"></param>
+            <returns>集合，不为null</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListPrePolicy.AbstractListPrePolicy.TryAddEntityTable(Kingdee.BOS.Model.List.ListModel,Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter,Kingdee.BOS.Core.Metadata.FieldElement.Field)">
+            <summary>
+            尝试添加字段所在的实体到已选择实体中
+            </summary>
+            <param name="sqlbuilderparameter"></param>
+            <param name="field">此字段所在的实体</param>
+            <returns>如果指定实体未存在于已选实体列表，仅强制添加子单据头</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.AddBDControlFields">
+            <summary>
+            基础资料附加属性添加策略
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListPrePolicy.AddBDControlFields.SearchBaseDataField(Kingdee.BOS.Model.List.ListModel,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.QueryElement.SelectField}}@)">
+            <summary>
+            找出所有基础资料字段及其关键附属属性; 如找出币别+币别.精度属性
+            </summary>
+            <param name="model"></param>
+            <param name="dctFieldPropertys">记录每基础资料及其附属精度列表</param>
+            <returns>有关键附属的字段列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.ListPrePolicy.AddBDControlFields.AddSelectFieldKeys(Kingdee.BOS.Model.List.ListModel,Kingdee.BOS.Core.SqlBuilder.SqlBuilderParameter,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Core.Metadata.QueryElement.SelectField},System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.QueryElement.SelectField}},Kingdee.BOS.Core.CommonFilter.ColumnField,System.Collections.Generic.List{System.String}@)">
+            <summary>
+            添加需要加载的基础资料属性
+            </summary>
+            <param name="model"></param>
+            <param name="sqlbuilderparameter"></param>
+            <param name="dctBaseDataFields"></param>
+            <param name="dctFieldPropertys"></param>
+            <param name="selectField"></param>
+            <param name="selectFieldKeys"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.AddExtColumnHeader">
+            <summary>
+            列表表格扩展列添加策略
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.AddFuncPermissionDataScope">
+            <summary>
+            处理数据规则策略
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.AddOrgFields">
+            <summary>
+            加使用组织或者主业务组织
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.AddFlexFields">
+            <summary>
+            辅助属性纬度添加策略
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.AddFormatConditionFields">
+            <summary>
+            列表格式化条件字段添加策略
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.ListPrePolicy.AddPrecisionFields">
+            <summary>
+            数值字段控制精度字段添加策略
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.List.LogListModel">
+            <summary>
+            日志单据模型
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.LogListModel.GetListData(System.Int32,System.Int32,System.Boolean,System.String)">
+            <summary>
+            列表取数
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="needRefreshTree"></param>
+            <param name="orderInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.LogListModel.GetAllRecordsCount">
+            <summary>
+            获取所有记录
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.LogListModel.GetTotalBillCount">
+            <summary>
+            获取总单据数量
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.LogListModel.GetDataForExportCenter(System.Int32,System.Int32,System.Boolean,System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam},System.Int32)">
+            <summary>
+            获取序时薄数据
+            </summary>
+            <p>应用场景：</p>
+            1. 引出中心；
+            <param name="start">起始行数</param>
+            <param name="rows">取数行数</param>
+            <param name="isUseLocalCache">是否启用本地缓存</param>
+            <param name="getDataSql">不包含分页的取数SQL</param>
+            <param name="sqlParams">取数SQL参数</param>
+            <param name="totalRowCount">总行数</param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.LogListModel.LogContext">
+            <summary>
+            日志上下文
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.TreeListModel.C_CurrentGroupCatalogConfig">
+            <summary>
+            当前用户使用的分组纬度
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.TreeListModel._tvFilterParemeter">
+            <summary>
+            树形目录使用的附加过滤条件
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.List.TreeListModel._allMatchNodeIds">
+            <summary>
+            搜索的全部节点Id
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.SetContext(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.DynamicForm.IResourceServiceProvider)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="businessInfo"></param>
+            <param name="provider"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.SetBillBusinessInfo(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            
+            </summary>
+            <param name="businessInfo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.CreateSqlBuilder">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.Refresh">
+            <summary>
+            刷新
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetCurrentNodeData">
+            <summary>
+            生成节点数据的临时表，缓存表名
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetGroupFieldAliasName(Kingdee.BOS.Core.Metadata.FormElement.FormGroup)">
+            <summary>
+            获得分组字段名称，包含别名
+            </summary>
+            <param name="group"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.IsDisplayChildData">
+            <summary>
+            是否需要显示子节点的数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.ReBuildDataTable">
+            <summary>
+            重建取数表（或者视图）
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetGroupNodes(System.Object,System.Int32)">
+            <summary>
+            请求读取指定分组的子分组信息
+            </summary>
+            <param name="parentId">指定分组ID</param>
+            <param name="startRowIndex">开始索引</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetGroupNodes(System.Object,System.Int32,System.Int32)">
+            <summary>
+            请求读取指定分组的子分组信息
+            </summary>
+            <param name="parentId">指定分组ID</param>
+            <param name="startRowIndex">开始索引</param>
+            <param name="limit">加载数量，如果为负值，则表示不限制</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.SearchGroupNodes(System.String)">
+            <summary>
+            查询指定分组下的数据
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.SearchTreeModelData(System.String,Kingdee.BOS.Core.Metadata.FormElement.FormGroup)">
+            <summary>
+            获取树模型的数据
+            </summary>
+            <param name="value"></param>
+            <param name="group"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.SearchBaseFieldData(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,System.String)">
+            <summary>
+            获取基础资料组成的树（一层，不分页）
+            </summary>
+            <param name="baseDataField"></param>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.SearchGroupData(System.String,Kingdee.BOS.Core.Metadata.FieldElement.GroupField)">
+            <summary>
+            获取查询树
+            </summary>
+            <param name="value"></param>
+            <param name="groupField"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetActualExpandNodeIds(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.TreeNode},System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.TreeNode},System.Collections.Generic.List{System.String},System.Int32)">
+            <summary>
+            获取实际需要展开的节点
+            </summary>
+            <param name="sourceNodes">构建父子关系的节点</param>
+            <param name="fullPathNodes">铺平的全路径节点</param>
+            <param name="needExpandNodeIds">需要展开的节点</param>
+            <param name="depth">递归深度</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetExpandParentNode(System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.TreeNode})">
+            <summary>
+            根据指定节点获取全部父级节点
+            </summary>
+            <param name="nodeId">指定的节点</param>
+            <param name="fullPathNodes">铺平的全路径节点</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetFullTree(System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.TreeNode},System.Int32)">
+            <summary>
+            按照父子关系获取完整树
+            </summary>
+            <param name="parentId"></param>
+            <param name="sourceNodes"></param>
+            <param name="depth">递归调用深度</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetSearchFullPathNodes(Kingdee.BOS.Core.Permission.Objects.GroupFullPathQueryParameter)">
+            <summary>
+            获取查询节点下所有路径节点
+            </summary>
+            <param name="searchNodeId"></param>
+            <param name="groupQueryTreeParameter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.SaveGroupNodePosition(System.String,System.Int32,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.TreeNode})">
+            <summary>
+            存储分组树节点的位置区间信息
+            </summary>
+            <param name="parentId"></param>
+            <param name="startRowIndex"></param>
+            <param name="nodes"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.SaveLoadedGroupsInfo(System.String,System.Int32,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.TreeNode})">
+            <summary>
+            保存加载过的节点信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.GetFirstLevelParentId(System.String,System.Int32)">
+            <summary>
+            取得当前节点的一级父节点ID
+            </summary>
+            <param name="nodeId">当前节点ID</param>
+            <param name="depth">当前递归深度</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.IsTreeModel(Kingdee.BOS.Core.Metadata.FormElement.FormGroup)">
+            <summary>
+            是否树模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.DeleteFormGroup(System.Object[])">
+            <summary>
+            批量删除分组节点
+            </summary>
+            <param name="ids"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.DeleteFormGroupRecursive(System.Object)">
+            <summary>
+            删除分组节点，及所有子孙节点
+            </summary>
+            <param name="id"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.AddFormGroupLevel(System.String,System.String)">
+            <summary>
+            新增分组级次信息
+            </summary>
+            <param name="groupTableName">分组表名</param>
+            <param name="groupId">分组编号</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.UpdateFormGroupLevel(System.String)">
+            <summary>
+            更新分组级次信息
+            </summary>
+            <param name="groupTableName">分组表名称</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.UpdateFormGroupLevelByGroupId(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            根据分组编号更新分组级次信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="groupTableName"></param>
+            <param name="groupId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.List.TreeListModel.DeleteFormGroupLevelByGroupId(Kingdee.BOS.Context,System.String,System.Object[])">
+            <summary>
+            根据分组编号删除分组级次信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="groupTableName"></param>
+            <param name="objID"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.TreeListModel.CurrGroupId">
+            <summary>
+            当前采用的分组纬度
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.TreeListModel.CurrGroupParentId">
+            <summary>
+            点击选择的分组节点，无论多选、单选该属性只指向一个值，单选时与CurrSelParentId属性相同
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.TreeListModel.CurrSelectIds">
+            <summary>
+            当前选择的分组节点内码(含多选)，多选时格式为111,222,333
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.TreeListModel.GroupNodeInfo">
+            <summary>
+            字典，缓存已经取过数据的节点及其临时表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.TreeListModel.LoadedGroupNodes">
+            <summary>
+            加载过的分组树节点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.TreeListModel.GroupNodePosition">
+            <summary>
+            加载过的分组节点所在位置区间
+            比如：0 - 50 或 51 - 100
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.TreeListModel.ActualSearchExpandNodeIds">
+            <summary>
+            实际展开的节点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.List.TreeListModel.TreeViewFilterParameter">
+            <summary>
+            构建树形目录时对应的过滤条件(主要是数中有数的情况，
+            如组织下的部门，组织本身是棵树，部门是棵树，实际的应用中会建立一个树，
+            选中树的组织节点时列表显示其下所有部门，可以通过这个参数转递过滤条件)
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.Bill.LogModel">
+            <summary>
+            日志单据模型类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.LogModel.#ctor">
+            <summary>
+            日志单据模型类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Bill.LogModel.Load(System.Object)">
+            <summary>
+            
+            </summary>
+            <param name="pk"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Bill.LogModel.LogContext">
+            <summary>
+            日志上下文
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.InitiObject">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.GetSchemeEntityInstance">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.ClearScheme">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.PostBack(System.String,System.Object,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="key"></param>
+            <param name="value"></param>
+            <param name="row"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.ParseSetting(System.Boolean)">
+            <summary>
+            尝试解析用户配置，把配置信息赋给辅助对象(FilterObject等)；
+            如果用户配置有误，如过滤条件设置不完整，则应该抛出错误，给出提示
+            </summary>
+            <param name="throwError">是否往外抛出错误</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.CheckFilter">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.ExpendFilterScheme(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            
+            </summary>
+            <param name="filterscheme"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.GetFilterParameter">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.InitFieldList(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            初始化单据过滤界面可选字段列表
+            </summary>
+            <param name="formmetadata">关联的单据元数据据</param>
+            <param name="filterMetadata"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.AddFilterObjectField(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.LookUpObject},System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.LookUpObject},Kingdee.BOS.Core.Report.RptKeyWordField)">
+            <summary>
+            
+            </summary>
+            <param name="objs"></param>
+            <param name="objsAssistant"></param>
+            <param name="keyWordField"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.AddColumnObjectField(Kingdee.BOS.Core.Report.RptFilterGridField)">
+            <summary>
+            
+            </summary>
+            <param name="field"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.GetFilterField(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.SetSummaryObject(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.Metadata.ControlElement.LayoutInfo)">
+            <summary>
+            绑定汇总字段
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.BaseDataParentFormId">
+            <summary>
+            基础资料字段父对象（数据验权）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.ReportBusinessInfo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.FilterFieldInfo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ReportFilter.SQLReportFilterModel.SQLFilterObject">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.InitFieldList(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            初始化单据过滤界面可选字段列表
+            </summary>
+            <param name="formmetadata">关联的单据元数据据</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.AddFilterFields(Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            
+            </summary>
+            <param name="filterMetadata"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.SetVchInfoField">
+            <summary>
+            设置凭证字段
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.UpdateNextEntryScheme(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="formid"></param>
+            <param name="SchemeId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.GetUserOrg">
+            <summary>
+            获取指定用户组织用户关系
+            </summary>      
+            <returns>组织列表</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.BaseDataParentFormId">
+            <summary>
+            基础资料字段父对象（数据验权）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.FilterObjectFormId">
+            <summary>
+            报表过滤对象取报表表单id（不确定是否与BaseDataParentFormId一致，新增属性）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.ReportBusinessInfo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.ReportFilter.SysReportFilterModel.FilterFieldInfo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.Report.CrossReportModel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.CrossReportModel._closed">
+            <summary>
+            标示是否已经关闭了报表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.CrossReportModel._filterParameter">
+            <summary>
+            过滤条件参数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.CrossReportModel.FinishQueryingData">
+            <summary>
+            查询结束后判断是否要强制关闭报表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.CrossReportModel.GetReportServiceParameter">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.IsQueryingData">
+            <summary>
+            是否正在查询数据（上一个查询执行完成后才可以开始执行下一个查询）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.FilterParameter">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.ReportProperty">
+            <summary>
+            报表属性
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.SettingInfo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.RowCount">
+            <summary>
+            已经获取的记录总数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.DataSource">
+            <summary>
+            列表查询数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.EventsProxy">
+            <summary>
+            列表模型插件代理
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.ReportTitles">
+            <summary>
+            报表标题
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.CrossReportModel.RptParams">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.Report.MoveReportModel">
+            <summary>
+            分页报表模型  
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.Report.SysReportModel">
+            <summary>
+            系统报表模型类
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.SysReportModel._closed">
+            <summary>
+            标示是否已经关闭了报表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetNewRptParams">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.SysReportModel._isolationOrgId">
+            <summary>
+            隔离组织内码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.SysReportModel._isolationOrgList">
+            <summary>
+            隔离组织列表
+            </summary>
+        </member>
+        <!-- 对于成员“F:Kingdee.BOS.Model.Report.SysReportModel._filterParameter”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.SetFilterParameter(Kingdee.BOS.Core.CommonFilter.FilterParameter)">
+            <summary>
+            
+            </summary>
+            <param name="filterParameter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetRow(System.Data.DataRow)">
+            <summary>
+            
+            </summary>
+            <param name="dr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.InitParam">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.DropALLTable">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetRowCount">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.Dispose(System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="disposing"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.Close">
+            <summary>
+            关闭报表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.Refresh">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetData(System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.FinishQueryingData">
+            <summary>
+            查询结束后判断是否要强制关闭报表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetExportData(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="position"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.SetModelInfo(Kingdee.BOS.Core.Report.IReportData)">
+            <summary>
+            
+            </summary>
+            <param name="reportData"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetReportServiceParameter">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetSummaryData">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetMaxSummaryDecimalData">
+            <summary>
+            获得列表最大精度数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.FuncPermissionAuth(System.String[],System.String,System.String,System.Boolean)">
+            <summary>
+            报表验证数据操作权限
+            </summary>
+            <param name="ids"></param>
+            <param name="strPermissionItemId"></param>
+            <param name="strFuncName"></param>
+            <param name="bUseFilterScope"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.GetNotAllowFieldList">
+            <summary>
+            获得无权限的列
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.IsAllowViewField(System.String)">
+            <summary>
+            字段是否允许查看
+            </summary>
+            <param name="fieldKey">字段标识</param>
+            <returns>是否允许</returns>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.SysReportModel.orgIsolationKey">
+            <summary>
+            组织隔离字段
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.SysReportModel.normalFieldAllow">
+            <summary>
+            普通的字段授权验证
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.SysReportModel.dpOrgFieldAllow">
+            <summary>
+            组织隔离的字段授权验证
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SysReportModel.IsAllowViewField(System.Int64,System.String)">
+            <summary>
+            组织隔离验字段权限
+            </summary>
+            <param name="orgVal"></param>
+            <param name="fieldKey"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.IsQueryingData">
+            <summary>
+            是否正在查询数据（上一个查询执行完成后才可以开始执行下一个查询）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel._notAllowViewFieldList">
+            <summary>
+            无权查看的字段列表;
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.IdentityFieldName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.DataSource">
+            <summary>
+            列表查询数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.ReportHeader">
+            <summary>
+            表头
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.ReportHeaderForDesigner">
+            <summary>
+            扩展列信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.DynamicHeader">
+            <summary>
+            报表动态分组汇总列信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.ReportTitles">
+            <summary>
+            报表标题
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.ReportProperty">
+            <summary>
+            报表属性
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.RptParams">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.TableName">
+            <summary>
+            临时表名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.PkFieldName">
+            <summary>
+            主键名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.IsolationOrgId">
+            <summary>
+            隔离组织内码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.IsolationOrgList">
+            <summary>
+            隔离组织列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.RowCount">
+            <summary>
+            已经获取的记录总数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.Limit">
+            <summary>
+            每页行数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.StartRow">
+            <summary>
+            开始行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.FilterParameter">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.SummaryFields">
+            <summary>
+            分组汇总属性
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.EventsProxy">
+            <summary>
+            列表模型插件代理
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.OnlyDspSumData">
+            <summary>
+            用户参数是否仅显示汇总
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.DataSourceForceSort">
+            <summary>
+            数据源强制排序（解决DataSource没有排序问题,平台启用并行maxdop 1无法解决）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.OrgIsolationKey">
+            <summary>
+            组织隔离标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SysReportModel.VchInfo">
+            <summary>
+            报表凭证信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.MoveFirst">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.MoveLast">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.MoveNext">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.MovePrev">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.MoveTo(System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="pos"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.GetReportServiceParameter">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.GetData(System.Int32,System.Int32)">
+            <summary>
+            获取数据
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.GetExportData(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <param name="position"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.DropExportTempTable(Kingdee.BOS.Core.Report.ReportServiceParameter)">
+            <summary>
+            分页报表每个维度导出需要及时清理临时表（单独的临时表）
+            </summary>
+            <param name="para"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.ExportMoveRptAllPage">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.SetModelInfo(Kingdee.BOS.Core.Report.IReportData)">
+            <summary>
+            
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.GetNewRptParams">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.InitRptParams">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.DropALLTable">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.MoveReportModel.Refresh">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.MoveReportModel.CurrentPosition">
+            <summary>
+            当前报表页，非当前表格页
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.MoveReportModel.ListCount">
+            <summary>
+            分页列表总数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.MoveReportModel.CurrentListConditionData">
+            <summary>
+            分页报表当前页过滤条件数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.MoveReportModel.ConditionDataTable">
+            <summary>
+            分页条件全集
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.Report.SQLReportModel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.Report.SQLReportModel._isStoredProc">
+            <summary>
+            是否存储过程
+            </summary>
+        </member>
+        <!-- 对于成员“F:Kingdee.BOS.Model.Report.SQLReportModel._filterParameter”忽略有格式错误的 XML 注释 -->
+        <member name="F:Kingdee.BOS.Model.Report.SQLReportModel.rptGridFields">
+            <summary>
+            列表显示列
+            </summary>
+        </member>
+        <!-- 对于成员“M:Kingdee.BOS.Model.Report.SQLReportModel.InitParam”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.InitData">
+            <summary>
+            初始化数据
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.GetData(System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.CreateSqlAndTempTable">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.SetSummaryFields(Kingdee.BOS.Core.CommonFilter.SQLFilterParameter)">
+            <summary>
+            
+            </summary>
+            <param name="filterParameter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.GetSummaryData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field},System.Collections.Generic.List{Kingdee.BOS.Core.List.ListHeader})">
+            <summary>
+            获取合计类型数据
+            </summary>
+            <param name="summaryFields"></param>
+            <param name="listHeaders"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.BuildSqlForSummary(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field},System.Collections.Generic.List{Kingdee.BOS.Core.List.ListHeader})">
+            <summary>
+            获取查询语句
+            </summary>
+            <param name="summaryFields"></param>
+            <param name="listHeaders"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.Close">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.GetRowCount">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.DropALLTable">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.Dispose(System.Boolean)">
+            <summary>
+            重载基类销毁对象函数, 销毁本派生类相关的对象;
+            </summary>
+            <param name="disposing">销毁时机：显式调用强制销毁(true)/隐式调用自动销毁(false)</param>
+            <remarks></remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.SQLReportModel.Refresh">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SQLReportModel.IsQueryingData">
+            <summary>
+            是否正在查询数据（上一个查询执行完成后才可以开始执行下一个查询）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SQLReportModel.TableName">
+            <summary>
+            临时表名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SQLReportModel.FilterParameter">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SQLReportModel.RptGridFields">
+            <summary>
+            列表显示列
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SQLReportModel.RowCount">
+            <summary>
+            已经获取的记录总数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SQLReportModel.Limit">
+            <summary>
+            每页行数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.SQLReportModel.StartRow">
+            <summary>
+            开始行
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.TreeReportModel.GetTreeNodes(System.Object)">
+            <summary>
+            请求读取指定分组的子分组信息
+            </summary>
+            <param name="parentId">指定分组ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.TreeReportModel.InitRptParams">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.Report.TreeReportModel.GetData(System.Int32,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="start"></param>
+            <param name="rows"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.TreeReportModel.CurrGroupId">
+            <summary>
+            当前采用的分组纬度Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.Report.TreeReportModel.CurrGroupParentId">
+            <summary>
+            当前选择的分组节点内码
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.SystemParameter.SystemParameterBaseModel">
+            <summary>
+            用户参数设置
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.SystemParameter.SystemParameterBaseModel.BusinessObjectId">
+            <summary>
+            业务对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.SystemParameter.SystemParameterBaseModel.ParameterLevel">
+            <summary>
+            参数级别
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.SystemParameter.SystemParameterBaseModel.IsGlobalUserParameter">
+            <summary>
+            是否为全局用户参数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.SystemParameter.SystemParameterModel.SetContext(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.DynamicForm.IResourceServiceProvider)">
+            <summary>
+            set context
+            </summary>
+            <param name="ctx"></param>
+            <param name="businessInfo"></param>
+            <param name="provider"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.SystemParameter.SystemParameterModel.Save(Kingdee.BOS.Orm.OperateOption)">
+            <summary>
+            save parameter
+            </summary>
+            <param name="option"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.SystemParameter.SystemParameterModel.GetParameterLevel1Messge">
+            <summary>
+            get Parameter Level equal 1's message
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.SystemParameter.SystemParameterModel.AddOperateResult(Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            add operate result
+            </summary>
+            <param name="result"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.SystemParameter.SystemParameterModel.WriteLog(Kingdee.BOS.Core.Log.LogObject)">
+            <summary>
+            写上机操作日志
+            </summary>
+            <param name="logObject"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.SystemParameter.SystemParameterModel.MergeDynamicObject(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            融合两个DynamicObject，达到获取到默认值的效果
+            </summary>
+            <param name="mainDy">将加载到实体上的数据包</param>
+            <param name="seDy">实体上只有默认数据的全新数据包</param>
+            <returns>重新构建好的实体数据</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Model.SystemParameter.SystemParameterModel.ParameterContext">
+            <summary>
+            系统参数上下文数据
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.Warn.WarnModel">
+            <summary>
+             预警平台模型
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel._defaultSelectEntity">
+            <summary>
+            根据元数据解析出的实体默认选择
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.InitFieldList(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            初始化单据过滤界面可选字段列表
+            </summary>
+            <param name="formmetadata">关联的单据元数据据</param>
+            <param name="filterMetadata"></param>
+        </member>
+        <member name="F:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel._imgElementTypeList">
+            <summary>
+            特殊的字段类型 60015文件服务器图片 ， 1011 图片，82473 单据体图片,60014附件字段
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.GetFlexPropAppearance(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Core.Metadata.FormMetadata}@)">
+            <summary>
+            获取弹性域纬度实际指向的外观类；需要据此外观类构建值编辑器
+            </summary>
+            <param name="selectField">弹性域纬度描述，如辅助属性.颜色</param>
+            <param name="relateFlexField">弹性域关联字段，如单据上的辅助属性</param>
+            <param name="dctFlexFormMetadata">缓存，缓存弹性域元数据，避免重复加载</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.AddColumnField(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.EntityElement.EntityAppearance,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance)">
+            <summary>
+            添加字段到可选显示隐藏列集合
+            </summary>
+            <param name="selectField">待添加字段</param>
+            <param name="fieldAppearance">字段对应的模版</param>
+            <param name="refFieldAppearance">弹性域字段纬度对应的实际模版</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.AddSortField(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance)">
+            <summary>
+            添加字段到可选显示隐藏列集合
+            </summary>
+            <param name="selectField">待添加字段</param>
+            <param name="fieldAppearance">字段对应的模版</param>
+            <param name="refFieldAppearance">弹性域字段纬度对应的实际模版</param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.AddFilterField(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,Kingdee.BOS.Core.Metadata.FieldElement.FieldAppearance,System.String,Kingdee.BOS.LocaleValue)">
+            <summary>
+            添加字段到可选显示隐藏列集合
+            </summary>
+            <param name="selectField">待添加字段</param>
+            <param name="fieldAppearance">字段对应的模版</param>
+            <param name="refFieldAppearance">弹性域字段纬度对应的实际模版</param>
+            <param name="fieldName"></param>
+            <param name="Caption"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.FilterSelectFields(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.QueryElement.SelectField},Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            通过权限判断，去掉没有权限的字段
+            </summary>
+            <param name="selectFields"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.InitiObject">
+            <summary>
+            初始化关键变量; 重载基类方法，附加需要初始化的辅助对象
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.ExpendFilterScheme(Kingdee.BOS.Core.CommonFilter.FilterScheme)">
+            <summary>
+            把数据库读取出来的方案明细资料，展开到方案明细临时管理对象上，以便随意编辑；
+            重载基类方法，展开实体选择配置；标准过滤器不包含实体选择，只有单据序时簿才有；
+            </summary>
+            <param name="filterscheme"></param>
+            <remarks>
+            基类已经根据加载的内容重新构建了SchemeEntity对象，因此，默认实体选择，需要单独变量存储
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.LoadSchemeEntity">
+            <summary>
+            获取设计时设计的默认过滤方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.ParseSetting(System.Boolean)">
+            <summary>
+            尝试解析配置；通过把配置信息传递个辅助对象，由辅助对象进行解析其合理性；
+            重载基类方法，主要优先根据分录选择信息，限定其他辅助对象的字段范围
+            </summary>
+            <param name="throwError"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.GetFilterParameter(Kingdee.BOS.Core.CommonFilter.IRegularFilterParameter)">
+            <summary>
+            获得过滤条件参数
+            </summary>
+            <param name="regularFilterParameter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.ChangeEntitySelection(System.String)">
+            <summary>
+            分录选择重新选择，需要调整相关辅助管理对象的字段可选范围
+            </summary>
+            <param name="selection"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.EntityObject">
+            <summary>
+            分录选择管理对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.IsDspDetailInfo">
+            <summary>
+            显示表体
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.SchemeEntity">
+            <summary>
+            当前编辑的过滤方案明细信息，用于缓存用户编辑的临时数据；
+            本对象仅包含标准过滤方案明细信息；其他用户自定义的字段，通过标准的动态表单字段读取、设置方式管理
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.WNReportFilter.WNReportFilterModel.SelectFields">
+            <summary>
+            用于合并过滤条件之后对自定义字段过滤
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Model.WNReport.WNReportModel">
+            <summary>
+            系统报表模型类
+            </summary>
+        </member>
+        <!-- 对于成员“F:Kingdee.BOS.Model.WNReport.WNReportModel._filterParameter”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.InitParam">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.GetDocPreviewConfig(Kingdee.BOS.Core.Report.PlugIn.Args.WNDevRptConfigArgs)">
+            <summary>
+            报表预览打印配置信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.GetSqlOverDataSet(Kingdee.BOS.Core.Metadata.FormElement.WNReportForm)">
+            <summary>
+            SQL增强报表取数
+            </summary>
+            <param name="form"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.SetSqlOverDataSetRelation(System.Data.DataSet,Kingdee.BOS.Core.Metadata.WNReport.SqlOver.WNSqlOverReportInfo)">
+            <summary>
+            设置各数据源之间的关系
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.AddQuoteSymbol(System.String,System.String,System.String)">
+            <summary>
+            where (not) in的关键字替换成有单引号的值
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.ToSqlQueryString(Kingdee.BOS.Core.SqlBuilder.QueryObject,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            直接根据查询对象生成查询sql
+            </summary>
+            <param name="oQuery"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.Dispose(System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="disposing"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.Refresh">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Model.WNReport.WNReportModel.SetBillBusinessInfo(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            
+            </summary>
+            <param name="businessInfo"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Model.WNReport.WNReportModel.FilterParameter">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Model.WNReport.WNReportModel.EventsProxy">
+            <summary>
+            列表模型插件代理
+            </summary>
+        </member>
+    </members>
+</doc>

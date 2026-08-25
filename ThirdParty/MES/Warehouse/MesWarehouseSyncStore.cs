@@ -28,12 +28,14 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Warehouse
                 "SELECT S.FSTOCKID AS MesStockId, S.FNUMBER AS MesNumber, " +
                 "ISNULL(L.FNAME, '') AS MesName, " +
                 "ISNULL(CONVERT(VARCHAR(20), S.FSTOCKPROPERTY), '') AS MesStockProperty, " +
-                "ISNULL(CONVERT(VARCHAR(10), S.FISOPENLOCATION), '0') AS MesIsOpenLocation " +
+                "ISNULL(CONVERT(VARCHAR(10), S.FISOPENLOCATION), '0') AS MesIsOpenLocation, " +
+                "ISNULL(CONVERT(VARCHAR(50), S.{2}), '') AS MesManagementSystem " +
                 "FROM T_BD_STOCK S " +
                 "LEFT JOIN T_BD_STOCK_L L ON S.FSTOCKID = L.FSTOCKID AND L.FLOCALEID = {0} " +
                 "WHERE S.FSTOCKID = {1}",
                 localeId,
-                stockId);
+                stockId,
+                MesWarehouseApiConfig.ManagementSystemField);
 
             DynamicObjectCollection rows = DBUtils.ExecuteDynamicObject(ctx, sql);
             if (rows == null || rows.Count == 0)
@@ -48,7 +50,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Warehouse
                 Number = ReadString(row, "MesNumber"),
                 Name = ReadString(row, "MesName"),
                 StockProperty = ReadString(row, "MesStockProperty"),
-                IsOpenLocation = ReadString(row, "MesIsOpenLocation")
+                IsOpenLocation = ReadString(row, "MesIsOpenLocation"),
+                ManagementSystem = ReadString(row, "MesManagementSystem")
             };
         }
 

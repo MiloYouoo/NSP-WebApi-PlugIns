@@ -11,6 +11,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Bom.ServicePlugIn
 {
     /// <summary>
     /// 物料清单（ENG_BOM）空操作 F_NSP_2Mes 及审核 Audit：将已审核物料清单同步至 MES。
+    /// 仅使用组织编码 100（集团）的物料清单会同步；分配到其他组织的副本静默跳过。
     /// 子项为树形单据体 FTreeEntity（TreeEntity），数据表 T_ENG_BOMCHILD。
     /// </summary>
     [HotUpdate]
@@ -43,14 +44,13 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Bom.ServicePlugIn
                 return;
             }
 
-            bool skipIfSynced = isSyncButton;
             foreach (DynamicObject entity in e.DataEntitys)
             {
-                SyncOneBom(entity, skipIfSynced);
+                SyncOneBom(entity, isSyncButton);
             }
         }
 
-        private void SyncOneBom(DynamicObject entity, bool skipIfSynced)
+        private void SyncOneBom(DynamicObject entity, bool isSyncButton)
         {
             string bomId = MesBomMapper.GetBomId(entity);
             if (string.IsNullOrWhiteSpace(bomId) || !Regex.IsMatch(bomId, @"^\d+$"))
@@ -60,7 +60,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Bom.ServicePlugIn
 
             try
             {
-                MesBomSyncExecutor.SyncBom(this.Context, bomId, skipIfSynced);
+                MesBomSyncExecutor.SyncBom(this.Context, bomId, isSyncButton);
             }
             catch (Exception ex)
             {

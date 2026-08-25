@@ -180,6 +180,11 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory
                     MesInventoryCustomFieldCodes.ToValidity,
                     entry.ExpiryDate,
                     importFlag: true,
+                    importFlagValue: true),
+                BuildCustomField(
+                    MesInventoryCustomFieldCodes.QualityStatus,
+                    entry.StockStatusName,
+                    importFlag: true,
                     importFlagValue: true)
             };
         }

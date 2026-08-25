@@ -1,0 +1,1452 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.ExcelPrint.Core</name>
+    </assembly>
+    <members>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.CreateTemplate(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            根据元数据生成Excel打印模板
+            </summary>
+            <param name="ctx"></param>
+            <param name="metadata"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.FillBillDataToTemplate(Kingdee.BOS.Context,System.String,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.String},System.Boolean,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})">
+            <summary>
+            将单据数据填充到Excel打印模板
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId">单据标识</param>
+            <param name="templates">模板数据集</param>
+            <param name="printPara">答应参数</param>
+            <param name="billPks">模板内码-单据数据内码键值对集合</param>
+            <param name="isMerged">是否是合并打印</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.TemplateIslegal(System.Byte[],System.String,System.String@)">
+            <summary>
+            通过判断文件是否存在以业务对象ID命名的sheet，如果没有则将该模板视为非法
+            </summary>
+            <param name="template"></param>
+            <param name="targetFormId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.TemplateIsException(System.Byte[],System.String@)">
+            <summary>
+            判断模板能否打开
+            </summary>
+            <param name="template"></param>
+            <param name="msg"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.FillBillDataToTemplateForExportAction(Kingdee.BOS.Context,System.String,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.String},System.Boolean,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})">
+            <summary>
+            为导出填充单据数据到模板中
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <param name="templates">模板列表</param>
+            <param name="printPara">导出设置</param>
+            <param name="billPks">单据列表</param>
+            <param name="isMerged">是否合并打印</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.FillBillDataToTemplateForExportAction(Kingdee.BOS.Context,System.String,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.String},System.Boolean,Kingdee.BOS.ExcelPrint.Core.InvokeType,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})">
+            <summary>
+            为导出填充单据数据到模板中
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <param name="templates">模板列表</param>
+            <param name="printPara">导出设置</param>
+            <param name="billPks">单据列表</param>
+            <param name="isMerged">是否合并打印</param>
+            <param name="type">调用类型</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.IsContained(System.String,System.String[])">
+            <summary>
+            判断字符串是否被包含在某个列表内
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.FillBillDataOneByOne(Kingdee.BOS.Context,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.String,System.Collections.Generic.List{System.String},System.String@)">
+            <summary>
+            根据Excel打印模板引出数据，一张单据对应一个Excel文件
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="templateId"></param>
+            <param name="billPks"></param>
+            <param name="templateName"></param>
+            <returns>文件流列表，Item1：单据编号（若有）或GUID，Item2：文件流</returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.FillBillDataOneByOne(Kingdee.BOS.Context,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.String,System.Collections.Generic.List{System.String},Kingdee.BOS.ExcelPrint.Core.InvokeType,System.String@,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})">
+            <summary>
+            根据Excel打印模板引出数据，一张单据对应一个Excel文件
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <param name="templateId">模板列表</param>
+            <param name="billPks">单据列表</param>
+            <param name="type">调用类型</param>
+            <param name="templateName">模板名称</param>
+            <returns>文件流列表，Item1：单据编号（若有）或GUID，Item2：文件流</returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.FillBillDataOneByOneInZip(Kingdee.BOS.Context,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.String},System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})">
+            <summary>
+            根据Excel打印模板引出数据，按模板一张单据对应一个Excel文件，最后打包成一个zip文件
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dctPks">key：模板ID value：单据内码列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.ExcelPrintUtils.FillBillDataOneByOneInZip(Kingdee.BOS.Context,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.String},Kingdee.BOS.ExcelPrint.Core.InvokeType,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})">
+            <summary>
+            根据Excel打印模板引出数据，按模板一张单据对应一个Excel文件，最后打包成一个zip文件
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <param name="dctPks">单据内码列表</param>
+            <param name="type">调用类型</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.AttachmentInfoHandler.LoadAttachmentIds(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            获取附件内码
+            </summary>
+            <param name="entity"></param>
+            <param name="billId"></param>
+            <param name="entryIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.AttachmentInfoHandler.LoadHeadAttachmentValueInfo(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo},System.String)">
+            <summary>
+            获取单据头附件
+            </summary>
+            <param name="entity"></param>
+            <param name="fields"></param>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.AttachmentInfoHandler.LoadEntryAttachmentValueInfo(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo},System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            获取单据体附件
+            </summary>
+            <param name="entity"></param>
+            <param name="fields"></param>
+            <param name="billId"></param>
+            <param name="entryIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.AttachmentInfoHandler.LoadEntryAttachmentValueInfoGroup(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo},System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            获取单据体附件，按单据体内码分组
+            </summary>
+            <param name="entity"></param>
+            <param name="fields"></param>
+            <param name="billId"></param>
+            <param name="entryIds"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo.PrimaryKey">
+            <summary>
+            单据数据主键
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo.Number">
+            <summary>
+            单据编号或单据体序号
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.LoadDynamicFormDataCache(System.String)">
+            <summary>
+            支持动态表单打印，从缓存中获取数据包
+            </summary>
+            <param name="pageId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.InitFieldInfos(System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo})">
+            <summary>
+            初始化字段信息，主要是对字段信息进行分类过滤
+            </summary>
+            <param name="fieldInfos"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.JoinStringForMerge(Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo,System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject},System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo},System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Permission.FieldAuthResult}},System.Tuple{System.Boolean,Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            合并打印时，合并单据头字段
+            </summary>
+            <param name="retData">合并后的数据对象</param>
+            <param name="bakAllDatas">所有单据数据包</param>
+            <param name="headFields">单据头待合并字段</param>
+            <param name="allAllowFieldList">字段权限</param>
+            <param name="useOrgFilterAndOrgField">是否组织隔离</param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.CreateFormDataHandler(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Boolean,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo}},System.Collections.Concurrent.ConcurrentDictionary{System.String,System.Byte[]},System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Permission.FieldAuthResult}},System.Tuple{System.Boolean,Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            创建表单数据处理对象
+            </summary>
+            <param name="billData">表单数据</param>
+            <param name="forExport">是否导出</param>
+            <param name="dctFields">字段列表，用于加载文件图片缓存</param>
+            <param name="fileImageCache">文件图片缓存对象</param>
+            <param name="allAllowFieldList">字段权限对象</param>
+            <param name="useOrgFilterAndOrgField">组织隔离对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.MergeBillDatasInOne(System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject})">
+            <summary>
+            将所有单据的分录都合并到第一张单据中
+            </summary>
+            <param name="datas">单据数据，建议排序后再调用本方法以获得预期效果</param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.FilterEntryData(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.String,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection},Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            过滤实体数据
+            </summary>
+            <param name="entry">当前实体</param>
+            <param name="parentPkField"></param>
+            <param name="rawEntryDatas">分录ID-子分录数据包</param>
+            <param name="filteredDatas">已排序已过滤的数据包</param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.ParseEntryFilters(System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            将单据体过滤条件转换成可用于查询的过滤条件
+            </summary>
+            <param name="rawFilters"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.GetseOrgFilterAndOrgField">
+            <summary>
+            判断是否组织隔离
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.GetAllowFieldList(System.String[])">
+            <summary>
+            获取字段权限数据
+            </summary>
+            <param name="pks"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.CreateCellValueInfos(System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo},Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.FormDataHandler)">
+            <summary>
+            创建格式化后的数据对象
+            </summary>
+            <param name="fieldInfos"></param>
+            <param name="formDataHandler"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.FillEntryAttachmentValueInfos(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.String,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo})">
+            <summary>
+            填充单据体附件信息
+            </summary>
+            <param name="entity"></param>
+            <param name="billId"></param>
+            <param name="entryDatas"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.CreateEntityAttachmentValueInfos(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            获取单据体附件信息
+            </summary>
+            <param name="entity"></param>
+            <param name="billId"></param>
+            <param name="entryIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.CreateHeadAttachmentValueInfos(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.String)">
+            <summary>
+            获取单据头附件信息
+            </summary>
+            <param name="entity"></param>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.GetWorkflowNodeValueInfos(System.String,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo})">
+            <summary>
+            获取工作流节点的数据
+            </summary>
+            <param name="billId"></param>
+            <param name="fields"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.GetWorkflowEntryValueInfos(System.String,System.String,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo})">
+            <summary>
+            获取工作流作为单据体的数据
+            </summary>
+            <param name="billId"></param>
+            <param name="fields"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BusinessDataHandler.GetGetWorkflowFieldValue(System.String,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo)">
+            <summary>
+            获取工作流字段数据
+            </summary>
+            <param name="entityKey"></param>
+            <param name="nodeData"></param>
+            <param name="field"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.FormDataHandler.GetStampByPhysicalPath(System.String)">
+            <summary>
+            通过物理路径获取图章图片 
+            </summary>
+            <param name="fileName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.FormDataHandler.GetFieldPermission(System.Collections.Generic.List{Kingdee.BOS.Core.Permission.FieldAuthResult},System.Boolean,System.Int64,System.String)">
+            <summary>
+            获取字段是否有权
+            </summary>
+            <param name="authResults">字段权限验证结果</param>
+            <param name="isUseOrgFilter">是否启用组织隔离</param>
+            <param name="orgValue">组织值</param>
+            <param name="fieldKey">需要校验的字段(这里需要注意，基础资料的子字段应该传入基础资料字段标识校验)</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.FormDataHandler.GetPKValue">
+            <summary>
+            返回单据主键
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.FormDataHandler.GetPKValue(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            返回对应实体的主键
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.MetadataHandler.GetSqlReportFieldInner(System.Boolean)">
+            <summary>
+            获取直接SQL账表关键字
+            </summary>
+            <returns>key-caption</returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NoteTemplateHandler.PackageGroupField(System.String)">
+            <summary>
+            字符串转换为待分组标识的关键字
+            </summary>
+            <param name="field"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumFormatter.Format(System.String,System.String)">
+            <summary>
+            将字符串转换成指定样式，如果转换失败则原样返回数据
+            </summary>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumFormatter.Format(System.String)">
+            <summary>
+            将字符串转换成指定样式，如果转换失败则原样返回数据
+            </summary>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumFormatter.RoundForAmount(System.String)">
+            <summary>
+            金额四舍五入取两位小数
+            </summary>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.None">
+            <summary>
+            默认值，支持xml持久化处理，默认为0时的强制转换(使用时没有初始化）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.DBNum1">
+            <summary>
+            中文小写数字
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.DBNum2">
+            <summary>
+            中文大写数字
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.Dollar">
+            <summary>
+            中文美元样式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.RMB">
+            <summary>
+            中文人民币样式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.RMBDZ">
+            <summary>
+            中文人民币带整样式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.RMBYDZ">
+            <summary>
+            中文人民币带整样式(圆)
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.DBNum11">
+            <summary>
+            英文数字
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.DBNum12">
+            <summary>
+            英文美元大写样式（美分）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.DBNum13">
+            <summary>
+            英文人民币样式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.DBNum14">
+            <summary>
+            英文大写样式（美分）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.ENG_Cents2">
+            <summary>
+            英文大写样式（美分2）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.ENG_Dollars">
+            <summary>
+            英文大写样式（元）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.ENG_Point">
+            <summary>
+            英文大写样式（美点）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.ENG_Fraction">
+            <summary>
+            英文大写样式（分数）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.NumStyle.N1031">
+            <summary>
+            欧洲大陆派小数样式
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataProvider.AbstractDataProvider.GetPkValueForMerge(System.String[])">
+            <summary>
+            获取合并打印所需的内码，用于确定使用哪些模板
+            </summary>
+            <param name="context"></param>
+            <param name="formId"></param>
+            <param name="pks"></param>
+            <returns></returns>
+        </member>
+        <!-- 对于成员“M:Kingdee.BOS.ExcelPrint.Core.Export.DataProvider.AbstractDataProvider.LoadCellValueInfos(System.Byte[],System.Object[],System.Boolean,System.Boolean,System.Collections.Generic.List{System.String},System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.DataProvider.DataProviderOnServer.LoadAttachment(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.List{Kingdee.BOS.Core.Attachment.AttachmentKey},Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter)">
+            <summary>
+            根据单据信息加载附件列表
+            </summary>
+            <param name="ctx"></param>
+            <param name="info"></param>
+            <param name="attachementKeys">附件参数</param>
+            <param name="queryParam">查询参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.ToBufferCore(System.String,System.Collections.Generic.List{System.String},System.Collections.Generic.Dictionary{System.String,System.Object},System.String@,System.Boolean,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})">
+            <summary>
+            根据Excel打印模板引出数据，一张单据对应一个Excel文件
+            </summary>
+            <param name="templateId"></param>
+            <param name="billPks"></param>
+            <returns>文件流列表，Item1：单据编号（若有）或GUID，Item2：文件流</returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.ToBuffer(Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.String},System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}})">
+            <summary>
+            根据Excel打印模板引出数据
+            所有模板对应的所有单据都引出到一个Excel文件，供打印、预览、常规导出使用
+            </summary>
+            <param name="templates"></param>
+            <param name="printPara"></param>
+            <param name="billPks"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.GetRawEntryFilters(NPOI.SS.UserModel.IWorkbook)">
+            <summary>
+            获取单据体过滤条件并删除过滤条件页签
+            </summary>
+            <param name="wb"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.CreateEntryNestedFormatters(System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}},System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo},System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo},Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo)">
+            <summary>
+            创建父子单据体嵌套格式化器
+            </summary>
+            <param name="subEntryChain">子单据体关系链</param>
+            <param name="oneRowfieldList">嵌套行一整行的字段信息</param>
+            <param name="rootEntryValueInfos">根单据体的数据，用于构建嵌套的数据包</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.GetSubEntryValueInfos(System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo},System.String,System.Int32)">
+            <summary>
+            根据根单据体数据列表获取子单据体的数据列表
+            </summary>
+            <param name="rootEntryValueInfos">关系链条上的根单据体，即单据体，非父单据体</param>
+            <param name="subEntryKey">子单据体标识</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.GetSubEntryRootValueInfo(Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo,System.String)">
+            <summary>
+            获取子单据体的根单据体数据，即单据体的数据，非父单据体。由于子单据体可以作为父单据体，如果父单据体为子单据体，需要继续取父单据体的数据，直到父单据体为非子单据体。
+            </summary>
+            <param name="billValueInfo"></param>
+            <param name="subEntryKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.MergeEntryCellForNesting(Kingdee.BOS.ExcelPrint.Core.Formatters.TableFormatter{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo,Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo},Kingdee.BOS.ExcelPrint.Core.Formatters.SheetAdapter)">
+            <summary>
+            父子单据体嵌套打印，父单据体的数据合并为一行
+            </summary>
+            <param name="table"></param>
+            <param name="adapter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.MergeEntryCellForGroup(Kingdee.BOS.ExcelPrint.Core.Formatters.TableFormatter{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo,Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo},Kingdee.BOS.ExcelPrint.Core.Formatters.SheetAdapter)">
+            <summary>
+            分组打印支持设置合并单元格
+            </summary>
+            <param name="table"></param>
+            <param name="adapter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.GetEntryValueForNesting(System.String,System.String,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo})">
+            <summary>
+            合并单据体和子单据体的数据
+            </summary>
+            <param name="rootEntryKey">根单据体</param>
+            <param name="bottomEntryKey">最底层的子单据体</param>
+            <param name="rootEntryValues">根单据体数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.GetSubEntryValueInfoWithParentHead(System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo},System.String)">
+            <summary>
+            从父单据体获取合并后的父单据体和子单据体数据
+            </summary>
+            <param name="parentValueInfos"></param>
+            <param name="subEntryKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.IsEntryAndSubEntryNesting(System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo},System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.String}}@)">
+            <summary>
+            判断某行字段是否符合单据体和子单据体嵌套
+            </summary>
+            <param name="fields">某一行的字段列表</param>
+            <param name="rootEntryKey">单据体</param>
+            <param name="bottomEntryKey">子单据体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.MergeEntryCellForSame(Kingdee.BOS.ExcelPrint.Core.Formatters.TableFormatter{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo,Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo},Kingdee.BOS.ExcelPrint.Core.Formatters.SheetAdapter)">
+            <summary>
+            支持合并单据体内容连续相同的单元格
+            </summary>
+            <param name="table"></param>
+            <param name="adapter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.ResetPaging(System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo}})">
+            <summary>
+            一些情况下不支持分页
+            </summary>
+            <param name="dctFields"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.ProcessPagingFormatter(NPOI.SS.UserModel.ISheet,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Formatters.IFormatter},System.Collections.Generic.List{System.Tuple{System.Int32,System.String,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Formatters.IFormatter}}})">
+            <summary>
+            非连续打印间隔行(运行时套打参数)但分页(模板内参数)
+            </summary>
+            <param name="sheet"></param>
+            <param name="cellFormatters"></param>
+            <param name="entryFormatters"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.ProcessFormatter(NPOI.SS.UserModel.ISheet,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Formatters.IFormatter},System.Collections.Generic.List{System.Tuple{System.Int32,System.String,System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Formatters.IFormatter}}})">
+            <summary>
+            非连续打印间隔行(运行时套打参数)且非分页(模板内参数)
+            </summary>
+            <param name="sheet"></param>
+            <param name="cellFormatters"></param>
+            <param name="entryFormatters"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.ProcessCell(NPOI.SS.UserModel.ISheet)">
+            <summary>
+            遍历每个单元格进行处理
+            </summary>
+            <param name="sheet"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.GetEntrySortValue(Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo,System.Linq.IOrderedEnumerable{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo})">
+            <summary>
+            将需要分组的字段的值当做字符串拼接起来进行排序
+            </summary>
+            <param name="data"></param>
+            <param name="groupFields"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.LoadFieldValue(Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo,Kingdee.BOS.ExcelPrint.Core.Export.DataHandler.BillEntryValueInfo)">
+            <summary>
+            根据字段信息加载数据及格式
+            </summary>
+            <param name="field"></param>
+            <param name="billData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportData.AnalyseSheetNameFormat(System.Collections.Generic.List{Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo})">
+            <summary>
+            解析表名所需字段
+            </summary>
+            <param name="fields"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.ToBuffer">
+            <summary>
+            生成内置的Excel打印模板
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.AppendInfoSheet(NPOI.XSSF.UserModel.XSSFWorkbook)">
+            <summary>
+            创建公共页签
+            </summary>
+            <param name="wb"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateEntryFiltersSheet(NPOI.XSSF.UserModel.XSSFWorkbook)">
+            <summary>
+            创建单据体过滤条件页签
+            </summary>
+            <param name="wb"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateDataSourceSheet(NPOI.SS.UserModel.IWorkbook)">
+            <summary>
+            创建数据源页签
+            </summary>
+            <param name="wb"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateWorkflowNode(NPOI.SS.UserModel.ISheet,System.Int32@,NPOI.SS.UserModel.ICellStyle,NPOI.SS.UserModel.ICellStyle)">
+            <summary>
+            审批节点
+            </summary>
+            <param name="sheet"></param>
+            <param name="rowIndex"></param>
+            <param name="titleStype"></param>
+            <param name="normalStyle"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateEntityAttachmentInfos(System.String,NPOI.SS.UserModel.ISheet,System.Int32@,NPOI.SS.UserModel.ICellStyle,NPOI.SS.UserModel.ICellStyle)">
+            <summary>
+            附件信息
+            </summary>
+            <param name="key"></param>
+            <param name="sheet"></param>
+            <param name="rowIndex"></param>
+            <param name="titleStype"></param>
+            <param name="normalStyle"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateWorkflowDiscuss(NPOI.SS.UserModel.ISheet,System.Int32@,NPOI.SS.UserModel.ICellStyle,NPOI.SS.UserModel.ICellStyle)">
+            <summary>
+            反馈内容
+            </summary>
+            <param name="sheet"></param>
+            <param name="rowIndex"></param>
+            <param name="titleStype"></param>
+            <param name="normalStyle"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateApproveLine(NPOI.SS.UserModel.ISheet,System.Int32@,NPOI.SS.UserModel.ICellStyle,NPOI.SS.UserModel.ICellStyle)">
+            <summary>
+            审批路线
+            </summary>
+            <param name="sheet"></param>
+            <param name="rowIndex"></param>
+            <param name="titleStype"></param>
+            <param name="normalStyle"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateWaterMark(NPOI.SS.UserModel.ISheet,System.Int32@,NPOI.SS.UserModel.ICellStyle,NPOI.SS.UserModel.ICellStyle)">
+            <summary>
+            印章
+            </summary>
+            <param name="sheet"></param>
+            <param name="rowIndex"></param>
+            <param name="titleStype"></param>
+            <param name="normalStyle"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateSystemVariables(NPOI.SS.UserModel.ISheet,System.Int32@,NPOI.SS.UserModel.ICellStyle,NPOI.SS.UserModel.ICellStyle)">
+            <summary>
+            创建系统变量
+            </summary>
+            <param name="sheet"></param>
+            <param name="rowIndex"></param>
+            <param name="titleStype"></param>
+            <param name="normalStyle"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.ExportTemplate.CreateInstructionSheet(NPOI.SS.UserModel.IWorkbook)">
+            <summary>
+            创建使用说明页签
+            </summary>
+            <param name="wb"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.Template.CellStyle.GetInstructionStyle(NPOI.SS.UserModel.IWorkbook)">
+            <summary>
+            使用说明单元格样式
+            </summary>
+            <param name="wb"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.Template.CellStyle.GetDataSourceStyle(NPOI.SS.UserModel.IWorkbook,System.Boolean)">
+            <summary>
+            字段列表单元格样式
+            </summary>
+            <param name="wb"></param>
+            <param name="isTitle"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.Template.CellStyle.GetBillTemplateStyle(NPOI.SS.UserModel.IWorkbook,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            单据模板单元格样式
+            </summary>
+            <param name="wb"></param>
+            <param name="isTitle"></param>
+            <param name="isCaption"></param>
+            <param name="isEntry"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.CellInfo.FillCellInfos(System.String,System.String,System.String)">
+            <summary>
+            获取动态表名所需字段信息集合
+            </summary>
+            <param name="dynamicSheetName">动态表名格式</param>
+            <param name="startStr">字段开始标志</param>
+            <param name="endStr">字段结束标志</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.CellInfo.GetKeys(System.String,System.String,System.String)">
+            <summary>
+            解析字符串里面的关键字
+            </summary>
+            <param name="str">要解析的字符串</param>
+            <param name="startStr">关键字开始标志</param>
+            <param name="endStr">关键字结束标志</param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.CellInfo.Key">
+            <summary>
+            关键字
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.CellInfo.FullKey">
+            <summary>
+            包含开头和结尾标识的关键字
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.CellInfo.FormatByReplaceKey">
+            <summary>
+            将值当做字符串，通过替换关键字的方式填充到单元格
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.CellInfo.DataFormatId">
+            <summary>
+            单元格样式ID
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.IsSpecialParameter(System.String)">
+            <summary>
+            判断参数是否是需要特殊处理的
+            </summary>
+            <param name="parameterKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.CreateInnerIdInfo(System.String)">
+            <summary>
+            规定一个特殊的字段信息，用于获取单据和单据体内码
+            </summary>
+            <param name="entityKey"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.EntityKey">
+            <summary>
+            所属实体标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.FieldKey">
+            <summary>
+            字段标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.LCID">
+            <summary>
+            区域语言
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.PropertyKey">
+            <summary>
+            字段属性标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.PropertyKey2">
+            <summary>
+            其他属性标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.Field">
+            <summary>
+            字段元数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.DataSource">
+            <summary>
+            字段对应的整体数据源
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.IsRealField">
+            <summary>
+            是否是真正的单据字段信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.IsCurrentTime">
+            <summary>
+            当前时间？
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.IsCurrentUser">
+            <summary>
+            当前登录用户名？
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.FieldCellInfo.IsCurrentOrg">
+            <summary>
+            当前登录组织？
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.BEGIN_STRING">
+            <summary>
+            关键字前缀
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.END_STRING">
+            <summary>
+            关键字后缀
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.FIELD_CONNECTOR">
+            <summary>
+            字段字符串分隔符
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.PARAM_CONNECTOR">
+            <summary>
+            参数字符串分隔符
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.ENTRYFILTER_CONNECTOR">
+            <summary>
+            单据体参数分隔符
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.DATASOURE_SHEETNAME">
+            <summary>
+            数据源
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.INSTRUCTION_SHEETNAME">
+            <summary>
+            使用说明
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.ENTRYFILTERS_SHEETNAME">
+            <summary>
+            单据体过滤条件
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.TEMPLATE_SHEETNAME">
+            <summary>
+            模板
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.PARAMETER_INNER_CONNECTOR">
+            <summary>
+            参数内部的分隔符
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.GROUP_BEGIN">
+            <summary>
+            分组开始标记
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.GROUP_END">
+            <summary>
+            分组结尾标记
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.GROUP">
+            <summary>
+            分组字段标记
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.COPY_BEGIN">
+            <summary>
+            模板复制区间开始标志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.COPY_END">
+            <summary>
+            模板复制区间结束标志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.BARCODE">
+            <summary>
+            普通条形码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.ADVBARCODE">
+            <summary>
+            高级条形码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.NOT_ENTRY">
+            <summary>
+            单据体字段不作为单据体字段的标识，即当做字段只打印一次，类似套打的普通行
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.MAINENTRY_FOR_NESTING">
+            <summary>
+            用于父子单据体嵌套打印时记录父单据体的标识
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.NOT_MERGE_NESTING">
+            <summary>
+            父子单据体嵌套打印时不合并父单据体分录
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.MERGE_FOR_GROUP">
+            <summary>
+            分组字段支持设置合并单元格
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.MERGE_FOR_SAME">
+            <summary>
+            支持合并单据体字段值连续相同的单元格
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.TRANSPOSE">
+            <summary>
+            当前单元格的数据需要进行行列转换
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.CURRENT_USER">
+            <summary>
+            系统变量-当前登录用户
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.CURRENT_ORG">
+            <summary>
+            系统变量-当前组织
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.PAGE_COUNT">
+            <summary>
+            分页打印之总页数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.PAGE_NUMBER">
+            <summary>
+            分页打印之当前页码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.CURRENT_TIME">
+            <summary>
+            当前时间
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.PAGING">
+            <summary>
+            模板设置分页
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.EACH_PAGE">
+            <summary>
+            每页行数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.DIVIDER">
+            <summary>
+            分隔符
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.FILL_EMPTY_ROW">
+            <summary>
+            是否填充空行
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.SP_NUMBER">
+            <summary>
+            数字特殊格式参数前缀
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.SUB_ENTRY_CHAIN_ROOT_KEY">
+            <summary>
+            子单据体关系链中，单据体标识所在的键
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.SUB_ENTRY_CHAIN_BOTTOM_KEY">
+            <summary>
+            子单据体关系链中，最底层的子单据体标识所在的键
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.IMAGE_FILL_CELL">
+            <summary>
+            设置图片是否填充单元格
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.WATERMARK_ENTITYKEY">
+            <summary>
+            印章
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.JOIN_WHEN_MERGE">
+            <summary>
+            合并打印时拼接字符串
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.ATTACHMENT">
+            <summary>
+            附件实体标识前缀
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.MOVEREPORT_PAGECOUNT">
+            <summary>
+            分页账表总页数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.MOVEREPORT_PAGENUMBER">
+            <summary>
+            分页账表当前页码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.FlagConst.APPROVE_LINE_ENTITY_KEY">
+            <summary>
+            审批路线实体ID
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.Export.Template.Locale.None">
+            <summary>
+            默认值，支持xml持久化处理，默认为0时的强制转换(使用时没有初始化）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ExcelPrint.Core.Export.Template.PagingInfo">
+            <summary>
+            分页参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.PagingInfo.EachPage">
+            <summary>
+            每页行数，默认5行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.PagingInfo.Divider">
+            <summary>
+            每页之间的间隔符，默认间隔空白行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.PagingInfo.DividerEmptyRowCount">
+            <summary>
+            间隔空白行行数，默认0行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Export.Template.PagingInfo.FillEmptyRow">
+            <summary>
+            最后一页不足页数，是否填充空白行，默认填充
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Export.Watermark.Add(NPOI.XSSF.UserModel.XSSFSheet,NPOI.XSSF.UserModel.XSSFFont,System.String,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            添加水印。通过添加一个覆盖全部内容的文本框，分多栏显示关键字，达到水印的效果。
+            局限：因为无法根据纸张计算完整的打印区域，所以只能在有内容的区域显示水印，没有内容的空白区域水印无法覆盖到
+            </summary>
+            <param name="sheet"></param>
+            <param name="font">水印字体</param>
+            <param name="singleText">单个水印文字</param>
+            <param name="singleTextWidth">单个水印文字宽度，单位像素</param>
+            <param name="singleTextHeight">单个水印文字高度，单位像素</param>
+            <param name="spacingCount">水印文字之间间隔换行符数量</param>
+            <param name="rotation">水印文字顺时针旋转角度</param>
+            <param name="transparency">水印文字透明度，0-100</param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.CellValueInfo.GetStringValueWithoutTH">
+            <summary>
+            获取格式化后的字符串，如果是数字，获取没有千分位的数字字符串
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.ImageValueInfo.Compress">
+            <summary>
+            图片是否需要压缩
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Formatters.DataInfo.ImageValueInfo.FillCell">
+            <summary>
+            图片是否填充整单元格
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.Formatters.RepeaterFormatter.FormatExistFlagRow(Kingdee.BOS.ExcelPrint.Core.Formatters.SheetAdapter,System.Boolean,System.Boolean)">
+            <summary>
+            填充模板，存在标志行时，一般情况下最多一个True
+            </summary>
+            <param name="ad"></param>
+            <param name="needRemoveCopyFlagRow">是否移除模板复制区间标志行</param>
+            <param name="needRemoveGroupFlagRow">是否移除分组区间标志行</param>
+        </member>
+        <member name="P:Kingdee.BOS.ExcelPrint.Core.Formatters.SheetAdapter.NeedSkewTail">
+            <summary>
+            复制的范围之后是否需要偏移，单数据源为false，多数据源为true
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.CellExtend.ChangeSheetConditionalFormatterRang(NPOI.SS.UserModel.ICell,NPOI.SS.UserModel.ICell)">
+            <summary>
+            修改条件格式的应用范围，使源单元格的条件格式应用到目标单元格
+            </summary>
+            <param name="taegetCell">目标单元格</param>
+            <param name="sourceCell">源单元格</param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.CellExtend.IsCellInRang(NPOI.SS.UserModel.ICell,NPOI.SS.Util.CellRangeAddress)">
+            <summary>
+            判断单元格是否在范围内
+            </summary>
+            <param name="cell"></param>
+            <param name="rang"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.CellExtend.Copy(NPOI.SS.UserModel.ICell,NPOI.SS.UserModel.ICell,System.Int32)">
+            <summary>
+            复制单元格
+            </summary>
+            <param name="targetCell"></param>
+            <param name="sourceCell">被复制的单元格</param>
+            <param name="rowIndexOffSet">当前单元格与被复制的单元格相比行索引向下的偏移量</param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.CellExtend.GetTargetCellFormula(System.String,System.Int32)">
+            <summary>
+            复制行之后，重新计算公式包含的行的索引
+            </summary>
+            <param name="sourceCellFormula"></param>
+            <param name="rowIndexOffSet">行索引向下的偏移量</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.CellExtend.ProcessFormula(NPOI.SS.UserModel.ICell)">
+            <summary>
+            处理单元格公式
+            </summary>
+            <param name="cell"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.CellExtend.GetStringValue(NPOI.SS.UserModel.ICell)">
+            <summary>
+            获取字符串值
+            </summary>
+            <param name="cell"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.CellExtend.GetNumericCellValue(NPOI.SS.UserModel.ICell,System.Boolean)">
+            <summary>
+            获取数值
+            </summary>
+            <param name="cell"></param>
+            <returns></returns>
+        </member>
+        <!-- 对于成员“M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.Calculate(System.String@,Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaValueType@)”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.GetStringValue">
+            <summary>
+            获取字符串值
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.InnerCalculate">
+            <summary>
+            单个公式内部计算
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.JoinStringValue">
+            <summary>
+            拼接字符串
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.CalcSum">
+            <summary>
+            求和
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.SetStringRealValue(System.String)">
+            <summary>
+            设置公式字符串值
+            </summary>
+            <param name="value"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.SetFormulaRealValue(System.String)">
+            <summary>
+            设置公式值
+            </summary>
+            <param name="formulaString"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.GetSubFormulaStrings(System.String)">
+            <summary>
+            获取子公式字符串
+            </summary>
+            <param name="formula"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.GetSubFormulas(System.String)">
+            <summary>
+            获取子公式对象
+            </summary>
+            <param name="formula"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.GetSubFormulas(System.Collections.Generic.List{System.String})">
+            <summary>
+            获取子公式对象
+            </summary>
+            <param name="strings"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellFormula.GetFormulaStringType(System.String)">
+            <summary>
+            获取公式类型
+            </summary>
+            <param name="s"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaStringExtend.IsCalcFormula(System.String)">
+            <summary>
+            是否是数值计算公式
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaStringExtend.IsSumFormula(System.String)">
+            <summary>
+            是否是求和公式
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaStringExtend.IsPhonetic(System.String)">
+            <summary>
+            是否是拼接字符串公式
+            </summary>
+            <param name="str"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaStringExtend.IsFormula(System.String,System.String)">
+            <summary>
+            是否是公式
+            </summary>
+            <param name="value"></param>
+            <param name="formulaStart"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaStringExtend.IgnoreCaseStartsWith(System.String,System.String)">
+            <summary>
+            忽略大小写，字符串开头是否一致
+            </summary>
+            <param name="str"></param>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaStringExtend.GetSumCellRang(System.String)">
+            <summary>
+            获取求和公式的范围，例如A2:A12
+            </summary>
+            <param name="formula"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaStringExtend.GetPhoneticCellRang(System.String)">
+            <summary>
+            获取拼接公式的范围，例如B2:C3
+            </summary>
+            <param name="formula"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaStringExtend.GetCellRang(System.String,System.String)">
+            <summary>
+            获取公式范围，例如B2:C3
+            </summary>
+            <param name="str"></param>
+            <param name="formulaFlag"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaType">
+            <summary>
+            公式类型
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaType.Default">
+            <summary>
+            公式或引用或字符串的中部
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaType.FullString">
+            <summary>
+            完整字符串
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaType.BeginString">
+            <summary>
+            字符串开头
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaType.EndString">
+            <summary>
+            字符串结尾
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaValueType">
+            <summary>
+            公式值类型
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaValueType.Formula">
+            <summary>
+            公式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.FormulaValueType.String">
+            <summary>
+            字符串
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.CellSpan">
+            <summary>
+            描述合并单元格跨度信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.MergedRegionInfo">
+            <summary>
+            描述合并单元格的区域
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.PictureInfo">
+            <summary>
+            图片对象信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.PictureStyle">
+            <summary>
+            图片信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.AddOrExpandMergedRegion(NPOI.SS.UserModel.ISheet,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            添加合并单元格。如果要添加的合并单元格与已有的单元格有重叠，则在重叠的合并单元格上拓展，从而覆盖到要添加的合并单元格
+            </summary>
+            <param name="sheet"></param>
+            <param name="minRow"></param>
+            <param name="maxRow"></param>
+            <param name="minCol"></param>
+            <param name="maxCol"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.GetMergedRegionStartRow(NPOI.SS.UserModel.ISheet,System.Int32,System.Int32)">
+            <summary>
+            获取当前行所在的合并单元格的起始行，因为起始行可能也存在合并单元格，所以使用递归遍历
+            </summary>
+            <param name="sheet"></param>
+            <param name="lRow"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.ResetPicture(NPOI.SS.UserModel.ISheet,Kingdee.BOS.ExcelPrint.Core.NPOIExtend.DataInfo.PictureInfo,System.Nullable{System.Int32},System.Nullable{System.Int32})">
+            <summary>
+            调整图片尺寸
+            </summary>
+            <param name="sheet"></param>
+            <param name="pictureInfo"></param>
+            <param name="minRow"></param>
+            <param name="maxRow"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.CopyRows(NPOI.SS.UserModel.ISheet,NPOI.SS.UserModel.ISheet,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            复制连续的行（包括起始行和结束行），适用于不同sheet之间的复制
+            </summary>
+            <param name="sourceSheet"></param>
+            <param name="targetSheet"></param>
+            <param name="startRowIndex">要复制的区域 起始行</param>
+            <param name="endRowIndex">要复制的区域 结束行</param>
+            <param name="targetStartRowIndex">把连续的行复制到对应目标sheet的哪一行</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.ReplaceEqualCells(NPOI.SS.UserModel.ISheet)">
+            <summary>
+            把所有单元格的值替换为对应单元格的值
+            例如B3单元格使用了公式=A3，则将B3单元格的公式替换为A3单元格的值
+            </summary>
+            <param name="sheet"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.GetCellStringValue(NPOI.SS.UserModel.ISheet,NPOI.SS.Util.CellReference)">
+            <summary>
+            通过引用对象获取单元格的字符串值
+            </summary>
+            <param name="sheet"></param>
+            <param name="cr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.GetRangCells(NPOI.SS.UserModel.ISheet,System.String)">
+            <summary>
+            获取某个范围的单元格
+            </summary>
+            <param name="rang"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.GetRangCells(NPOI.SS.UserModel.ISheet,System.Collections.Generic.HashSet{System.String},System.Boolean)">
+            <summary>
+            获取某个范围的单元格
+            </summary>
+            <param name="sheet"></param>
+            <param name="cellRefs"></param>
+            <param name="getFullCol"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.GetRangCells(NPOI.SS.UserModel.ISheet,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            获取某个范围的单元格
+            </summary>
+            <param name="sheet"></param>
+            <param name="miniCol"></param>
+            <param name="miniRow"></param>
+            <param name="maxCol"></param>
+            <param name="maxRow"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.CreateCellReference(System.String)">
+            <summary>
+            创建单元格引用对象，失败返回null
+            </summary>
+            <param name="cellRef"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.SheetExtend.ReName(NPOI.SS.UserModel.ISheet,System.String)">
+            <summary>
+            重新设置表名称，封装一层，用于处理设置前后的一些参数
+            </summary>
+            <param name="sheet"></param>
+            <param name="newName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.OPCPackageExtend.SetSheetHFDrawing(NPOI.OpenXml4Net.OPC.OPCPackage)">
+            <summary>
+            设置sheet页眉页脚的图片资源（如有），确保页眉页脚的图片能够正常打印
+            </summary>
+            <param name="pkg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.RowExtend.GetLastNotEmptyCellNum(NPOI.SS.UserModel.IRow)">
+            <summary>
+            返回当前行最后一个不为空的单元格序号，索引从1开始，若全为空，返回1
+            </summary>
+            <param name="row"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ExcelPrint.Core.NPOIExtend.RowExtend.GetLastNotEmptyCell(NPOI.SS.UserModel.IRow)">
+            <summary>
+            返回当前航最后一个不为空的单元格，若全为空，返回null
+            </summary>
+            <param name="row"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

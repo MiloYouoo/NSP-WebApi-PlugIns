@@ -65,22 +65,27 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder
                 throw new InvalidOperationException("生产车间部门编码不能为空。");
             }
 
-            if (row.PlanStartDate == DateTime.MinValue)
+            if (row.FirmStartDate == DateTime.MinValue)
             {
-                throw new InvalidOperationException("计划开工日期不能为空。");
+                throw new InvalidOperationException("确认采购/生产日期不能为空。");
             }
 
-            if (row.PlanFinishDate == DateTime.MinValue)
+            if (row.FirmFinishDate == DateTime.MinValue)
             {
-                throw new InvalidOperationException("计划完工日期不能为空。");
+                throw new InvalidOperationException("确认到货/完工日期不能为空。");
+            }
+
+            if (IsSameDateTimeToSecond(row.FirmStartDate, row.FirmFinishDate))
+            {
+                throw new InvalidOperationException("确认到货/完工日期不能等于确认采购/生产日期。");
             }
 
             return new MesWorkOrderImportRequest
             {
                 Code = row.BillNo.Trim(),
                 WorkOrderType = FixedWorkOrderType,
-                PlanFinishTime = ToUnixTimeMilliseconds(row.PlanFinishDate),
-                PlanStartTime = ToUnixTimeMilliseconds(row.PlanStartDate),
+                PlanFinishTime = ToUnixTimeMilliseconds(row.FirmFinishDate),
+                PlanStartTime = ToUnixTimeMilliseconds(row.FirmStartDate),
                 Priority = FixedPriority,
                 ProductionDepartmentCode = row.ProductionDepartmentCode.Trim(),
                 Remark = row.Remark?.Trim() ?? string.Empty,
@@ -158,6 +163,15 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder
             }
 
             return qty.ToString("0.####", CultureInfo.InvariantCulture);
+        }
+
+        private static bool IsSameDateTimeToSecond(DateTime left, DateTime right)
+        {
+            DateTime leftSecond = new DateTime(
+                left.Year, left.Month, left.Day, left.Hour, left.Minute, left.Second);
+            DateTime rightSecond = new DateTime(
+                right.Year, right.Month, right.Day, right.Hour, right.Minute, right.Second);
+            return leftSecond == rightSecond;
         }
 
         private static long ToUnixTimeMilliseconds(DateTime dateTime)

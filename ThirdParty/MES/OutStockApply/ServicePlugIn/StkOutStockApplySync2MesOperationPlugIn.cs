@@ -11,6 +11,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.OutStockApply.ServicePlugIn
     /// <summary>
     /// 出库申请单（STK_OutStockApply）：
     /// Save 同步批次；Audit / F_NSP_2Mes 同步至 MES 出库单（无库存方向，固定出库）。
+    /// 仓库管理系统非 MES_ERP 时批次与单据均静默跳过。
     /// </summary>
     [HotUpdate]
     [Description("服务插件：出库申请单同步MES（Save批次 / Audit / F_NSP_2Mes）")]
@@ -76,6 +77,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.OutStockApply.ServicePlugIn
             e.FieldKeys.Add("BillEntry.ProduceDate");
             e.FieldKeys.Add("BillEntry.ExpiryDate");
             e.FieldKeys.Add("BillEntry.EntryNote");
+            e.FieldKeys.Add("BillEntry.StockStatusId");
+            e.FieldKeys.Add("BillEntry.StockStatusId.Name");
         }
 
         private void SyncBatch(DynamicObject entity)

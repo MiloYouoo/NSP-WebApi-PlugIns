@@ -1,0 +1,152 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.ApprovalFlow</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.ApprovalFlow.Elements.Wrapper.ApprovalActivityWrapper">
+            <summary>
+            审批流运行时审批节点包装类
+            因为工作流设计为3层的结构，而审批流为2层的结构，
+            该类的左右是把工作流的3层结构通过映射的关系转换为2层的结构。
+            同时增加一些运行时解析的辅助信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalActivity.NewElementDefault">
+            <summary>
+            新增活动设置属性缺省值
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalActivity.Assign(Kingdee.BOS.Workflow.WorkflowElement)">
+            <summary>
+            从流程图元素取审批活动属性，初始化审批活动
+            </summary>
+            <param name="consultElement"></param>
+        </member>
+        <member name="P:Kingdee.BOS.ApprovalFlow.Elements.ApprovalActivity.CanJump">
+            <summary>
+            节点是否允许被跳过，默认不允许
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ApprovalFlow.Elements.ApprovalActivity.IsMustMobileApproval">
+             <summary>
+            是否必须移动端审批
+             </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ApprovalFlow.Elements.ApprovalImageInteractActivity">
+            <summary>
+            共享中心_审批流影像对接节点
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ApprovalFlow.Elements.InvokeOperationActivity">
+            <summary>
+            审批流，自动调用操作
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.InvokeOperationActivity.CopyPropertyToTestElement(Kingdee.BOS.Workflow.Elements.NativeActivity)">
+            <summary>
+            复制属性值到测试节点
+            </summary>
+            <param name="testActivity"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.InvokeOperationActivity.CreateBlankTestElement">
+            <summary>
+            创建测试节点
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.InvokeOperationActivity.ValidateCountSign(Kingdee.BOS.Workflow.Elements.ValidationStream)">
+            <summary>
+            校验节点设置是否正确
+            </summary>
+            <param name="stream"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalProcess.ValidateFinalApprovalActivity(Kingdee.BOS.Workflow.Elements.ValidationStream)">
+            <summary>
+            检查终审节点的数量，以及每个终审节点后面还有没有其他的审核节点
+            </summary>
+            <param name="stream"></param>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalProcess.ValidateRouteIncludeFinalApprAct(Kingdee.BOS.Workflow.Elements.ValidationStream)">
+            <summary>
+            校验每条路线(开始到结束)，是否都包含了终审节点
+            </summary>
+            <param name="stream"></param>
+            <remarks>
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalProcess.HasApprovalActivity(System.Int32,System.Collections.Generic.Dictionary{System.Int32,System.Linq.IGrouping{System.Int32,Kingdee.BOS.Workflow.Elements.Activity}},System.Collections.Generic.Dictionary{System.Nullable{System.Int32},System.Linq.IGrouping{System.Nullable{System.Int32},Kingdee.BOS.Workflow.Elements.Line}})">
+            <summary>
+            采用了深度遍历的算法遍历该节点后驱是否存在审批节点、终审节点
+            </summary>
+            <param name="activityId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalProcess.HasFinalApprovalActivity(System.Int32,System.Collections.Generic.Dictionary{System.Int32,System.Linq.IGrouping{System.Int32,Kingdee.BOS.Workflow.Elements.Activity}},System.Collections.Generic.Dictionary{System.Nullable{System.Int32},System.Linq.IGrouping{System.Nullable{System.Int32},Kingdee.BOS.Workflow.Elements.Line}})">
+            <summary>
+            采用了深度遍历的算法遍历该节点后驱是否存在终审节点
+            </summary>
+            <param name="activityId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalProcess.ValidateLoop(Kingdee.BOS.Workflow.Elements.ValidationStream)">
+            <summary>
+            检验流程是否存在循环
+            算法：若A节点的后级有A节点，则存在循环
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalProcess.GetBackIds(System.Int32,System.Int32[])">
+            <summary>
+            递归获取后级节点id，excludeIds用于排除已知的后级节点，避免死循环
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalProcess.EndInit">
+            <summary>
+            序列化结束，如果判断是否有发起人修改动作，如果没有，强制添加
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ApprovalFlow.Elements.ApprovalShareServiceActivity">
+            <summary>
+            共享中心_审批流共享服务节点
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalStartActivity.InitDefault">
+            <summary>
+            节点创建事件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalStartActivity.AddApprovalAction">
+            <summary>
+            添加发起人修改重新提交动作
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ApprovalStartActivity.EndInit">
+            <summary>
+            序列化结束，如果判断是否有发起人修改动作，如果没有，强制添加
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.ApprovalFlow.Elements.ManualOperationActivity">
+            <summary>
+            审批流，手工调用操作
+            </summary>
+            <remarks>
+            功能表现像审批节点，只是"审批通过"项上的操作，灵活的根据用户设置进行调整
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ManualOperationActivity.InitDefault">
+            <summary>
+            节点创建事件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.ApprovalFlow.Elements.ManualOperationActivity.NewElementDefault">
+            <summary>
+            新增活动设置属性缺省值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.ApprovalFlow.Elements.ManualOperationActivity.CanTerminate">
+            <summary>
+            能够终止流程: 默认允许终止
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.Apm.Contracts</name>
+    </assembly>
+    <members>
+        <member name="M:Kingdee.BOS.Apm.Contracts.DataLog.IDataLogService.CalculateDiffData(Kingdee.BOS.Context,System.String,System.String,System.Int64)">
+            <summary>
+            计算与上一个版本的差异数据（并更新数据）
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dataId"></param>
+            <param name="batchId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.DataLog.IDataLogService.CalculateDiffData(Kingdee.BOS.Context,System.String,System.String,System.Int64,System.Int64)">
+            <summary>
+            计算对应版本的差异数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dataId"></param>
+            <param name="curBatchId"></param>
+            <param name="preBatchId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.DataLog.IDataLogService.CalculateDiffData(Kingdee.BOS.Context,System.String,System.String,System.Int64,System.Int64,System.Boolean)">
+            <summary>
+            计算数据对应版本的差异数据（支持归档数据）
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dataId"></param>
+            <param name="curBatchId"></param>
+            <param name="preBatchId"></param>
+            <param name="isBackData"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.DataLog.IDataLogService.GetMonitorTableName(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取监控表设置
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.DataLog.IDataLogService.GenBackupTable(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            生成归档表
+            </summary>
+            <param name="ctx"></param>
+            <param name="wholeTable"></param>
+            <param name="diffTable"></param>
+            <param name="formId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.DataLog.IDataLogService.IsMissExtendField(System.String)">
+            <summary>
+            是否缺少扩展字段
+            </summary>
+            <param name="exceptionMessage">Exception 异常消息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.DataLog.IDataLogService.AddExtendFields(Kingdee.BOS.Context,System.String,System.Int32)">
+            <summary>
+             新增业务数据日志扩展字段（如：明细表及明细归档表的 FENTITYOPERATETYPE）
+            </summary>
+            <param name="ctx"></param>
+            <param name="tableName">明细表</param>
+            <param name="tabType">tabType=0 默认为为明细表</param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.IMonitorRequestService.GetPerformaceTraceViewForExport(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取需要导出的报告数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="traceId">跟踪编码</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.Contracts.ServiceFactory">
+            <summary>
+            应用服务器服务组件创建工厂
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.Contracts.ServiceFactory._mapServer">
+            <summary>
+            服务接口-实现类 映射关系
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.ServiceFactory.GetService``1(Kingdee.BOS.Context)">
+            <summary>
+            获取指定接口实现类实例
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.ServiceFactory.RegisterService">
+            <summary>
+            注册服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.Contracts.ServiceFactory.GetDataLogService(Kingdee.BOS.Context)">
+            <summary>
+            获取数据日志服务
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

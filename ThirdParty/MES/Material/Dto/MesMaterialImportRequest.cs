@@ -12,6 +12,10 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material.Dto
         [JsonProperty("materialCode")]
         public string MaterialCode { get; set; }
 
+        /// <summary>入库方式，固定传「规格入库」。</summary>
+        [JsonProperty("inboundWay")]
+        public string InboundWay { get; set; }
+
         [JsonProperty("materialName")]
         public string MaterialName { get; set; }
 
@@ -40,6 +44,9 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material.Dto
         [JsonProperty("inventoryAttrDisplay")]
         public string InventoryAttrDisplay { get; set; }
 
+        [JsonProperty("inventoryAttrNotNull")]
+        public string InventoryAttrNotNull { get; set; }
+
         [JsonProperty("bizRange")]
         public string BizRange { get; set; }
 
@@ -55,6 +62,10 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material.Dto
         /// <summary>生产页签-生产单位编码。</summary>
         [JsonProperty("productionUnitCode")]
         public string ProductionUnitCode { get; set; }
+
+        /// <summary>生产页签-生产单位名称（FPRODUCEUNITID）。</summary>
+        [JsonProperty("feedUnitName")]
+        public string FeedUnitName { get; set; }
 
         [JsonProperty("enableFlag")]
         public string EnableFlag { get; set; }

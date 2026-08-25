@@ -49,6 +49,16 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect
             BusinessInfo businessInfo,
             DynamicObject billEntity)
         {
+            // 与单据同步同一门槛：调出仓 ERP + 调入仓 MES_ERP，否则不推批次。
+            MesTransferDirectDbRow gateRow = MesTransferDirectBillLoader.LoadForSync(ctx, businessInfo, billEntity);
+            if (!MesWarehouseManagementSystemChecker.ShouldSyncTransferDirect(
+                ctx,
+                gateRow.SrcWarehouseCode,
+                gateRow.DestWarehouseCode))
+            {
+                return;
+            }
+
             DynamicObject fullBill = MesTransferDirectBillLoader.LoadBillEntity(ctx, businessInfo, billEntity);
             IList<MesInventoryBatchDbRow> batchRows = MesTransferDirectEntityReader.ReadBatchRows(fullBill);
             if (batchRows == null || batchRows.Count == 0)

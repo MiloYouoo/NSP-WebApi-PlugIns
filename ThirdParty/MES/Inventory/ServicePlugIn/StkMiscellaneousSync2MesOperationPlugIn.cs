@@ -11,6 +11,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory.ServicePlugIn
     /// <summary>
     /// 其他入库单（STK_MISCELLANEOUS）：
     /// 明细实体标识 FEntity，属性 STK_MISCELLANEOUSENTRY。
+    /// 仓库管理系统非 MES_ERP 时批次与单据均静默跳过。
     /// </summary>
     [HotUpdate]
     [Description("服务插件：其他入库单同步MES（Save批次 / Submit / F_NSP_2Mes）")]
@@ -50,6 +51,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory.ServicePlugIn
             e.FieldKeys.Add(EntryProperty + ".ProduceDate");
             e.FieldKeys.Add(EntryProperty + ".ExpiryDate");
             e.FieldKeys.Add(EntryProperty + ".EntryNote");
+            e.FieldKeys.Add(EntryProperty + ".StockStatusId");
+            e.FieldKeys.Add(EntryProperty + ".StockStatusId.Name");
         }
 
         public override void EndOperationTransaction(EndOperationTransactionArgs e)

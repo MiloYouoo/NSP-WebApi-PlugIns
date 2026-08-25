@@ -1,0 +1,3050 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.App.ServicePlugIn</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService">
+            <summary>
+            使用会话级临时表报表服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            构建报表sql和临时表
+            </summary>
+            <param name="filter">过来条件</param>
+            <param name="tableName">表名</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.GetRptBuildSqlParameterCollection(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            获取报表构建sql参数集合
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.ValidateBuildSqlParameter(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            校验构建sql参数是否有效
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.CreateTemplateTableSqlBegin(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            create template sql object begin
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.CreateTemplateTableSqlEnd(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            create template sql object end
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.CreateTemplateTableSql(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            create template sql object
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.CreateSessionTempTable(Kingdee.BOS.Core.Report.IRptParams,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            创建会话临时表和索引列
+            </summary>
+            <param name="filter">报表过滤参数</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>话临时表和索引列字典</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.SetSessionTempTableData(Kingdee.BOS.Core.Report.IRptParams,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            设置会话临时表数据
+            </summary>
+            <param name="filter">报表过滤参数</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <param name="sessionTempTables">话临时表和索引列字典</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.AbstractSessionTableReportService.CreateSqlReplaceSessionTempTable(System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            替换会话级临时表参数到创建临时表sql
+            </summary>
+            <param name="createTempTableSql">创建临时表sql</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <param name="sessionTempTables">会话级临时表</param>
+            <returns>创建临时表sql字符串</returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Assistant.AssistantClearCacheServicePlugIn">
+            <summary>
+            更新辅助资料缓存
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Assistant.AssistantClearCacheServicePlugIn.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Assistant.AssistantClearCacheServicePlugIn.ClearFactorInfor(Kingdee.BOS.Context)">
+            <summary>
+            清理影响因素缓存；（张荣华添加）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Assistant.Delete">
+            <summary>
+            辅助资料删除操作服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Assistant.Save.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            保存辅助资料
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Assistant.Save.ClearFlexCache(Kingdee.BOS.Context)">
+            <summary>
+            清除弹性域相关缓存
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Assistant.IsExistNameSaveValidator">
+            <summary>
+            1、有禁用项目分类重名，则提示，是否继续新增。
+            2、非禁用项目分类重名，则阻止新增。
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Attachment.AttachmentListDeletePlugIn">
+            <summary>
+            附件管理删除操作服务端插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Attachment.AttachmentSavePlugIn">
+            <summary>
+            附件明细的保存操作插件。
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BackgroundPrintTask.BackgroundPrintTaskDeletePlugIn">
+            <summary>
+            后台打印任务删除操作服务插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BaseData.BaseDataDeletePlugIn">
+            <summary>
+            基础资料删除服务；
+            基础资料删除的时候，同时删除其引用的地方
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BaseData.BaseDataDeletePlugIn.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            在事务范围之内
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BillTypeAuditPlugIn">
+            <summary>
+            单据类型审核插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BillTypeAuditPlugIn.UpdateBillCache(System.Object[])">
+            <summary>
+            更新单据元数据缓存
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BillTypeDeletePlugIn.UpdateBillCache(System.Collections.Generic.List{System.Object})">
+            <summary>
+            更新单据元数据缓存
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BillTypeSavePlugIn">
+            <summary>
+             现在这个插件只能挂在保存操作上,千万不要再挂其他操作了
+             2012-3-22 修改人：guangjie:
+             修改原因：去掉对应付单的单据类型检验，改为通过参数页签来处理
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BillTypeSavePlugIn.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BillTypeSavePlugIn.UpdateBillCache(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            更新单据元数据缓存
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BizTips.BizTipsAuditPlugIn.UpdateModifyDate(Kingdee.BOS.Context,Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            更新单据元数据缓存
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BizTips.BizTipsForbidPlugIn">
+            <summary>
+            禁用插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.BusinessFlowSavePlugIn.SaveXML(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            保存XML
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleDisableValidator">
+            <summary>
+            反写规则禁用操作校验器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleDisableValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            执行校验，把校验结果注入到validateContext中
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleDisableValidator.StartCheck(Kingdee.BOS.Core.ExtendedDataEntity,Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            反写规则启用检查
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleDisableValidator.EntityKey">
+            <summary>
+            校验主实体，以此实体数据包进行循环，逐行校验
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.IsExistEntryFormValidator">
+            <summary>
+            入口单据重复验证
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.CheckValidDateValidator">
+            <summary>
+            验证版本生效日期有效性
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.CheckValidDateValidator.ValidateBillType(System.Collections.Generic.List{System.String}@,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            验证单据类型
+            </summary>
+            <param name="errors"></param>
+            <param name="dynamicObject"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.CheckValidDateValidator.GroupByTypeAndVersion(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            按单据类型和版本分组；
+            </summary>
+            <param name="t"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.CheckValidDateValidator.GroupByTypeAndDesign(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            按单据类型和设计图分组
+            </summary>
+            <param name="t"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.RemovePushValidatorPlugIn">
+            <summary>
+            移除保存、删除操作，检查被删行是否下推过的校验器
+            </summary>
+            <remarks>
+            保存、删除操作，强制增加了一个校验器：
+            判断被删除的行是否下推过，如果下推过，则不允许删除；
+            
+            某些单据，可能会在删除本单时，自行同步删除下游单据，
+            此时如果有这个校验器存在，会校验不通过，导致无法同步删除下游单据；
+            
+            本插件的目的就是适用于这些特殊单据，在校验之前，把下推校验器移除，避免校验不通过
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.RemovePushValidatorPlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            重载添加校验器事件，把被删行下推检查校验器移除
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleStatusPlugIn">
+            <summary>
+            反写规则，状态设置，服务端插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleStatusPlugIn.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            数据加载前，确保需要的属性被加载
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleStatusPlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleStatusPlugIn.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            操作更新数据库完毕事件；
+            重载：状态设置完毕，更新时间戳，通知反写规则的缓存刷新
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleStatusPlugIn.IsUnForbid">
+            <summary>
+            是否为启用反写规则操作
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleValidator">
+            <summary>
+            反写规则启用操作校验器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            执行校验，把校验结果注入到validateContext中
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleValidator.StartCheck(Kingdee.BOS.Core.ExtendedDataEntity,Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            反写规则启用检查
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleValidator.CheckLinkSet(Kingdee.BOS.Core.ExtendedDataEntity,Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            反写规则启用，检查目标单据的关联配置
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleValidator.LoadBusinessInfo(Kingdee.BOS.Context,System.String)">
+            <summary>
+            加载元数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleValidator.LoadWriteBackRule(Kingdee.BOS.Context,System.String)">
+            <summary>
+            加载反写规则
+            </summary>
+            <param name="ctx"></param>
+            <param name="ruleId"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.BusinessFlow.WriteBackRuleValidator.EntityKey">
+            <summary>
+            校验主实体，以此实体数据包进行循环，逐行校验
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.EasyReport.EasyReportDataServicePlugIn">
+            <summary>
+            简单报表服务器取数插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.EasyReport.EasyReportDataServicePlugIn.getDataSqlByDetail(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.Report.EasyReport.EasyReportSettingInfo,System.String@)">
+            <summary>
+            取数SQL解析-简单明细报表
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+            <param name="srcBillMetadata"></param>
+            <param name="settingInfo"></param>
+            <param name="sortList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.EasyReport.EasyReportDataServicePlugIn.GetExtendSelectedFields">
+            <summary>
+            供子类Override，扩展取数字段，返回的字段段表格式规则 与传给IQueryService的相同, 多个字段用","分隔
+            仅处理简单明细报表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.EasyReport.EasyReportDataServicePlugIn.GetExtendSelectedFields(System.String)">
+            <summary>
+            供子类Override，扩展取数字段，返回的字段段表格式规则 与传给IQueryService的相同, 多个字段用","分隔
+            仅处理简单明细报表
+            </summary>
+            <param name="defaultSelectedFields">默认选择的字段列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.EasyReport.EasyReportDataServicePlugIn.getDataSqlBySummary(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.Report.EasyReport.EasyReportSettingInfo,System.String@)">
+            <summary>
+            取数SQL解析-简单汇总报表
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+            <param name="srcBillMetadata"></param>
+            <param name="settingInfo"></param>
+            <param name="sortList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.EasyReport.EasyReportDataServicePlugIn.GetExtendSortFieldList(System.String)">
+            <summary>
+            供子类生写排序字段列表
+            </summary>
+            <param name="sortFieldList">向导配置的排序</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.EasyReport.EasyReportDataServicePlugIn.ToSqlQueryString(Kingdee.BOS.Core.SqlBuilder.QueryObject,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            直接根据查询对象生成查询sql
+            </summary>
+            <param name="oQuery"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.EnterpriseNews.HeadImageValidator.AddMsg(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.String,System.String,Kingdee.BOS.Core.Validation.ErrorLevel)">
+            <summary>
+            添加错误消息
+            </summary>
+            <param name="validateContext">校验上下文</param>
+            <param name="entity">entity</param>
+            <param name="displayToFieldKey">displayToFieldKey</param>
+            <param name="title">标题</param>
+            <param name="msg">提示</param>
+            <param name="errorLevel">错误级别</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.EnterpriseNews.HeadImageValidator.AddMsg(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.String,System.String,System.String,Kingdee.BOS.Core.Validation.ErrorLevel)">
+            <summary>
+            添加错误消息
+            </summary>
+            <param name="validateContext">校验上下文</param>
+            <param name="entity">entity</param>
+            <param name="displayToFieldKey">displayToFieldKey</param>
+            <param name="id">id</param>
+            <param name="title">标题</param>
+            <param name="msg">提示</param>
+            <param name="errorLevel">错误级别</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.FileServer.FileServerDirectorySavePlugIn">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.FileServer.FileServerDirectorySavePlugIn.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.FileServer.FileServerUrlSavePlugIn">
+            <summary>
+            文件服务器地址保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.FileServer.FileServerUrlSavePlugIn.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.FileServer.FileServerUrlSavePlugIn.UpdateMetadataVersion(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            更新文件服务器字段对应单据的元数据的版本，强制其更新
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService">
+            <summary>
+            分组级次更新
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.GetDataCount(Kingdee.BOS.Context)">
+            <summary>
+            获取表中的待更新的数据数
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.Delete(Kingdee.BOS.Context)">
+            <summary>
+            删除已更新的
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.UpdateStatusWithGroupId(Kingdee.BOS.Context,System.String,System.Int64)">
+            <summary>
+            更新有id的分组级次数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="groupTable"></param>
+            <param name="groupId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.UpdateStatusWithGroupIdList(Kingdee.BOS.Context,System.String,System.Int64[])">
+            <summary>
+            更新有id的分组级次数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="groupTable"></param>
+            <param name="groupId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.GetUpdateData(Kingdee.BOS.Context)">
+            <summary>
+            获取待更新的数据
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.FormGroupUpdateModel">
+            <summary>
+            分组级次模型数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.FormGroupUpdateModel.GroupTable">
+            <summary>
+            分组表名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.FormGroupUpdateModel.GroupId">
+            <summary>
+            更新的分组内码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.FormGroup.FormGroupUpdateSchedualService.FormGroupUpdateModel.UpdateType">
+            <summary>
+            更新方式，按表更新(0)或者按id更新(1)
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Group.GroupIdValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            校验FID是否等于FPARENTID,如果相等则报错
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ENTITY_ORM_KDS_AutoCreateSchemeEntry">
+            <summary>
+            实体ORM标识：生成报表范围
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ORM_Seq">
+            <summary>
+            ORM行号标识：生成报表范围
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ORM_SampleId">
+            <summary>
+            ORM标识:重算报表模板
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ORM_SampleId_Id">
+            <summary>
+            ORM标识:重算报表模板内码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ORM_AcctBookId">
+            <summary>
+            ORM标识:取数账簿
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ORM_AcctBookId_Id">
+            <summary>
+            ORM标识:取数账簿内码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ORM_CurrencyId">
+            <summary>
+            ORM标识:币别
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ORM_CurrencyId_Id">
+            <summary>
+            ORM标识:币别内码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.ORM_AcctPolicyId_Id">
+            <summary>
+            ORM标识:会计政策内码
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.SaveValidator.CheckEntryRowEmpty(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            检查单据体的某行是否为空
+            </summary>
+            <param name="dy"></param>
+            <returns>是否为空</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.SaveValidator.AddMsg(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.String,System.String,System.String,Kingdee.BOS.Core.Validation.ErrorLevel)">
+            <summary>
+            添加错误消息
+            </summary>
+            <param name="validateContext"></param>
+            <param name="entity"></param>
+            <param name="displayToFieldKey"></param>
+            <param name="id"></param>
+            <param name="title"></param>
+            <param name="msg"></param>
+            <param name="errorLevel"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAutoCreateRptSchemeSavePlugIn.SaveValidator.AddMsg(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.String,System.String,Kingdee.BOS.Core.Validation.ErrorLevel)">
+            <summary>
+            添加错误消息
+            </summary>
+            <param name="validateContext"></param>
+            <param name="entity"></param>
+            <param name="displayToFieldKey"></param>
+            <param name="title"></param>
+            <param name="msg"></param>
+            <param name="errorLevel"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.KDS.KDSRptForbidPlugIn">
+            <summary>
+            报表-禁用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.KDS.KDSRptForbidPlugIn.ForbidRptItemDatas(System.String)">
+            <summary>
+            禁用报表相关的项目数据
+            </summary>
+            <param name="rptId"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.KDS.KDSRptItemRelationDeletePlugIn.DeleteValidator">
+             <summary>
+             报表项目勾稽关系 删除校验
+             </summary>
+            <Author>gavin_xiang</Author>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.KDS.KDSAmountUnitDeletePlugIn.KDSAmountUnitDeleteValidator">
+             <summary>
+             金额单位 删除校验
+             </summary>
+            <Author>gavin_xiang</Author>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.KDS.KDSRptUnforbidPlugIn">
+            <summary>
+            报表-反禁用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.KDS.KDSRptUnforbidPlugIn.ForbidRptItemDatas(System.Collections.Generic.List{System.String})">
+            <summary>
+            禁用报表相关的项目数据
+            </summary>
+            <param name="rptIds"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.DetectionDetailRpt">
+            <summary>
+            检测结果明细报表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.DetectionDetailRpt.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.DetectionDetailRpt.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.TableIndexPercentReport">
+            <summary>
+            数据中心业务表索引检测报告
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.TableIndexPercentReport.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.TableIndexPercentReport.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.TableIndexPercentReport.GetReportData(System.Int32,System.String)">
+            <summary>
+            输出数据到指定表中
+            </summary>
+            <param name="taskId">任务Id</param>
+            <param name="tableName">表名</param>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.TableIndexPercentReport.DataTableName">
+            <summary>
+            数据表
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.SqlTotalIOStatsReport">
+            <summary>
+            数据中心sql语句总IO读取数排名
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.SqlIOStatsReport">
+            <summary>
+            数据中心sql语句平均IO读取次数靠前排名
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.SqlIOStatsReport.DataTableName">
+            <summary>
+            数据表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlIOStatsReport.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlIOStatsReport.BuilderReportSql(System.Int32,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="taskId"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlIOStatsReport.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlIOStatsReport.CreateReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlIOStatsReport.GetReportData(Kingdee.BOS.Context,System.Int32,System.String,System.String@)">
+            <summary>
+            输出数据到指定表中
+            </summary>
+            <param name="ctx"></param>
+            <param name="taskId">任务Id</param>
+            <param name="tableName">表名</param>
+            <param name="KSQL_SEQ"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlIOStatsReport.GetReportData(Kingdee.BOS.Context,System.Int32,System.String,System.String,System.String@)">
+            <summary>
+            输出数据到指定表中
+            </summary>
+            <param name="ctx"></param>
+            <param name="taskId"></param>
+            <param name="tableName"></param>
+            <param name="sourceTable"></param>
+            <param name="KSQL_SEQ"></param>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.SqlTotalIOStatsReport.DataTableName2">
+            <summary>
+            数据表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlTotalIOStatsReport.BuilderReportSql(System.Int32,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="taskId"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlTotalIOStatsReport.GetReportData(Kingdee.BOS.Context,System.Int32,System.String,System.String@)">
+            <summary>
+            输出数据到指定表中
+            </summary>
+            <param name="ctx"></param>
+            <param name="taskId">任务Id</param>
+            <param name="tableName">表名</param>
+            <param name="KSQL_SEQ"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.SqlTotalCPUTimeReport">
+            <summary>
+            数据中心SQL语句CPU总耗时靠前排名
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.SqlAvgCPUTimeReport">
+            <summary>
+            数据中心SQL语句CPU平均耗时
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.SqlAvgCPUTimeReport.DataTableName">
+            <summary>
+            数据表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlAvgCPUTimeReport.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlAvgCPUTimeReport.BuilderReportSql(System.Int32,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="taskId"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlAvgCPUTimeReport.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlAvgCPUTimeReport.CreateReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlAvgCPUTimeReport.GetReportData(Kingdee.BOS.Context,System.Int32,System.String,System.String@)">
+            <summary>
+            输出数据到指定表中
+            </summary>
+            <param name="ctx"></param>
+            <param name="taskId">任务Id</param>
+            <param name="tableName">表名</param>
+            <param name="KSQL_SEQ"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlAvgCPUTimeReport.GetReportData(Kingdee.BOS.Context,System.Int32,System.String,System.String,System.String@)">
+            <summary>
+            输出数据到指定表中
+            </summary>
+            <param name="ctx"></param>
+            <param name="taskId"></param>
+            <param name="tableName"></param>
+            <param name="sourceTable"></param>
+            <param name="KSQL_SEQ"></param>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.SqlTotalCPUTimeReport.DataTableName2">
+            <summary>
+            数据表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlTotalCPUTimeReport.BuilderReportSql(System.Int32,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="taskId"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SqlTotalCPUTimeReport.GetReportData(Kingdee.BOS.Context,System.Int32,System.String,System.String@)">
+            <summary>
+            输出数据到指定表中
+            </summary>
+            <param name="ctx"></param>
+            <param name="taskId">任务Id</param>
+            <param name="tableName">表名</param>
+            <param name="KSQL_SEQ"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.TableDiskSpaceUsing">
+            <summary>
+            数据中心表空间占用排名
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.TableDiskSpaceUsing.DataTableName">
+            <summary>
+            数据表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.TableDiskSpaceUsing.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.TableDiskSpaceUsing.GetReportData(System.Int32,System.String)">
+            <summary>
+            输出数据到指定表中
+            </summary>
+            <param name="taskId">任务Id</param>
+            <param name="tableName">表名</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.TableDiskSpaceUsing.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.MessageSet.MsgSettingServicePlugIn">
+            <summary>
+            消息配置服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.MessageSet.MsgSettingServicePlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            添加反审核校验器
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.MessageSet.MsgSettingServicePlugIn.RecordMsgSetExecuteRst(Kingdee.BOS.Contracts.MessageSet.IMessageSetService,Kingdee.BOS.Core.MessageCenter.Messageset.MessageSetModel)">
+            <summary>
+            记录消息配置执行情况
+            </summary>
+            <param name="msgSetService"></param>
+            <param name="msgSetModel"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.MessageSet.MsgSettingServicePlugIn.GetMessageChannel(Kingdee.BOS.Core.MessageCenter.Messageset.MessageSetModel,System.Collections.Generic.List{System.Int32})">
+            <summary>
+            获取消息配置的消息通道
+            </summary>
+            <param name="rule">配置规则</param>
+            <param name="channels"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.MessageSet.MsgSettingServicePlugIn.EnableValidate">
+            <summary>
+            启用校验
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Mobile.MobTmpEditService.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            在执行操作之前把模板的xml
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.NetworkCtrl.NetCtrlMonitorDeleteValidator">
+            <summary>
+            冲突操作删除校验器
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator">
+            <summary>
+            分配周期间隔时间校验
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            检查
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator.CheckIntervalTime(Kingdee.BOS.Core.ExtendedDataEntity,Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            检查间隔时间
+            </summary>
+            <param name="data"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator.AllocateCycle">
+            <summary>
+            分配周期类型
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator.AllocateCycle.Minute">
+            <summary>
+            按分执行
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator.AllocateCycle.Day">
+            <summary>
+            按天执行
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator.AllocateCycle.Week">
+            <summary>
+            按周执行
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator.AllocateCycle.Month">
+            <summary>
+            按月执行
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleIntervalTimeValidator.AllocateCycle.Year">
+            <summary>
+            按年执行
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleSavePlugIn">
+            <summary>
+            分配周期保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.AllocateCycleSavePlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            加入校验规则
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Organization.AssetOrgServiceUnAuditPlugIn">
+            <summary>
+            资产组织职能的组织机构反审核服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BaseDataControlForbidenValidator.GetAllocateTable(System.String,Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            
+            </summary>
+            <param name="BaseDataTypeId"></param>
+            <param name="dataEntitys"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BaseDataControlPolicySaveServicePlugIn.OnPrepareOperationServiceOption(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.OnPrepareOperationServiceEventArgs)">
+            <summary>
+            通过此事件，通知插件进行选项设置
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BaseDataControlPolicySaveServicePlugIn.DeleteBaseDataControlPolicyValidator.InSyncAllocate(Kingdee.BOS.Context,System.String,System.Int64)">
+            <summary>
+            当前操作的基础资料是否在同步中
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId">基础资料ID</param>
+            <param name="createOrgId">创建组织ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BaseDataControlPolicySaveServicePlugIn.DeleteBaseDataControlPolicyValidator.GetInSyncAllocateOrgNames(Kingdee.BOS.Context,System.String,System.Int64,System.Collections.Generic.List{System.Int64})">
+            <summary>
+            当前操作的基础资料是否在同步中
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId">基础资料ID</param>
+            <param name="createOrgId">创建组织ID</param>
+            <param name="targetOrgIds">目标组织ID集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BaseDataControlPolicySaveServicePlugIn.DeleteBaseDataControlPolicyValidator.GetTargetOrgIds(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取目标组织ID
+            </summary>
+            <param name="ctx"></param>
+            <param name="policyId">控制策略ID</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Organization.BDOrgChangeServiceSavePlugIn">
+            <summary>
+            基础资料变更插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BDOrgChangeServiceSavePlugIn.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            处理基础资料的变更
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BDOrgChangeServiceSavePlugIn.GetEntrySQLs(Kingdee.BOS.Core.Metadata.EntityElement.EntryEntity,System.String,System.String,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Int32)">
+            <summary>
+            获取单据体更新语句
+            </summary>
+            <param name="entity"></param>
+            <param name="masterFN"></param>
+            <param name="parentSQL"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BDOrgChangeServiceSavePlugIn.RepairEntry(Kingdee.BOS.Core.Metadata.EntityElement.EntryEntity,Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            修复单据体的字段
+            </summary>
+            <param name="businessInfo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.BDOrgChangeServiceSavePlugIn.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            对基础资料变更后进行总结
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryAllocatedBDRptServicePlugin.GenAllocatedDatas(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            获取已经分配的数据
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Organization.OrganizationServiceAuditPlugIn">
+            <summary>
+            审核
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Organization.OrganizationServiceDeletePlugIn">
+            <summary>
+            删除操作
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Organization.OrganizationServiceSavePlugIn">
+            <summary>
+            保存的
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.OrganizationServiceSavePlugIn.ClearOrganizationCache(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            ClearRoleCache
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            重绘表头字段
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.CreateTmpTables(Kingdee.BOS.Core.Metadata.FormElement.Form,System.String)">
+            <summary>
+            创建临时表(默认情况，即未进行过滤选择显示隐藏列)
+            </summary>
+            <param name="from"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.CreateTmpTables(Kingdee.BOS.Core.Metadata.BusinessInfo,System.String,System.Collections.Generic.List{Kingdee.BOS.Core.CommonFilter.ColumnField})">
+            <summary>
+            创建临时表（通过过滤选择了显示列）
+            </summary>
+            <param name="businessInfo"></param>
+            <param name="tableName"></param>
+            <param name="lstSelectColumns"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.GetDisplayKey(System.String)">
+            <summary>
+            获取用于展示值的类型（编码还是名称）
+            </summary>
+            <param name="columnFieldKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.GenUnAllocatedDatas(Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.Metadata.FormElement.Form,Kingdee.BOS.Core.Report.IRptParams,System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.List{Kingdee.BOS.Core.CommonFilter.ColumnField})">
+            <summary>
+            新增扩展方法
+            </summary>
+            <param name="businessInfo"></param>
+            <param name="from"></param>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+            <param name="objDic"></param>
+            <param name="lstSelectedFieldStrs"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.GetSql(Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.Metadata.FormElement.Form,System.String,System.String,System.String,System.Collections.Generic.List{Kingdee.BOS.Core.CommonFilter.ColumnField})">
+            <summary>
+            新增扩展方法（核心思想就是保留原有查询的基础上增加用户新勾选显示的字段【只限单据头】）
+            </summary>
+            <param name="businessInfo"></param>
+            <param name="form"></param>
+            <param name="tableName"></param>
+            <param name="orgs"></param>
+            <param name="filterSql"></param>
+            <param name="lstSelectedFieldStrs">过滤界面选择的显示字段</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.ListContainsStringIgnoreCase(System.Collections.Generic.List{System.String},System.String)">
+            <summary>
+            检查列表中是否包含某个字符串（忽略大小写）
+            </summary>
+            <param name="lstColumn">字符串列表</param>
+            <param name="key">字符串</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.GetDbStatement(Kingdee.BOS.Core.Metadata.FieldElement.Field)">
+            <summary>
+            获取数据库存储类型
+            </summary>
+            <param name="field"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.FillTmpTables(Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.Metadata.FormElement.Form,Kingdee.BOS.Core.Report.IRptParams,System.String,System.Object[])">
+            <summary>
+            填充临时表
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+            <param name="parentIds"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.GetParams(Kingdee.BOS.Core.Metadata.FormElement.Form,System.Object[])">
+            <summary>
+            获取参数
+            </summary>
+            <param name="orgIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.GetSql(Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.Metadata.FormElement.Form,Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            获取SQL语句
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.QueryUnAllocatedBDRptServicePlugin.GetSql(Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.Metadata.FormElement.Form,System.String,System.String,System.String)">
+            <summary>
+            获取SQL语句
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.GroupDetailEntryCol">
+            <summary>
+            权限组明细列信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.ItemDetailEntryCol">
+            <summary>
+            权限项明细列
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBySubSysPlugIn">
+            <summary>
+            按子系统批量授权服务端插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn">
+            <summary>
+            按领域批量授权服务端插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn">
+            <summary>
+            批量授权服务端插件基类，子类实现虚方法以负责处理权限项、组、前置权限、系统权限的逻辑
+            具体的保存等操作交由服务来处理，以便以后重用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            保存操作完成时，处理权限更新逻辑
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.SavePermissionData(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            保存权限数据
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.CheckRoleIsDeletedOrNot(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            检查组织是否被删除
+            </summary>
+            <param name="ctx"></param>
+            <param name="roleIds"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.SavePermissionDataByItems(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            按权限项保存权限信息
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.SavePermissionDataByGroup(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            按权限组保存权限信息
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.SavePermissionDataByAll(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            按角色及授权对象(如领域、子系统、业务对象)保存权限信息
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.GetAllocateMode(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取授权模式
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.GetRolesIds(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取角色ID列表
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.GetRolesInfo(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.PermissionService">
+            <summary>
+            权限服务
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBasePlugIn.PermissionInnerService">
+            <summary>
+            权限内部服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.SavePermissionDataByAll(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.SavePermissionDataByGroup(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.SavePermissionDataByItems(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.GetGroupObjectFilterString(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取权限项组授权模式下的已选择的业务对象，子类可根据其实体特点进行过滤，如按领域或者子系统
+            </summary>
+            <param name="data">批量授权动态实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.GetTopclassIds(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.GetItemObjectFilterString(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取权限项授权模式下的已选择的业务对象，子类可根据其实体特点进行过滤，如按领域或者子系统
+            </summary>
+            <param name="data">批量授权动态实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.GetObjectAllocateStatus(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取按全部授权模式下选择的业务对象状态
+            </summary>
+            <param name="data">批量授权动态实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByTopClsPlugIn.GetSelectedObjects(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            全部授权模式下，按选择的行得到对应的业务对象
+            </summary>
+            <param name="obj">全部模式下选择的行实体，如一行领域数据或者子系统数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBySubSysPlugIn.GetGroupObjectFilterString(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取权限项组授权模式下的已选择的业务对象，子类可根据其实体特点进行过滤，如按领域或者子系统
+            </summary>
+            <param name="data">批量授权动态实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBySubSysPlugIn.GetSubsystemIds(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBySubSysPlugIn.GetItemObjectFilterString(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取权限项授权模式下的已选择的业务对象，子类可根据其实体特点进行过滤，如按领域或者子系统
+            </summary>
+            <param name="data">批量授权动态实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateBySubSysPlugIn.GetSelectedObjects(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            全部授权模式下，按选择的行得到对应的业务对象
+            </summary>
+            <param name="obj">全部模式下选择的行实体，如一行领域数据或者子系统数据</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByObjectPlugIn">
+            <summary>
+            按业务对象批量授权服务端插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByObjectPlugIn.GetGroupObjectFilterString(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取权限项组授权模式下的已选择的业务对象，子类可根据其实体特点进行过滤，如按领域或者子系统
+            </summary>
+            <param name="data">批量授权动态实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByObjectPlugIn.GetItemObjectFilterString(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取权限项授权模式下的已选择的业务对象，子类可根据其实体特点进行过滤，如按领域或者子系统
+            </summary>
+            <param name="data">批量授权动态实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByObjectPlugIn.GetSelectedObjects(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            全部授权模式下，按选择的行得到对应的业务对象
+            </summary>
+            <param name="obj">全部模式下选择的行实体，如一行领域数据或者子系统数据</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByRolePlugIn">
+            <summary>
+            按角色批量授权服务端插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByRolePlugIn.#ctor">
+            <summary>
+            const
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByRolePlugIn.SavePermissionDataByAll(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            save all
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByRolePlugIn.SavePermissionDataByGroup(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            save by group
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByRolePlugIn.SavePermissionDataByItems(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            save by permissionitems
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.PermissionBatchAllocateByRolePlugIn.GetAllocateStatus(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            get permission status
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.DataRuleDeletePlugIn">
+            <summary>
+            数据规则删除插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.DataRuleDeletePlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            加入校验规则
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.DataRuleDeleteValidator">
+            <summary>
+            数据规则删除校验类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.DataRuleDeleteValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            校验规则:如果业务对象的功能权限、基础数据权限中引用了数据规则，则不能删除
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.IsBatchPermissionAllocate(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            IsBatchPermissionAllocate
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.GetFilterStringBuilder(Kingdee.BOS.Core.Report.IRptParams,System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},System.Collections.Generic.List{Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.FieldType})">
+            <summary>
+            获得过滤条件
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.GetFilterString(Kingdee.BOS.Core.Report.IRptParams,System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},System.Collections.Generic.List{Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.FieldType})">
+            <summary>
+            获得过滤条件
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.GetRoleScopeForPermission(Kingdee.BOS.Context,System.String)">
+            <summary>
+            对于权限报表，获得角色范围
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="roleAlias">角色别名</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.CanGetReportData(Kingdee.BOS.Context,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            判断是否能获取报表数据？
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.FieldType">
+            <summary>
+            字段类型
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.FieldType.intField">
+            <summary>
+            int类型的字段
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.CommonPermissionRptService.FieldType.strField">
+            <summary>
+            string类型的字
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.BaseDataStrategy">
+            <summary>
+            基础资料策略
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.BaseDataStrategy.GetRptSql(Kingdee.BOS.Context)">
+            <summary>
+            获取sql信息
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.BaseDataStrategy.Operation(Kingdee.BOS.Context)">
+            <summary>
+            操作信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns>sql</returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.Permission.BaseDataStrategy.orgId">
+            <summary>
+            使用组织ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.Permission.BaseDataStrategy.userId">
+            <summary>
+            用户Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.Permission.BaseDataStrategy.objectId">
+            <summary>
+            业务对象id
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.CommBDStrategy">
+            <summary>
+            通用基础资料信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.CommBDStrategy.GetRptSql(Kingdee.BOS.Context)">
+            <summary>
+            获取sql信息
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.CommBDStrategy.DataRuleParm(Kingdee.BOS.Context)">
+            <summary>
+            数据规则解析出来的过滤条件
+            </summary>
+            <returns>过滤条件信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.CommBDStrategy.DirectAuthParam(Kingdee.BOS.Context)">
+            <summary>
+            直接授权的数据key列表
+            </summary>
+            <returns>主键ID信息</returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.FieldPermissionRptServicePlugin">
+            <summary>
+            用户字段权限报表
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.FuncPermissionRptServicePlugin">
+            <summary>
+            功能权限综合查询
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.FuncPermissionRptServicePlugin.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.FuncPermissionRptServicePlugin.GetReportData(System.String,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            从临时表获取分页数据
+            </summary>
+            <param name="tablename"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.RoleFieldPermissionRptServicePlugin">
+            <summary>
+            明细字段权限报表（角色）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.FROLE">
+            <summary>
+            角色
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.FROLE_ID">
+            <summary>
+            角色
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.FOBJECTTYPE">
+            <summary>
+            业务对象
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.TM_SEC_ROLEOBJFIELDRPT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.GetRptBuildSqlParameterCollection(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            获取报表构建sql参数集合
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.ValidateBuildSqlParameter(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            校验构建sql参数是否有效
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.CreateTemplateTableSqlBegin(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            create template sql object begin
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.CreateTemplateTableSql(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            create template sql object
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.CreateSessionTempTable(Kingdee.BOS.Core.Report.IRptParams,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            创建临时表和索引列
+            <param name="filter">报表过滤参数</param>
+            <param name="rptBuildParameters">报表参数</param>
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.SetSessionTempTableData(Kingdee.BOS.Core.Report.IRptParams,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            设置会话临时表数据
+            </summary>
+            <param name="filter">报表过滤参数</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <param name="sessionTempTables">话临时表和索引列字典</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.BuildRoleFiledData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.BusinessInfo},System.Int64[])">
+            <summary>
+            构建业务对象字段信息数据
+            </summary>
+            <param name="objBusinessInfos">业务对象信息列表</param>
+            <param name="roleIds">用户Id</param>
+            <returns>业务对象字段信息数据</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.UserObjFieldRptTempTableCreateSql">
+            <summary>
+            创建临时表：
+            </summary>
+            <returns>建表sql脚本</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.BuildCustomFilterList(Kingdee.BOS.Core.Report.IRptParams,System.Int64[],System.String[])">
+            <summary>
+            buile自定义过滤条件列表
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="roleIds">角色ID列表</param>
+            <param name="strObjectIds">业务对象ID</param>
+            <returns>过滤条件列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.GetBusinessInfos(System.String[])">
+            <summary>
+            获取指定业务对象Id的业务对象信息列表
+            </summary>
+            <param name="strObjectIds">业务对象Id</param>
+            <returns>业务对象信息列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.RoleObjectFieldRptServicePlugIn.GetObjectIds(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取选择的业务对象ID数组
+            </summary>
+            <param name="filter">报表过滤条件</param>
+            <returns>业务对象ID数组</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.SysPermissionDataRptServicePlugIn.GetReportData(System.String,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            从临时表获取分页数据
+            </summary>
+            <param name="tablename"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn">
+            <summary>
+            用户基础资料权限报表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.FUSER">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.FOBJECTTYPE">
+            <summary>
+            业务对象
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.FUSEORG">
+            <summary>
+            使用组织
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            构建报表sql和临时表
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.CreateTemplabeTableSql(Kingdee.BOS.Core.Report.IRptParams,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            create sql
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.GetstrSelect">
+            <summary>
+            获取需要查询的数据信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.BuildCustomFilterList(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            buile自定义过滤条件列表
+            </summary>
+            <param name="filter">过滤条件</param>
+            <returns>过滤条件列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.DirectAuthParam">
+            <summary>
+            直接授权的数据key列表
+            </summary>
+            <returns>主键ID信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.BuildParameterFilter(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            构建参数过滤sql条件
+            </summary>
+            <param name="filter">过滤条件</param>
+            <returns>sql条件</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.GetIdentityFieldIndexSQL(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="tableName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.JoinFilterString(System.Collections.Generic.List{System.String})">
+            <summary>
+            连接过滤条件列表
+            </summary>
+            <param name="strFilters">过滤条件列表</param>
+            <returns>过滤条件字符串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.GetValue(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.String)">
+            <summary>
+            get val
+            </summary>
+            <param name="dyObj"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserDatabasePermissionRptServicePlugIn.CheckAuthPermission">
+            <summary>
+            校验是否有查看权限
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.FUSER">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.FOBJECTTYPE">
+            <summary>
+            业务对象
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.FORG">
+            <summary>
+            组织ID
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.TM_SEC_USEROBJFIELDRPT">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.GetRptBuildSqlParameterCollection(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            获取报表构建sql参数集合
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.ValidateBuildSqlParameter(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            校验构建sql参数是否有效
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.CreateTemplateTableSqlBegin(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            create template sql object begin
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.CreateTemplateTableSql(Kingdee.BOS.Core.Report.IRptParams,System.String,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            create template sql object
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.CreateSessionTempTable(Kingdee.BOS.Core.Report.IRptParams,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection)">
+            <summary>
+            创建临时表和索引列
+            <param name="filter">报表过滤参数</param>
+            <param name="rptBuildParameters">报表参数</param>
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.SetSessionTempTableData(Kingdee.BOS.Core.Report.IRptParams,Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            设置会话临时表数据
+            </summary>
+            <param name="filter">报表过滤参数</param>
+            <param name="rptBuildParameters">报表参数</param>
+            <param name="sessionTempTables">话临时表和索引列字典</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.BuildObjectFiledData(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.BusinessInfo},System.Int64)">
+            <summary>
+            构建业务对象字段信息数据
+            </summary>
+            <param name="objBusinessInfos">业务对象信息列表</param>
+            <param name="userId">用户Id</param>
+            <returns>业务对象字段信息数据</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.UserObjFieldRptTempTableCreateSql">
+            <summary>
+            创建临时表：
+            </summary>
+            <returns>建表sql脚本</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.BuildCustomFilterList(Kingdee.BOS.Core.Report.IRptParams,System.Int64,System.String[],System.Int64[])">
+            <summary>
+            buile自定义过滤条件列表
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="userId">用户ID</param>
+            <param name="strObjectIds">业务对象ID</param>
+            <param name="orgIds"></param>
+            <returns>过滤条件列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.GetBusinessInfos(System.String[])">
+            <summary>
+            获取指定业务对象Id的业务对象信息列表
+            </summary>
+            <param name="strObjectIds">业务对象Id</param>
+            <returns>业务对象信息列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.Rpt.UserObjectFieldRptServicePlugIn.GetObjectIds(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取选择的业务对象ID数组
+            </summary>
+            <param name="filter">报表过滤条件</param>
+            <returns>业务对象ID数组</returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.UserOrgFieldPermissionRptServicePlugin">
+            <summary>
+            明细字段权限报表（用户、组织）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.UserOrgFuncPermissionRptServicePlugin">
+            <summary>
+            用户功能权限报表
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin">
+            <summary>
+            用户权限报表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.FUSER">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.FOBJECTTYPE">
+            <summary>
+            业务对象
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.FROLE">
+            <summary>
+            角色
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.FITEM">
+            <summary>
+            权限项
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            构建报表sql和临时表
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.CreateTemplabeTableSql(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            create sql
+            </summary>
+            <param name="filter">过滤条件</param>
+            <param name="tableName">表名</param>
+            <returns>sql执行对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.BuildCustomFilterList(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            buile自定义过滤条件列表
+            </summary>
+            <param name="filter">过滤条件</param>
+            <returns>过滤条件列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.BuildParameterFilter(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            构建参数过滤sql条件
+            </summary>
+            <param name="filter">过滤条件</param>
+            <returns>sql条件</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.GetIdentityFieldIndexSQL(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="tableName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.JoinFilterString(System.Collections.Generic.List{System.String})">
+            <summary>
+            连接过滤条件列表
+            </summary>
+            <param name="strFilters">过滤条件列表</param>
+            <returns>过滤条件字符串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.UserPermissionDataRptServicePlugin.GetValue(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.String)">
+            <summary>
+            get val
+            </summary>
+            <param name="dyObj"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.SimplePassportSavePlugIn">
+            <summary>
+            第三方系统登录授权保存服务插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.PostRule.DeletePostRoleMapPlugIn">
+            <summary>
+            删除岗位角色映射
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.DeletePostRoleMapPlugIn.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            执行后事务事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.DeletePostRoleMapPlugIn.DeletePostRole(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            删除岗位角色映射
+            </summary>
+            <param name="delPostRole">需要删除岗位角色信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.DeletePostRoleMapPlugIn.GetPostList(System.Collections.Generic.List{System.String})">
+            <summary>
+            获取历史岗位对应角色列表
+            </summary>
+            <param name="postInfolist">岗位信息</param>
+            <returns>角色信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.DeletePostRoleMapPlugIn.Initconfig(Kingdee.BOS.Context)">
+            <summary>
+            初始化岗位角色配置
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.PostRule.DeleteRolePermissionPlugIn">
+            <summary>
+            删除角色许可映射
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.DeleteRolePermissionPlugIn.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            执行后事务事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.DeleteRolePermissionPlugIn.DelRolePremiss(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            删除角色权限映射
+            </summary>
+            <param name="curRolePermission">需要删除角色许可信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.DeleteRolePermissionPlugIn.GetGroupAppList(System.Collections.Generic.List{System.String})">
+            <summary>
+            获取角色列表
+            </summary>
+            <param name="RoleInfolist">当前需要保存角色许可信息</param>
+            <returns>历史角色许可信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.PostRoleMapHelper.Initconfig(Kingdee.BOS.Context)">
+            <summary>
+            初始化岗位角色配置
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.PostRoleMapHelper.AddPostRoleMap(Kingdee.BOS.Context,System.String,System.Int64,System.Collections.Generic.List{System.Int64})">
+            <summary>
+            添加岗位角色信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="postId">岗位Id</param>
+            <param name="userOrgId">岗位使用组织</param>
+            <param name="roleList">角色列表</param>
+            <returns>是否添加成功</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.PostRoleMapHelper.DeletePostRule(Kingdee.BOS.Context,System.String,System.Int64,System.Collections.Generic.List{System.Int64})">
+            <summary>
+            删除岗位角色映射
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="postId">岗位Id</param>
+            <param name="userOrgId">岗位使用组织Id</param>
+            <param name="roleList">角色列表信息</param>
+            <returns>是否删除成功</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.PostRoleMapHelper.AddUserRoleInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Core.Objects.Post.RoleInfo},System.Int64,System.Int64,System.Collections.Generic.List{System.Int64})">
+            <summary>
+            添加用户角色信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="allroleInfo">用户所有组织下的角色</param>
+            <param name="userId">用户Id</param>
+            <param name="userOrgId">岗位使用组织Id</param>
+            <param name="roleList">需要添加的角色列表</param>
+            <returns>是否添加成功</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.PostRoleMapHelper.DeleteUserRoleInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Core.Objects.Post.RoleInfo},System.Int64,System.Int64,System.Collections.Generic.List{System.Int64})">
+            <summary>
+            删除用户角色信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="allroleInfo">所有角色信息</param>
+            <param name="userId">用户id</param>
+            <param name="userOrgId">用户组织</param>
+            <param name="roleList">需要删除的角色Id列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.PostRoleMapHelper.SaveUpdateLog(Kingdee.BOS.Context,System.String,System.String,System.String,System.String)">
+            <summary>
+            保存修改同步日志
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="operateName">操作名称</param>
+            <param name="regUserName">修改用户</param>
+            <param name="operateResult">操作结果</param>
+            <param name="description">操作描述</param>
+            <param name="errorCount"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.PostRoleMapHelper.WriteLogInfo(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            记录流程日志信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="title">标题</param>
+            <param name="message">消息内容</param>
+            <param name="status">是否成功</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.PostRule.RolePermissionHelper">
+            <summary>
+            角色许可映射关系帮助类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.RolePermissionHelper.AddRolePremissionMap(Kingdee.BOS.Context,System.Int64,System.Collections.Generic.List{System.String})">
+            <summary>
+            添加角色许可分组
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="roleId">角色Id</param>
+            <param name="groupApps">许可分组信息</param>
+            <returns>是否添加成功</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.RolePermissionHelper.DelRolePermissionMap(Kingdee.BOS.Context,System.Int64,System.Collections.Generic.List{System.String})">
+            <summary>
+            删除角色许可映射信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="roleId">角色id</param>
+            <param name="groupApps">许可分组信息</param>
+            <returns>是否删除成功</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.RolePermissionHelper.UpdateRolePermissionMap(Kingdee.BOS.Context,System.Int64,System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String})">
+            <summary>
+            修改角色许可映射信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="roleId">角色id</param>
+            <param name="DelGroupApps">许可分组信息</param>
+            <param name="AddGroupApps">许可分组信息</param>
+            <returns>是否删除成功</returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.PostRule.SavePostRoleMapPlugIn">
+            <summary>
+            保存岗位角色映射服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.SavePostRoleMapPlugIn.SaveNewPostRole(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            新增岗位角色映射关系
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.SavePostRoleMapPlugIn.UpdatePostRole(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.List{System.Int64})">
+            <summary>
+            修改岗位角色信息
+            </summary>
+            <param name="curPostRole">当前要保存的岗位角色信息</param>
+            <param name="oldRoleList">历史岗位对应角色</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.SavePostRoleMapPlugIn.GetPostList(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            获取历史岗位对应角色列表
+            </summary>
+            <param name="postInfolist">岗位信息</param>
+            <returns>角色信息</returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.PostRule.SaveRolePermissionPlugIn">
+            <summary>
+            保存角色许可服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.SaveRolePermissionPlugIn.BeforeDoSaveExecute(Kingdee.BOS.Core.DynamicForm.PlugIn.BeforeDoSaveExecuteEventArgs)">
+            <summary>
+            保存前操作
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.SaveRolePermissionPlugIn.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            执行后操作
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.SaveRolePermissionPlugIn.SaveNewRolePermiss(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            新增岗位角色映射关系
+            </summary>
+            <param name="curRolePermiss">当前角色许可信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.SaveRolePermissionPlugIn.UpdateRolePermiss(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.List{System.String})">
+            <summary>
+             修改角色许可信息
+            </summary>
+            <param name="curRolePermiss">当前角色许可信息</param>
+            <param name="oldGroupApp">历史角色对应分组信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRule.SaveRolePermissionPlugIn.GetGroupAppList(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            获取角色列表
+            </summary>
+            <param name="RoleInfolist">当前需要保存角色许可信息</param>
+            <returns>历史角色许可信息</returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.PostRulePermiss.UnForbiddenPostRoleMapPlugIn">
+            <summary>
+            反禁用岗位角色
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRulePermiss.UnForbiddenPostRoleMapPlugIn.SaveNewPostRole(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            新增岗位角色映射关系
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRulePermiss.UnForbiddenPostRoleMapPlugIn.GetPostList(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            获取历史岗位对应角色列表
+            </summary>
+            <param name="postInfolist">岗位信息</param>
+            <returns>角色信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRulePermiss.UnForbiddenRolePermissPlugIn.BeforeDoSaveExecute(Kingdee.BOS.Core.DynamicForm.PlugIn.BeforeDoSaveExecuteEventArgs)">
+            <summary>
+            保存前操作
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRulePermiss.UnForbiddenRolePermissPlugIn.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            执行后操作
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRulePermiss.UnForbiddenRolePermissPlugIn.SaveNewRolePermiss(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            新增岗位角色映射关系
+            </summary>
+            <param name="curRolePermiss">当前角色许可信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.PostRulePermiss.UnForbiddenRolePermissPlugIn.GetGroupAppList(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            获取角色列表
+            </summary>
+            <param name="RoleInfolist">当前需要保存角色许可信息</param>
+            <returns>历史角色许可信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.BatchDistributeOrgSave.ClearUserCache(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            ClearUserCache
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.BatchDistributeOrgSave.SaveOrg(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            保存组织关系
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.BatchDistributeOrgSave.SynchRoleData(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.List{Kingdee.BOS.App.Data.SqlObject})">
+            <summary>
+            同步角色数据
+            </summary>
+            <param name="data"></param>
+            <param name="roleBusinessInfo"></param>
+            <param name="saveObjects"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.BatchDistributeOrgSave.GetRoleBusinessInfo">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.RoleManage.BatchDistributeOrgServicePlugIn">
+            <summary>
+            批量角色指定组织服务器插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.BatchDistributeOrgServicePlugIn.BeforeSave(Kingdee.BOS.Core.Bill.PlugIn.Args.BeforeSaveEventArgs)">
+            <summary>
+            保存前事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Permission.RolePermissionRptServicePlugin">
+            <summary>
+            角色功能权限查询
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Permission.RolePermissionRptServicePlugin.GetReportData(System.String,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            从临时表获取分页数据
+            </summary>
+            <param name="tablename"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.RoleDeletePlugIn.ClearRoleCache(System.Collections.Generic.List{System.String})">
+            <summary>
+            清除角色缓存
+            </summary>
+            <param name="lstRoles"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.RoleDeletePlugIn.DeleteRolePermiss(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            删除角色对应的许可信息
+            </summary>
+            <param name="dynamicObject">角色业务对象</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save">
+            <summary>
+            角色保存插件
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.distributeRoleDynamicObjectType">
+            <summary>
+            用户分配角色业务信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            在角色保存事务结束后保存组织关系
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.ClearRoleCache(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            ClearRoleCache
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.SaveUserOrgRoleRelation(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            保存用户组织角色关系
+            </summary>
+            <param name="dataEntitys"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.ClearCache(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            清除缓存
+            </summary>
+            <param name="keys"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.CreateOrgDynamicProperty">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.CreateRoleDynamicProperty">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.AddUserOrgAndRole(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            加上用户组织上的组织，加上组织角色上的角色
+            </summary>
+            <param name="data"></param>
+            <param name="dynamicObject"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.AddOrgRole(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            用户组织上，加上角色信息
+            </summary>
+            <param name="data"></param>
+            <param name="userorg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.GetUserOrgRoleInfo(System.Collections.Generic.IEnumerable{Kingdee.BOS.Orm.DataEntity.DynamicObject})">
+            <summary>
+            用户分配角色
+            </summary>
+            <param name="userCollections"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RoleManage.Save.GetDistributeRoleBusinessInfo">
+            <summary>
+            获取给用户分配组织单据的业务元数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection">
+            <summary>
+            报表服务插件构建sql参数集合
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection.SetParameterValue(System.String,System.Object)">
+            <summary>
+            
+            </summary>
+            <param name="parameterName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptBuildSqlParameterCollection.GetParameterValue``1(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="parameterName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis">
+            <summary>
+            rpt service utils
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.GetCustomFilterParameterValue(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            get rpt filter customer value
+            </summary>
+            <param name="filter">rpt filter</param>
+            <param name="parameterName">customer parameter name</param>
+            <returns>string parameter value</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.GetParameterFilter(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            构建参数过滤sql条件
+            </summary>
+            <param name="filter">过滤条件</param>
+            <returns>sql条件</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.BuildCreateTemplabeTableSql(System.String,System.String,System.String,System.String)">
+            <summary>
+            创建元数据临时表sql
+            </summary>
+            <param name="temporaryTableName"></param>
+            <param name="strSelectSql"></param>
+            <param name="strParaFilter"></param>
+            <param name="seqSql"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.BuildCreateTemplabeTableSql_View(System.String,System.String,System.String,System.String)">
+            <summary>
+            构建创建临时表sql 视图模式view
+            </summary>
+            <param name="temporaryTableName">表名</param>
+            <param name="strSelectSql">查询语句</param>
+            <param name="strParaFilter">过滤条件</param>
+            <param name="seqSql">排序sql</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.JoinFilterString(System.Collections.Generic.List{System.String})">
+            <summary>
+            连接过滤条件列表
+            </summary>
+            <param name="strFilters">过滤条件列表</param>
+            <returns>过滤条件字符串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.BuildInKeyStringFilter(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            构建 In 过滤条件字符串
+            </summary>
+            <param name="strKeys">key值字符串列表</param>
+            <returns>in 过滤条件字符串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.BuildInKeyNumberFilter(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            构建 In 过滤条件字符串
+            </summary>
+            <param name="strKeys">key值字符串列表</param>
+            <returns>in 过滤条件字符串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.BuildInKeyNumberFilter(System.Collections.Generic.IEnumerable{System.Int64})">
+            <summary>
+            构建 In 过滤条件字符串
+            </summary>
+            <param name="strKeys">key值字符串列表</param>
+            <returns>in 过滤条件字符串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.RptServiceUtlis.GetValue(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.String)">
+            <summary>
+            get val
+            </summary>
+            <param name="dyObj"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.ScheduleService.ScheduleServiceSavePlugIn">
+            <summary>
+            执行计划保存操作服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.ScheduleService.ScheduleServiceSavePlugIn.BeforeExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeforeExecuteOperationTransaction)">
+            <summary>
+            事务之前
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.ScheduleService.ScheduleServiceSavePlugIn.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            事务之后
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SEC.DynamicPasswordDeletePlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            加入校验规则
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SEC.DynamicPasswordValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            校验规则:已绑定用户的动态密码卡，则不能删除
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.SystemParameter.SystemParameterServicePlugIn">
+            <summary>
+            系统参数服务端插件类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SystemParameter.SystemParameterServicePlugIn.BeforeVerify(Kingdee.BOS.Core.SystemParameter.PlugIn.Args.BeforeVerifyEventArgs)">
+            <summary>
+            校验前事件 
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SystemParameter.SystemParameterServicePlugIn.Verify(Kingdee.BOS.Core.SystemParameter.PlugIn.Args.VerifyEventArgs)">
+            <summary>
+            校验事件 
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SystemParameter.SystemParameterServicePlugIn.BeforeSave(Kingdee.BOS.Core.SystemParameter.PlugIn.Args.BeforeSaveEventArgs)">
+            <summary>
+            保存前事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SystemParameter.SystemParameterServicePlugIn.SaveBillFailed(Kingdee.BOS.Core.SystemParameter.PlugIn.Args.SaveBillFailedEventArgs)">
+            <summary>
+            保存失败事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.SystemParameter.SystemParameterServicePlugIn.AfterSave(Kingdee.BOS.Core.SystemParameter.PlugIn.Args.AfterSaveEventArgs)">
+            <summary>
+            保存后事件 
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.TaxAdministration.OrgMustInputValidator.AddMsg(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.String,System.String,Kingdee.BOS.Core.Validation.ErrorLevel)">
+            <summary>
+            添加错误消息
+            </summary>
+            <param name="validateContext"></param>
+            <param name="entity"></param>
+            <param name="displayToFieldKey"></param>
+            <param name="title"></param>
+            <param name="msg"></param>
+            <param name="errorLevel"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.TaxAdministration.OrgMustInputValidator.AddMsg(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.String,System.String,System.String,Kingdee.BOS.Core.Validation.ErrorLevel)">
+            <summary>
+            添加错误消息
+            </summary>
+            <param name="validateContext"></param>
+            <param name="entity"></param>
+            <param name="displayToFieldKey"></param>
+            <param name="id"></param>
+            <param name="title"></param>
+            <param name="msg"></param>
+            <param name="errorLevel"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.OrgUserManageSavePlugIn.CollectChangedUser(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            收集改变了的用户，用于清除缓存；
+            </summary>
+            <param name="dataEntitys"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.OrgUserManageSavePlugIn.ClearUserCache">
+            <summary>
+            清理用户缓存；
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.OrgUserManageSavePlugIn.GetRoleBusinessInfo">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Organization.OrgUserManageSavePlugIn.SynchRoleData(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.List{System.String})">
+            <summary>
+            同步角色数据,该函数需要和UserManageSavePlugIn同步
+            </summary>
+            <param name="data"></param>
+            <param name="roleBusinessInfo"></param>
+            <param name="saveObjects"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.PasswordPolicySavePlugIn.ResetPasswordValid(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            重设密码的有效属性
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.PasswordPolicySavePlugIn.SetEmptyValidDate(Kingdee.BOS.BusinessEntity.UserManager.PasswordPolicy)">
+            <summary>
+            清空有效日期
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.PasswordPolicySavePlugIn.SetEmptyModifyValidDate(Kingdee.BOS.BusinessEntity.UserManager.PasswordPolicy)">
+            <summary>
+            清空修改有效日期
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.PasswordPolicySavePlugIn.SetValidDate(Kingdee.BOS.BusinessEntity.UserManager.PasswordPolicy)">
+            <summary>
+            设置有效日期
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.PasswordPolicySavePlugIn.SetModifyValidDate(Kingdee.BOS.BusinessEntity.UserManager.PasswordPolicy)">
+            <summary>
+            设置修改有效日期
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.ResetPasswordSavePlugIn.ResetPasswordValid(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            重设密码的有效属性
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserInfoAnonymityPlugIn">
+            <summary>
+            用户信息匿名处理
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.UserManage.UserInfoAnonymityPlugIn.FORBIT_STATUS">
+            <summary>
+            状态为B，表示已禁用
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.UserManage.UserInfoAnonymityPlugIn.MASK">
+            <summary>
+            匿名值：******
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserInfoAnonymityPlugIn.RecordLog(System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject})">
+            <summary>
+            记录上机操作日志
+            </summary>
+            <param name="execData"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserLoginSituationRptServicePlugIn">
+            <summary>
+            用户登录情况报表插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserLoginSituationRptServicePlugIn.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageForbiddenPlugIn">
+            <summary>
+            用户禁用服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageForbiddenPlugIn.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            执行操作后事物事件
+            </summary>
+            <param name="e">操作参数信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageForbiddenPlugIn.RegForbiddenUser(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            同步禁用用户到云平台
+            </summary>
+            <param name="userIds"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageMBRegPlugIn">
+            <summary>
+            注册微博
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageMBRegPlugIn.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            保存后进行注册
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageMBRegPlugIn.WriteLog(System.String,System.Boolean,System.String)">
+            <summary>
+            金蝶微博注册日志
+            </summary>
+            <param name="userEmail">用户邮箱账号</param>
+            <param name="regState">注册状态</param>
+            <param name="rtnMessage">返回信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            开始操作事务之前
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.ClearUserCache(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            ClearUserCache
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.SaveOrg(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            保存组织关系
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.SynchOrgData(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.List{Kingdee.BOS.App.Data.SqlObject})">
+            <summary>
+            单组织情况下默认添加当前组织
+            </summary>
+            <param name="data">用户信息</param>
+            <param name="saveObjects">保存信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.SynchRoleData(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.List{Kingdee.BOS.App.Data.SqlObject})">
+            <summary>
+            同步角色数据
+            </summary>
+            <param name="data"></param>
+            <param name="roleBusinessInfo"></param>
+            <param name="saveObjects"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.GetRoleBusinessInfo">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.AutoRegUser(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            自动同步用户
+            </summary>
+            <param name="userIds">用户Id</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            加入校验规则
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.UserManage.UserManageSavePlugIn.PasswordDefaultPwdFromBosIDE">
+            <summary>
+            bos里面配置的默认值是
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserOnlineCollectRptServicePlugIn">
+            <summary>
+            用户在线时长汇总表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserOnlineCollectRptServicePlugIn.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            创建临时表数据
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserOnlineCollectRptServicePlugIn.TimeFilter(Kingdee.BOS.Core.CommonFilter.FilterParameter)">
+            <summary>
+            获取时间段过滤信息
+            </summary>
+            <param name="_filterParameter">过滤条件参数</param>
+            <returns>过滤字符串</returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserRegisterRptServicePlugIn">
+            <summary>
+            用户激活情况报表插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserRoleGroupRptServicePlugIn.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            创建临时表数据
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserSaveValidator">
+            <summary>
+            用户保存校验规则
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserSaveValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            执行校验
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserSaveValidator.CheckSpecialCharacters(Kingdee.BOS.Core.ExtendedDataEntity[],System.String,Kingdee.BOS.Core.Validation.ValidateContext,System.String)">
+            <summary>
+            判断是否包含单引号，并加入异常
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="propertyName"></param>
+            <param name="validateContext"></param>
+            <param name="strMessage"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserSaveValidator.CheckAccountOrNameError(System.Collections.Generic.Dictionary{System.String,System.Int64},Kingdee.BOS.Core.ExtendedDataEntity,Kingdee.BOS.Core.Validation.ValidateContext,System.String,System.String)">
+            <summary>
+            检测错误信息
+            </summary>
+            <param name="dctItems"></param>
+            <param name="value"></param>
+            <param name="validateContext"></param>
+            <param name="propertyName"></param>
+            <param name="message"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserSaveValidator.GetAccountOrNameList(Kingdee.BOS.Core.ExtendedDataEntity[],System.String,System.String)">
+            <summary>
+            获得存在的帐号或者用户名列表
+            </summary>
+            <param name="dataEntities"></param>        
+            <param name="strPropertyName"></param>
+            <param name="strSelectKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserSaveValidator.CheckOrgError(Kingdee.BOS.Core.ExtendedDataEntity,Kingdee.BOS.Core.Validation.ValidateContext,System.String)">
+            <summary>
+            检查用户组织是否有重复
+            </summary>
+            <param name="value">扩展实体</param>
+            <param name="validateContext">校验上下文对象</param>
+            <param name="message">提示语信息</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserSaveValidator.IdName">
+            <summary>
+            私有类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.UserManage.UserUnLoginRptServicePlugIn">
+            <summary>
+            用户未登录情况
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.UserManage.UserUnLoginRptServicePlugIn.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            创建临时表数据
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Warn.RTWarnAuditServicePlugIn">
+            <summary>
+            预警方案审核操作服务插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Warn.WarnComputer">
+            <summary>
+            预警周期首次执行时间服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnComputer.ExcuteCycleExecuteTime">
+            <summary>
+            计算首次执行时间
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnComputer.EnableSaveWarnCycleSetDay(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            周期时间首次执行时间赋值
+            以“天”为单位
+            </summary>
+            <param name="ExecuteTime"></param>
+            <param name="BeginTime"></param>
+            <param name="SystemDateTime"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnComputer.EnableSaveWarnCycleSetWeek(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            周期时间首次执行时间赋值
+            以“周”为单位
+            </summary>
+            <param name="ExecuteTime"></param>
+            <param name="BeginTime"></param>
+            <param name="SystemDateTime"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnComputer.EnableWarnCycleSetMonth(System.String,System.DateTime,System.DateTime)">
+            <summary>
+            周期时间首次执行时间赋值
+            以“月”为单位
+            </summary>
+            <param name="ExecuteTime"></param>
+            <param name="BeginTime"></param>
+            <param name="SystemDateTime"></param>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.Warn.WarnComputer.CycleObj">
+            <summary>
+            预警周期对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.ServicePlugIn.Warn.WarnComputer.Context">
+            <summary>
+            Context
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectAuditServicePlugIn">
+            <summary>
+            监控对象审核操作服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectAuditServicePlugIn.SaveWarnObjectMeta(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.String,Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            保存监控对象元数据
+            </summary>
+            <param name="data">选择的监控对象</param>
+            <param name="warnObject">监控对象编码</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectAuditServicePlugIn.CreateMetaDataPlugins(System.String)">
+            <summary>
+            构造监控对象元数据插件
+            </summary>
+            <param name="pluginId">注册插件Id列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectAuditServicePlugIn.GetWarnObjRegPluginList(System.String)">
+            <summary>
+            获取监控对象注册插件列表
+            </summary>
+            <param name="pluginids">插件ID</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectForbidServicePlugIn">
+            <summary>
+            监控对象禁用操作服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectForbidServicePlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            添加禁用校验器
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectForbidServicePlugIn.CheckFobidObject(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeforeExecuteOperationTransaction)">
+            <summary>
+            检查禁用的监控对象，被启用的方案引用就不许禁用
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectForbidServicePlugIn.ForbidValidate">
+            <summary>
+            禁用校验器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectForbidServicePlugIn.ForbidValidate.CheckIsSolutionUse(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.Int64)">
+            <summary>
+            校验是否已有监控方案引用
+            </summary>
+            <param name="validateContext">校验上下文</param>
+            <param name="data">校验单据头</param>
+            <param name="warnObject">监控对象编码</param>
+            <param name="pkValue">监控对象FID</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectForbidServicePlugIn.ForbidValidate.CheckIsvSame(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.Int64)">
+            <summary>
+            校验供应商是否一致
+            </summary>
+            <param name="validateContext">校验上下文</param>
+            <param name="data">校验单据头</param>
+            <param name="warnObject">监控对象编码</param>
+            <param name="pkValue">监控对象FID</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnAuditServicePlugIn">
+            <summary>
+            监控对象反审核操作服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnAuditServicePlugIn.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            添加反审核校验器
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnAuditServicePlugIn.UnAuditValidate">
+            <summary>
+            反审核校验器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnAuditServicePlugIn.UnAuditValidate.CheckIsvSame(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.Int64)">
+            <summary>
+            校验供应商是否一致
+            </summary>
+            <param name="validateContext">校验上下文</param>
+            <param name="data">校验单据头</param>
+            <param name="warnObject">监控对象编码</param>
+            <param name="pkValue">监控对象FID</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnAuditServicePlugIn.UnAuditValidate.CheckIsSolutionUse(Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Core.ExtendedDataEntity,System.String,System.Int64)">
+            <summary>
+            校验是否已有监控方案引用
+            </summary>
+            <param name="validateContext">校验上下文</param>
+            <param name="data">校验单据头</param>
+            <param name="warnObject">监控对象编码</param>
+            <param name="pkValue">监控对象FID</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnForbidServicePlugIn">
+            <summary>
+            监控对象反禁用操作服务插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnForbidServicePlugIn.SaveWarnObjectMeta(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.String,Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            保存监控对象元数据
+            </summary>
+            <param name="data">选择的监控对象</param>
+            <param name="warnObject">监控对象编码</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnForbidServicePlugIn.CreateMetaDataPlugins(System.String)">
+            <summary>
+            构造监控对象元数据插件
+            </summary>
+            <param name="pluginId">注册插件Id列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.Warn.WarnObjectUnForbidServicePlugIn.GetWarnObjRegPluginList(System.String)">
+            <summary>
+            获取监控对象注册插件列表
+            </summary>
+            <param name="pluginids">插件ID</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.ServicePlugIn.YunZhiJia.YZJKeyEncryptionSavePlugIn">
+            <summary>
+            云之家秘钥加密并保存
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.ServicePlugIn.YunZhiJia.YZJKeyEncryptionSavePlugIn.ATRRIBUTE_KEY_SHOW_SECRET">
+            <summary>
+            界面显示的云之家秘钥
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.ServicePlugIn.YunZhiJia.YZJKeyEncryptionSavePlugIn.HandleKeyEncrypt(Kingdee.BOS.Orm.DataEntity.DynamicObject[],System.String)">
+            <summary>
+            处理数据加密
+            </summary>
+            <param name="datas">原始数据包</param>
+            <param name="encryptFieldKey">加密字段</param>
+        </member>
+    </members>
+</doc>

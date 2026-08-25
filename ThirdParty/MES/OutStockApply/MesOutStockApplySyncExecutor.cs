@@ -44,6 +44,13 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.OutStockApply
             BusinessInfo businessInfo,
             DynamicObject billEntity)
         {
+            // 与单据同步同一门槛：仓库管理系统非 MES_ERP 时不推批次。
+            MesOutStockApplyDbRow gateRow = MesOutStockApplyBillLoader.LoadForSync(ctx, businessInfo, billEntity);
+            if (!MesWarehouseManagementSystemChecker.ShouldSyncInventoryByWarehouseCode(ctx, gateRow.WarehouseCode))
+            {
+                return;
+            }
+
             DynamicObject fullBill = MesOutStockApplyBillLoader.LoadBillEntity(ctx, businessInfo, billEntity);
             IList<MesInventoryBatchDbRow> batchRows = MesOutStockApplyEntityReader.ReadBatchRows(fullBill);
             if (batchRows == null || batchRows.Count == 0)

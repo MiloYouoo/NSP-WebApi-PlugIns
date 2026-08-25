@@ -11,6 +11,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder.ServicePlugIn
 {
     /// <summary>
     /// 计划订单（PLN_PLANORDER）空操作 F_NSP_2Mes 及审核 Audit：将已审核计划订单同步至 MES 生产工单。
+    /// 仅生产车间（PrdDeptId）对应部门 F_NSP_System = MES_ERP 时同步，否则静默跳过。
     /// </summary>
     [HotUpdate]
     [Description("服务插件：计划订单同步MES生产工单（操作码 F_NSP_2Mes / Audit）")]

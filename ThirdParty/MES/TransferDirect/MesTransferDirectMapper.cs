@@ -168,7 +168,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect
             {
                 BuildCustomField(MesInventoryCustomFieldCodes.SourceDocLineId, entry.EntryId, importFlag: true),
                 BuildCustomField(MesInventoryCustomFieldCodes.ToProductTime, entry.ProduceDate, importFlag: true),
-                BuildCustomField(MesInventoryCustomFieldCodes.ToValidity, entry.ExpiryDate, importFlag: true)
+                BuildCustomField(MesInventoryCustomFieldCodes.ToValidity, entry.ExpiryDate, importFlag: true),
+                BuildCustomField(MesInventoryCustomFieldCodes.QualityStatus, entry.DestStockStatusName, importFlag: true)
             };
         }
 

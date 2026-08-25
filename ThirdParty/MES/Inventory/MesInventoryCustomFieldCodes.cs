@@ -8,6 +8,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory
         public const string SourceDocLineId = "sourceDocLineId__c";
         public const string ToProductTime = "toProductTime__c";
         public const string ToValidity = "toValidity__c";
+        public const string QualityStatus = "qualityStatus__c";
 
         public const string SourceDocTypeOtherInbound = "其他入库单";
         public const string SourceDocTypeOtherOutbound = "其他出库单";

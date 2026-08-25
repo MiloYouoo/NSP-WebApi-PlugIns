@@ -17,6 +17,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
+    <!-- MES 测试环境：MesApiConfig 使用测试 AppKey/AppSecret -->
     <OutputPath>..\..\..\outdll\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
@@ -25,6 +26,7 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
+    <!-- MES 正式环境：MesApiConfig 使用正式 AppKey/AppSecret -->
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
@@ -58,6 +60,10 @@
     <Reference Include="Kingdee.BOS.WebApi.Client, Version=9.1.728.3, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\outdll\Kingdee.BOS.WebApi.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Kingdee.BOS.WebApi.FormService">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\outdll\Kingdee.BOS.WebApi.FormService.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -107,13 +113,38 @@
     <Compile Include="ThirdParty\MES\Material\MesMaterialSyncExecutor.cs" />
     <Compile Include="ThirdParty\MES\Material\MesMaterialSyncStore.cs" />
     <Compile Include="ThirdParty\MES\Material\ServicePlugIn\BdMaterialSync2MesOperationPlugIn.cs" />
+    <Compile Include="ThirdParty\MES\MaterialAttachment\Dto\MesFileUploadResponse.cs" />
+    <Compile Include="ThirdParty\MES\MaterialAttachment\Dto\MesMaterialAttachmentUpdateRequest.cs" />
+    <Compile Include="ThirdParty\MES\MaterialAttachment\Dto\MesMaterialLocalFile.cs" />
+    <Compile Include="ThirdParty\MES\MaterialAttachment\MesKingdeeAttachmentDownloader.cs" />
+    <Compile Include="ThirdParty\MES\MaterialAttachment\MesMaterialAttachmentApiConfig.cs" />
+    <Compile Include="ThirdParty\MES\MaterialAttachment\MesMaterialAttachmentClient.cs" />
+    <Compile Include="ThirdParty\MES\MaterialAttachment\MesMaterialAttachmentSyncExecutor.cs" />
+    <Compile Include="ThirdParty\MES\MaterialAttachment\MesMaterialAttachmentSyncStore.cs" />
+    <Compile Include="ThirdParty\MES\MaterialDisable\Dto\MesMaterialDisableRequest.cs" />
+    <Compile Include="ThirdParty\MES\MaterialDisable\MesMaterialDisableApiConfig.cs" />
+    <Compile Include="ThirdParty\MES\MaterialDisable\MesMaterialDisableClient.cs" />
+    <Compile Include="ThirdParty\MES\MaterialDisable\MesMaterialDisableSyncExecutor.cs" />
+    <Compile Include="ThirdParty\MES\MaterialDisable\MesMaterialDisableSyncStore.cs" />
+    <Compile Include="ThirdParty\MES\MaterialDisable\ServicePlugIn\BdMaterialDisable2MesOperationPlugIn.cs" />
+    <Compile Include="ThirdParty\MES\MaterialPoCategory\Dto\MesMaterialPoCategoryDbRow.cs" />
+    <Compile Include="ThirdParty\MES\MaterialPoCategory\MesMaterialPoCategorySyncExecutor.cs" />
+    <Compile Include="ThirdParty\MES\MaterialPoCategory\MesMaterialPoCategorySyncStore.cs" />
+    <Compile Include="ThirdParty\MES\MaterialPoCategory\ServicePlugIn\MaterialPoCategorySync2MesOperationPlugIn.cs" />
     <Compile Include="ThirdParty\MES\Bom\Dto\MesBomCustomFieldItem.cs" />
     <Compile Include="ThirdParty\MES\Bom\Dto\MesBomDbRow.cs" />
+    <Compile Include="ThirdParty\MES\Bom\Dto\MesBomDetailRequest.cs" />
+    <Compile Include="ThirdParty\MES\Bom\Dto\MesBomDetailSnapshot.cs" />
+    <Compile Include="ThirdParty\MES\Bom\Dto\MesBomFeedingControlItem.cs" />
     <Compile Include="ThirdParty\MES\Bom\Dto\MesBomImportRequest.cs" />
     <Compile Include="ThirdParty\MES\Bom\Dto\MesBomInputMaterialItem.cs" />
+    <Compile Include="ThirdParty\MES\Bom\Dto\MesBomInputMaterialLineItem.cs" />
+    <Compile Include="ThirdParty\MES\Bom\Dto\MesBomVirtualImportRequest.cs" />
+    <Compile Include="ThirdParty\MES\Bom\Dto\MesBomVirtualInputMaterialItem.cs" />
     <Compile Include="ThirdParty\MES\Bom\MesBomApiConfig.cs" />
     <Compile Include="ThirdParty\MES\Bom\MesBomClient.cs" />
     <Compile Include="ThirdParty\MES\Bom\MesBomCustomFieldCodes.cs" />
+    <Compile Include="ThirdParty\MES\Bom\MesBomDetailParser.cs" />
     <Compile Include="ThirdParty\MES\Bom\MesBomMapper.cs" />
     <Compile Include="ThirdParty\MES\Bom\MesBomSyncExecutor.cs" />
     <Compile Include="ThirdParty\MES\Bom\MesBomSyncStore.cs" />
@@ -161,8 +192,12 @@
     <Compile Include="ThirdParty\MES\Purpose\MesPurposeSyncStore.cs" />
     <Compile Include="ThirdParty\MES\Purpose\ServicePlugIn\Cust100005Sync2MesOperationPlugIn.cs" />
     <Compile Include="ThirdParty\MES\Warehouse\Dto\MesWarehouseAttrRequest.cs" />
+    <Compile Include="ThirdParty\MES\Warehouse\Dto\MesWarehouseAttrUpdateRequest.cs" />
+    <Compile Include="ThirdParty\MES\Warehouse\Dto\MesWarehouseCustomObjectListRequest.cs" />
+    <Compile Include="ThirdParty\MES\Warehouse\Dto\MesWarehouseCustomObjectListResponse.cs" />
     <Compile Include="ThirdParty\MES\Warehouse\Dto\MesWarehouseDbRow.cs" />
     <Compile Include="ThirdParty\MES\Warehouse\Dto\MesWarehouseImportRequest.cs" />
+    <Compile Include="ThirdParty\MES\Warehouse\Dto\MesWarehouseUpdateRequest.cs" />
     <Compile Include="ThirdParty\MES\Warehouse\MesWarehouseApiConfig.cs" />
     <Compile Include="ThirdParty\MES\Warehouse\MesWarehouseClient.cs" />
     <Compile Include="ThirdParty\MES\Warehouse\MesWarehouseMapper.cs" />
@@ -228,6 +263,16 @@
     <Compile Include="ThirdParty\MES\TransferDirect\MesTransferDirectSyncExecutor.cs" />
     <Compile Include="ThirdParty\MES\TransferDirect\MesTransferDirectSyncStore.cs" />
     <Compile Include="ThirdParty\MES\TransferDirect\ServicePlugIn\StkTransferDirectSync2MesOperationPlugIn.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\Dto\MesTransferDirectInboundExecuteDbRow.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\Dto\MesTransferDirectInboundExecuteRequest.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\MesTransferDirectInboundExecuteApiConfig.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\MesTransferDirectInboundExecuteClient.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\MesTransferDirectInboundExecuteEntityReader.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\MesTransferDirectInboundExecuteExecutor.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\MesTransferDirectInboundExecuteMapper.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\MesTransferDirectInboundExecuteStore.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\SchedulePlugIn\MesTransferDirectInboundExecuteRetrySchedule.cs" />
+    <Compile Include="ThirdParty\MES\TransferDirectInboundExecute\ServicePlugIn\StkTransferDirectInboundExecute2MesOperationPlugIn.cs" />
     <Compile Include="ThirdParty\MES\WorkOrder\Dto\MesWorkOrderCustomFieldItem.cs" />
     <Compile Include="ThirdParty\MES\WorkOrder\Dto\MesWorkOrderDbRow.cs" />
     <Compile Include="ThirdParty\MES\WorkOrder\Dto\MesWorkOrderImportRequest.cs" />

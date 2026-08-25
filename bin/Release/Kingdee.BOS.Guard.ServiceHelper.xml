@@ -1,0 +1,328 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.Guard.ServiceHelper</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper">
+            <summary>
+            消息发送服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.TestVailabled">
+            <summary>
+            测试是否可用
+            </summary>
+            <returns>通知成功IsSuccessed=true;否则返回IsSuccessed=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.Start">
+            <summary>
+            启动服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.ReloadAssebmly">
+            <summary>
+            重新加载组件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.Stop">
+            <summary>
+            停止服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.Call(Kingdee.BOS.Context,Kingdee.BOS.Guard.Entity.CallInstruction)">
+            <summary>
+            调用指令
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="callInstruction">
+            指定检测项指令示例： 
+            {
+                Ope:"Detect"
+                Para:{ ids:["10001",""10002] }
+            }
+            </param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.StopCall(Kingdee.BOS.Context,System.String)">
+            <summary>
+            停止调用
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="handle">指令ID</param>
+            <returns>停止结果，成功IsSuccessed=true;否则IsSuccessed=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.GetCallResult(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取异步调用结果
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="handle">任务处理句柄</param>
+            <returns>
+            {
+                Handle:"任务处理句柄",
+                IsCompleted:是否处理完成,
+                ResultId:处理结果ID,
+            }
+            </returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.GetDetectionResult(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取检测结果
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="resultId">结果唯一ID</param>
+            <returns>检测结果</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardAppServiceHelper.GetRepairResult(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取修复结果
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="resultId">结果唯一ID</param>
+            <returns>修复结果</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.ServiceHelper.DetectionItemInfoServiceHelper">
+            <summary>
+            检测项信息服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.DetectionItemInfoServiceHelper.GetAllDetectionItemInfos">
+            <summary>
+            加密传输字符串
+            </summary>
+            <returns>加密成功返回IsSuccessed=true;否则返回IsSuccessed=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.DetectionItemInfoServiceHelper.GetVersion">
+            <summary>
+            获取当前检测项版本信息
+            </summary>
+            <returns>项版本信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.DetectionItemInfoServiceHelper.CheckDetectionItemContainerErrId(System.String)">
+            <summary>
+            校验检测项是否包含异常消息Id的解决方案
+            </summary>
+            <param name="soluCode">异常消息Id</param>
+            <returns>true 包含 false 不包含</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.DetectionItemInfoServiceHelper.GetDetectionItemsByErrId(System.String)">
+            <summary>
+            根据错误Id获取匹配到的检测项集合
+            </summary>
+            <param name="solutId">错误Id</param>
+            <returns>检测项集合</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.ServiceHelper.GuardCallServiceHelper">
+            <summary>
+            卫士调用指令服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCallServiceHelper.StartCall(Kingdee.BOS.Context,System.String)">
+            <summary>
+            加密传输字符串
+            </summary>
+            <param name="str">待加密字符串</param>
+            <returns>加密成功返回IsSuccessed=true;否则返回IsSuccessed=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCallServiceHelper.StopCall(Kingdee.BOS.Context,System.String)">
+            <summary>
+            停止调用
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="handle">指令ID</param>
+            <returns>停止结果，成功IsSuccessed=true;否则IsSuccessed=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCallServiceHelper.CallBack(Kingdee.BOS.Context,System.String)">
+            <summary>
+            回调星空站点
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="handle">指令ID</param>
+            <returns>回调结果，成功IsSuccessed=true;否则IsSuccessed=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCallServiceHelper.ValidateParameterSign(System.String,System.String,System.String)">
+            <summary>
+            验证参数签名
+            </summary>
+            <param name="dbId">数据中心ID</param>
+            <param name="handle">指令ID</param>
+            <param name="strSign">参数签名</param>
+            <returns>成功IsSuccessed=true;否则IsSuccessed=false</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.ServiceHelper.GuardCycleServiceHelper">
+            <summary>
+            自动检测Helper
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCycleServiceHelper.GetNotifyUser(Kingdee.BOS.Context)">
+            <summary>
+            获取执行通知人
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCycleServiceHelper.GetExcuteCycle(Kingdee.BOS.Context)">
+            <summary>
+            获取执行周期信息
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCycleServiceHelper.SetExcuteCycle(Kingdee.BOS.Context,Kingdee.BOS.Guard.Core.Cycle.GuardExecuteCycle)">
+            <summary>
+            设置执行周期信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="guardExecuteCycle"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCycleServiceHelper.GetAllDetectLog(Kingdee.BOS.Context)">
+            <summary>
+            获取所有检测日志信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCycleServiceHelper.AutoExecuteCycle(Kingdee.BOS.Context,System.String)">
+            <summary>
+            自动执行检测
+            </summary>
+            <param name="ctx">ctx</param>
+            <param name="detectTypeNames">detectTypeNames-"环境检测,业务巡检,安全检测"，过滤用</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.ServiceHelper.GuardEncryptServiceHelper">
+            <summary>
+            加密服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardEncryptServiceHelper.EncryptTranString(System.String)">
+            <summary>
+            加密传输字符串
+            </summary>
+            <param name="str">待加密字符串</param>
+            <returns>加密成功返回IsSuccessed=true;否则返回IsSuccessed=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardEncryptServiceHelper.DecryptTranString(System.String)">
+            <summary>
+            解密传输字符串
+            </summary>
+            <param name="str">待解密字符串</param>
+            <returns>解密成功返回IsSuccessed=true;否则返回IsSuccessed=false</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper">
+            <summary>
+            检测项服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetSiteVersion(Kingdee.BOS.Context)">
+            <summary>
+            获取站点组件版本
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetProuductInfoId(Kingdee.BOS.Context)">
+            <summary>
+            获取产品实例ID
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetToken(Kingdee.BOS.Context)">
+            <summary>
+            校验当前身份，获取身份验证token
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetCheckCategoryList(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取检测类别
+            </summary>
+            <param name="ctx"></param>
+            <param name="token"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetVersionList(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取星空版本号
+            </summary>
+            <param name="ctx"></param>
+            <param name="token"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetBuildVersionList(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取星空构建版本号
+            </summary>
+            <param name="ctx"></param>
+            <param name="guardianToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetItems(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            获取检测项
+            </summary>
+            <param name="ctx"></param>
+            <param name="guardianToken"></param>
+            <param name="buildVersionNo"></param>
+            <param name="productInstanctId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetDownLoadFile(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            获取下载文件
+            </summary>
+            <param name="ctx"></param>
+            <param name="guardianToken"></param>
+            <param name="fileId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetCheckItemVerInfo(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            获取星空构建版本号
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="guardianToken">token信息</param>
+            <returns>星空构建版本号</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.UpdateCheckItemInfo(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            更新检测项信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="guardianToken">token信息</param>
+            <param name="buildVersionNo">构建版本信息</param>
+            <param name="productInstanctId">产品实例ID</param>
+            <returns>更新结果</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.InnerUpdateCheckItemInfo(Kingdee.BOS.Context)">
+            <summary>
+             更新检测项信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns>更新结果</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetCurtCheckItemVerInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取当前检查项版本信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns>当前检查项版本信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetCurtCheckItemInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取当前检查项信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns>当前检查项信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.ServiceHelper.GuardCheckItemServiceHelper.GetCheckItemPath(Kingdee.BOS.Context)">
+            <summary>
+            获取当前检查组件地址信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns>返回结果信息</returns>
+        </member>
+    </members>
+</doc>

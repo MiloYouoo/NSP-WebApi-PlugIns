@@ -20,7 +20,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Warehouse
 
         /// <summary>
         /// 同步仓库至 MES。非普通/车间仓库静默跳过，不勾选 F_NSP_MES。
-        /// 已勾选 F_NSP_MES 时走修改接口（地址待配置）；手动同步与审核行为一致。
+        /// 已勾选 F_NSP_MES 时走修改接口；手动同步与审核行为一致。
         /// </summary>
         public static MesWarehouseSyncOutcome SyncWarehouse(Context ctx, string stockId)
         {
@@ -41,7 +41,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Warehouse
             bool isUpdate = MesWarehouseSyncStore.IsSynced(ctx, stockId);
             if (isUpdate)
             {
-                WarehouseClient.Update(warehouseRequest, attrFields);
+                MesWarehouseUpdateRequest updateRequest = MesWarehouseMapper.MapUpdate(row);
+                WarehouseClient.Update(updateRequest, attrFields);
             }
             else
             {

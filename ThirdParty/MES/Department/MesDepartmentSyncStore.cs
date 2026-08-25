@@ -107,6 +107,43 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Department
             return text == "True" || text == "1" || text == "Y";
         }
 
+        /// <summary>读取部门「管理系统」枚举值（如 MES_ERP、ERP、MES）。</summary>
+        public static string GetManagementSystem(Context ctx, string deptId)
+        {
+            if (string.IsNullOrWhiteSpace(deptId) || deptId == "0")
+            {
+                return string.Empty;
+            }
+
+            string sql = string.Format(
+                "SELECT ISNULL(CONVERT(VARCHAR(50), {0}), '') AS ManagementSystem " +
+                "FROM T_BD_DEPARTMENT WHERE FDEPTID = {1}",
+                MesDepartmentApiConfig.ManagementSystemField,
+                deptId);
+            DynamicObjectCollection rows = DBUtils.ExecuteDynamicObject(ctx, sql);
+            if (rows == null || rows.Count == 0)
+            {
+                return string.Empty;
+            }
+
+            return rows[0]["ManagementSystem"]?.ToString()?.Trim() ?? string.Empty;
+        }
+
+        /// <summary>部门管理系统为 MES_ERP 时才允许关联业务同步 MES。</summary>
+        public static bool IsMesErpDepartment(Context ctx, string deptId)
+        {
+            string value = GetManagementSystem(ctx, deptId);
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return false;
+            }
+
+            return string.Equals(
+                value,
+                MesDepartmentApiConfig.ManagementSystemMesErp,
+                StringComparison.OrdinalIgnoreCase);
+        }
+
         public static void MarkSynced(Context ctx, string deptId)
         {
             string sql = string.Format(

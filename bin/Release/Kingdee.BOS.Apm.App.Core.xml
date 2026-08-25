@@ -1,0 +1,1347 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.Apm.App.Core</name>
+    </assembly>
+    <members>
+        <member name="F:Kingdee.BOS.Apm.App.Core.AbstractChangeReqService.CONFIRM_TRAN_TABLE">
+            <summary>
+            事务确认表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.AbstractChangeReqService.contextList">
+            <summary>
+            缓存上下文集合
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.AbstractChangeReqService.GetContext(Kingdee.BOS.Apm.DispatcherDataChangeRequest)">
+            <summary>
+            获取上下文（本地缓存）
+            </summary>
+            <param name="dispatcherRequest"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.AbstractChangeReqService.IsTransactionSuccess(Kingdee.BOS.Context,System.String,System.DateTime@)">
+            <summary>
+            检查保存事务是否执行成功
+            </summary>
+            <param name="ctx"></param>
+            <param name="guid"></param>
+            <param name="transDateTime"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.AbstractChangeReqService.GetMonitorTable(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取监控表名
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.AbstractChangeReqService.GetFieldEntityOrder(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Collections.Generic.Dictionary{System.String,System.Int32}@)">
+            <summary>
+            获取字段的实体对应层次，按照单据头，子单据头，关键单据体，单据体等
+            </summary>
+            <param name="field"></param>
+            <param name="dicEntityOrder"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.AbstractChangeReqService.IsNeedSave(Kingdee.BOS.Apm.IDbInfo,System.Boolean)">
+            <summary>
+            获取是否符合保存条件
+            </summary>
+            <param name="clientInfo"></param>
+            <param name="isNew"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.BackUpData.BackupDataHelper.GetBackupRuleSetting(Kingdee.BOS.Context)">
+            <summary>
+            获取归档设置
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService">
+            <summary>
+            备份到数据库
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.CreateTempTable(Kingdee.BOS.Context)">
+            <summary>
+            创建临时表并返回表名
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.GetInsertSql(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            获取插入的SQL脚本
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceTable"></param>
+            <param name="destTable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.BackupToTable(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.BackupRuleSetting,System.String,System.String)">
+            <summary>
+            归档到指定表
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+            <param name="sourceTable"></param>
+            <param name="destTable"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.IsExceedCount(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.BackupRuleSetting,System.String)">
+            <summary>
+            是否超过了记录数
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+            <param name="sourceTable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.IsExceedDays(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.BackupRuleSetting,System.String)">
+            <summary>
+            是否超过天数
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+            <param name="sourceTable"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.BatchCount">
+            <summary>
+            分批数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.GenerateTempTable">
+            <summary>
+            生成的临时表名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.BackUpTempTablePkType">
+            <summary>
+            归档临时表类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.BackUpData.BackupToDbService.WhereCondition">
+            <summary>
+            条件过滤
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.BackUpData.DataLogDetailBackUp">
+            <summary>
+            业务数据日志详细表备份
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.BackUpData.DataLogDetailBackUp.GetInsertSql(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            生成详细备份生成表
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceTable"></param>
+            <param name="destTable"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.BackUpData.DataLogDetailBackUp.Parent">
+            <summary>
+            父节点，获取过滤等条件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.BackUpData.DataLogSummaryBackUp.GetInsertSql(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            重写插入语句
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceTable"></param>
+            <param name="destTable"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.ClearApmLogSchedule">
+            <summary>
+            定期清理APM日志（默认清除一周以前的数据）
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearApmLogSchedule.GetBatchPkIds(Kingdee.BOS.Context,System.String,System.String,System.String,Kingdee.BOS.SqlParam)">
+            <summary>
+            分批获取数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="tableName">表名</param>
+            <param name="pkFieldName">主键</param>
+            <param name="filter">过滤条件</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearApmLogSchedule.FillTempBatchTable(System.Data.DataTable,System.Collections.Generic.List{System.String})">
+            <summary>
+            填充临时表数据
+            </summary>
+            <param name="dataIds"></param>
+            <param name="oids"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearApmLogSchedule.CreateTmpTable(Kingdee.BOS.Context,System.Collections.Generic.List{System.String})">
+            <summary>
+            创建临时表并填充主键数据
+            </summary>
+            <param name="pkIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearApmLogSchedule.ClearApmDatas(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            清除APM数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="tableName"></param>
+            <param name="pkFieldName"></param>
+            <param name="ids"></param>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.MaxExcelCount">
+            <summary>
+            Excel最大不超过100万
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.CreateTempTable(Kingdee.BOS.Context)">
+            <summary>
+            创建临时表并返回表名
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.GetBackupWhereSql(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogClearRuleSet,System.String)">
+            <summary>
+            获取清理数据的where语句
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+            <param name="destTable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.GetExportData(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            获取导出的数据
+            </summary>
+            <param name="?"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.GetExportHeader(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            获取引出头
+            </summary>
+            <param name="ctx"></param>
+            <param name="metaName"></param>
+            <param name="srcTable"></param>
+            <param name="srcDetailTable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.Clear(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogClearRuleSet,System.String,System.String,System.String)">
+            <summary>
+            清理服务
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+            <param name="srcTable"></param>
+            <param name="srcDetailTable"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.IsFileServerAvaliable(Kingdee.BOS.Context)">
+            <summary>
+            检查文件服务是否可用
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.GetBuildResult(Kingdee.BOS.Apm.DataChange.DataLogClearRuleSet,Kingdee.BOS.Excel.ExcelBuilder2,System.Func{Kingdee.BOS.Excel.GetRowsResult2})">
+            <summary>
+            获取Excel构建结果
+            </summary>
+            <param name="setting"></param>
+            <param name="builder"></param>
+            <param name="getRows"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.GetTempPath">
+            <summary>
+            获取临时路径
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.BackDataToFile(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogClearRuleSet,System.String,System.String,System.String)">
+            <summary>
+            备份数据到文件
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+            <param name="srcTable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.SrcTableProcess(System.Data.DataTable,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            汇总表操作类型填值
+            </summary>
+            <param name="table"></param>
+            <param name="enumItems"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.SrcDetailTableProcess(System.Data.DataTable,System.Collections.Generic.Dictionary{System.String,System.String},System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            明细表操作类型、字段名称填值
+            </summary>
+            <param name="table"></param>
+            <param name="enumItems"></param>
+            <param name="objFields"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.GetFileSize(System.String)">
+            <summary>
+            获取文件大小
+            </summary>
+            <param name="path"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.WebServerAndRecord(Kingdee.BOS.Context,System.String,System.String,System.Int32,Kingdee.BOS.Excel.BuildResult,System.String,System.String)">
+            <summary>
+            存储到应用站点
+            </summary>
+            <param name="ctx"></param>
+            <param name="fileName"></param>
+            <param name="result"></param>
+            <param name="formId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.SaveRecord(Kingdee.BOS.Context,System.String,System.Int64,System.String,System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            保存备份记录
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="fileSize"></param>
+            <param name="fileId"></param>
+            <param name="fileName"></param>
+            <param name="isFileServer"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.GenDataFile(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogClearRuleSet,System.String,System.String,System.String)">
+            <summary>
+            生成Excel文件
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+            <param name="srcTable"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.IsExceedMonths(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogClearRuleSet,System.String,System.String@)">
+            <summary>
+            是否超过
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+            <param name="sourceTable"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.BatchCount">
+            <summary>
+            分批数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.GenerateTempTable">
+            <summary>
+            生成的临时表名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.BackUpTempTablePkType">
+            <summary>
+            归档临时表类型（子类可重写）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.ClearDataLog.ClearDataLogService.WhereCondition">
+            <summary>
+            条件过滤
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.CreateDataLogIndexScheule">
+            <summary>
+            业务数据日志索引修复。
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.CreateDataLogIndexScheule.GetCheckTableNames(Kingdee.BOS.Context)">
+            <summary>
+            传入登录上下文，返回需要检查索引的表格名称集合。
+            </summary>
+            <param name="ctx">登录上下文。</param>
+            <returns>返回需要检查索引的表格名称集合。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.CreateDataLogIndexScheule.LoadTablesIndexs(Kingdee.BOS.Context,System.Collections.Generic.List{System.String})">
+            <summary>
+            传入登录上下文及表格名称集合，返回表格索引信息。
+            </summary>
+            <param name="ctx">登录上下文。</param>
+            <param name="tableNames">表格名称集合。</param>
+            <returns>返回表格索引信息。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.CreateDataLogIndexScheule.FixTablesIndexes(Kingdee.BOS.Context,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{Kingdee.BOS.Core.DbSchema.DbTableIndex}})">
+            <summary>
+            判断并修复表格索引。
+            </summary>
+            <param name="ctx"></param>
+            <param name="tablesIndexesDic"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.CreateDataLogIndexScheule.IsNotExistsTableIndex(System.Collections.Generic.List{Kingdee.BOS.Core.DbSchema.DbTableIndex},System.String)">
+            <summary>
+            判断并返回字段是否添加了索引。
+            </summary>
+            <param name="tableIndexes"></param>
+            <param name="fieldName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.CreateDataLogIndexScheule.StopDataLogIndexScheule(Kingdee.BOS.Context)">
+            <summary>
+            停止当前执行计划。
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.Save(Kingdee.BOS.Apm.DispatcherDataChangeRequest)">
+            <summary>
+            保存日志记录
+            </summary>
+            <param name="dispatcherRequest"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.GetBillNo(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            获取单据编号值
+            </summary>
+            <param name="dataObj"></param>
+            <param name="info"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.SaveDiffData(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataChangeEntity,Kingdee.BOS.Core.Metadata.BusinessInfo,System.String[],System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Apm.App.Core.DataChangeRequestService.SummaryInfo},System.Int64)">
+            <summary>
+            保存差异数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="dataChangeEntity"></param>
+            <param name="info"></param>
+            <param name="tableNameList"></param>
+            <param name="dicBatchId"></param>
+            <param name="userId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.SaveSummaryInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Apm.DataChange.ApmDetailsData},Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Apm.DataChange.DataLogMonitorSet,System.String)">
+            <summary>
+            保存汇总信息
+            </summary>
+            <param name="list"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.GetPreVerData(Kingdee.BOS.Apm.DataChange.DataLogDiff,System.String)">
+            <summary>
+            获取前一个版本的数据
+            </summary>
+            <param name="data"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.GetInsertDataList(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataChangeEntity,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Apm.App.Core.DataChangeRequestService.SummaryInfo},System.Int64,Kingdee.BOS.Apm.DataChange.DataLogMonitorSet)">
+            <summary>
+            获取新增的数据详细信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="dataChangeEntity"></param>
+            <param name="info"></param>
+            <param name="dicBatchId"></param>
+            <param name="userId"></param>
+            <param name="monitorSet"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.SaveDelData(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataChangeEntity,Kingdee.BOS.Core.Metadata.BusinessInfo,System.String[],System.Int64,System.DateTime)">
+            <summary>
+            记录删除数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="dataChangeEntity"></param>
+            <param name="info"></param>
+            <param name="tableNameList"></param>
+            <param name="userId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.GetBillNoByPkId(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            通过主键获取单据编号数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="tableName"></param>
+            <param name="pkId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.SaveAllData(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataChangeEntity,Kingdee.BOS.Core.Metadata.BusinessInfo,System.String,System.Int64,System.DateTime)">
+            <summary>
+            保存数据变化
+            </summary>
+            <param name="ctx"></param>
+            <param name="dataChangeEntity"></param>
+            <param name="info"></param>
+            <param name="tableName"></param>
+            <param name="userId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.IsPartialDataObj(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            是否是局部数据包
+            </summary>
+            <param name="dataObj"></param>
+            <param name="info"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.SummaryInfo.BatchId">
+            <summary>
+            批次Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataChangeRequestService.SummaryInfo.OperateDate">
+            <summary>
+            操作日期
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogReportHelper.GetRptOrgFilter(Kingdee.BOS.Context,System.String,System.Int64,System.String)">
+            <summary>
+            获取主业务组织的SQL过滤条件
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="mainOrgId"></param>
+            <param name="tableAsName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper">
+            <summary>
+            业务数据监控帮助类
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper._hasHistoryCache">
+            <summary>
+            是否包含历史数据缓存
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper._dataMonitorCache">
+            <summary>
+            业务数据监控信息缓存
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper._dataDataMonitorSetCache">
+            <summary>
+            业务数据监控设置缓存
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.#cctor">
+            <summary>
+            静态构造函数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.CheckAndInitDataMonitor(Kingdee.BOS.Context,System.String,System.Object,Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            检查并初始化业务对象数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <param name="pkValue">主键值</param>
+            <param name="monitorObjs">数据包集合</param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.GetDataMonitorMap(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取业务数据映射信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.GetDataMonitorSet(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取业务对象监控设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.CheckDataMonitorHistory(Kingdee.BOS.Context,System.String,System.Object,Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap)">
+            <summary>
+            获取历史数据标识
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <param name="pkValue">主键值</param>
+            <param name="dataMonitorMap">业务数据映射信息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.SaveDataMonitor(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap,Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            保存监控日志汇总表
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="meta">元数据对象</param>
+            <param name="dataMonitorMap">业务数据映射信息</param>
+            <param name="monitorObjs">数据包集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.SaveDataMonitorDetail(Kingdee.BOS.Context,System.String,Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap,Kingdee.BOS.Apm.DataChange.DataLogMonitorSet,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.SummaryInfo},Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            保存监控日志详情
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">表单Id</param>
+            <param name="meta">元数据对象</param>
+            <param name="dataMonitorMap">业务数据映射信息</param>
+            <param name="dataMonitorSet">业务数据监控设置</param>
+            <param name="summaryDic">汇总信息字典</param>
+            <param name="monitorObjs">数据包集合</param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.GetDataMonitorDetailList(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Apm.DataChange.DataLogMonitorSet,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.SummaryInfo},Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            获取业务数据监控详情列表
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="meta">元数据对象</param>
+            <param name="dataMonitorSet">业务数据监控设置</param>
+            <param name="summaryDic">汇总信息字典</param>
+            <param name="monitorObjs">数据包集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.GetFieldEntityOrder(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Collections.Generic.Dictionary{System.String,System.Int32}@)">
+            <summary>
+            获取栏位排序
+            </summary>
+            <param name="field">栏位</param>
+            <param name="dicEntityOrder">栏位排序字典</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.SaveDataMonitorSummary(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap,Kingdee.BOS.Apm.DataChange.DataLogMonitorSet,System.Collections.Generic.List{Kingdee.BOS.Apm.DataChange.ApmDetailsData})">
+            <summary>
+            保存业务数据监控摘要
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="meta">元数据对象</param>
+            <param name="dataMonitorMap">业务数据映射信息</param>
+            <param name="dataMonitorSet">业务数据监控设置</param>
+            <param name="list">业务数据监控详情列表</param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.ClearCache(System.String)">
+            <summary>
+            清除缓存
+            </summary>
+            <param name="fromId">表单Id</param>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap">
+            <summary>
+            业务数据映射信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap.FormId">
+            <summary>
+            表单Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap.WholeTableName">
+            <summary>
+            整表信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap.DiffTableName">
+            <summary>
+            差异表信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap.Enabled">
+            <summary>
+            是否启用
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap.WholeBackTable">
+            <summary>
+            整表归档信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.DataMonitorMap.DiffBackTable">
+            <summary>
+            差异归档信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.SummaryInfo">
+            <summary>
+            汇总信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.SummaryInfo.BatchId">
+            <summary>
+            批次
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorHelper.SummaryInfo.OperateDate">
+            <summary>
+            操作时间
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.MsgQueue.DataChangeMsgQueueService.SendMessage(Kingdee.BOS.CloudQueue.Client.ApmDataLogMqSendClient,Kingdee.BOS.Core.Schedules.AsyncMessage)">
+            <summary>
+            
+            </summary>
+            <param name="client"></param>
+            <param name="msg"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper">
+            <summary>
+            APM设置帮助类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.UpdateMonistorStatus(Kingdee.BOS.Context,System.Collections.Generic.List{System.String},System.Boolean)">
+            <summary>
+            更新数据库的状态
+            </summary>
+            <param name="contex"></param>
+            <param name="formIdList"></param>
+            <param name="enabled"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.DeleteMonitorStatus(Kingdee.BOS.Context,System.Collections.Generic.List{System.String})">
+            <summary>
+            删除记录时，清除记录
+            </summary>
+            <param name="contex"></param>
+            <param name="formIdList"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.UpdateMetaMonitorStatus(Kingdee.BOS.Context,System.Collections.Generic.List{System.String},System.Boolean)">
+            <summary>
+            更新元数据的监控状态
+            </summary>
+            <param name="contex"></param>
+            <param name="formIdList"></param>
+            <param name="enabled"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.IsMonitorField(Kingdee.BOS.Apm.DataChange.DataLogMonitorSet,Kingdee.BOS.Core.Metadata.BusinessInfo,System.String,System.String,Kingdee.BOS.Core.Metadata.FieldElement.Field@)">
+            <summary>
+            是否是监控字段
+            </summary>
+            <param name="monitorSet"></param>
+            <param name="info"></param>
+            <param name="fieldName"></param>
+            <param name="fieldTableName"></param>
+            <param name="monitorField"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.LoadMonistorSetting(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取监控设置部分
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetCompareDataList(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            获取字段值
+            </summary>
+            <param name="ctx"></param>
+            <param name="dataObj"></param>
+            <param name="fieldList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetCompareDataByField(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Object,System.String,System.String)">
+            <summary>
+            按字段获取比较差异详情
+            </summary>
+            <param name="ctx"></param>
+            <param name="field"></param>
+            <param name="dataObj"></param>
+            <param name="entityId"></param>
+            <param name="parentId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetComboFieldChange(Kingdee.BOS.Core.Metadata.FieldElement.ComboField,System.Object,System.String,System.String)">
+            <summary>
+            获取下拉的数据比较模型
+            </summary>
+            <param name="field"></param>
+            <param name="dataObj"></param>
+            <param name="entityId"></param>
+            <param name="parentId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetMulLangDispVal(Kingdee.BOS.LocaleValue)">
+            <summary>
+            获取多语言显示值
+            </summary>
+            <param name="mulValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetNoneJsonValue(System.String)">
+            <summary>
+            去除多语言json数据
+            </summary>
+            <param name="jsonValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetCompareDataByField(Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Apm.DataChange.ApmCompareData},System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Apm.DataChange.ApmCompareData})">
+            <summary>
+            按照字段进行比较
+            </summary>
+            <param name="curData"></param>
+            <param name="preData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.IsDecimalFieldEqual(Kingdee.BOS.Apm.DataChange.ApmCompareData@,Kingdee.BOS.Apm.DataChange.ApmCompareData@)">
+            <summary>
+            数值型的字段是否相等
+            </summary>
+            <param name="preData"></param>
+            <param name="curData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetBaseDataDispValue(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取基础资料显示名
+            </summary>
+            <param name="field"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.MergeDynamicObject(Kingdee.BOS.Orm.Metadata.DataEntity.IDataEntityType,System.Object,System.Object)">
+            <summary>
+            合并数据包，用与生成全量数据包
+            </summary>
+            <param name="dt"></param>
+            <param name="curObject"></param>
+            <param name="preObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GenBackupTable(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            生成归档表
+            </summary>
+            <param name="ctx"></param>
+            <param name="wholeTable"></param>
+            <param name="diffTable"></param>
+            <param name="formId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetClearRuleSeting(Kingdee.BOS.Context)">
+            <summary>
+            获取业务数据日志清理设置
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.ApmMonitorSetHelper.GetBackupRuleSetting(Kingdee.BOS.Context)">
+            <summary>
+            获取归档设置
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.AuditServicePlugIn">
+            <summary>
+            APM数据监控审核插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule">
+            <summary>
+            业务数据自动更新差异值 执行计划
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            执行计划
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="schedule">执行计划信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.GetUpdateDataList(Kingdee.BOS.Context,Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.MonitorModel)">
+            <summary>
+            获取业务对象的汇总信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="model">监控对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.GetMonitorTable(Kingdee.BOS.Context)">
+            <summary>
+            获取监控表名
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.MonitorModel">
+            <summary>
+            监控对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.MonitorModel.FormId">
+            <summary>
+            表单Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.MonitorModel.WholeTableName">
+            <summary>
+            整表名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.MonitorModel.DiffTableName">
+            <summary>
+            差异表名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.MonitorModel.WholeBackTable">
+            <summary>
+            整表归档表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.MonitorModel.DiffBackTable">
+            <summary>
+            差异归档表
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.UpdateMonitorModel">
+            <summary>
+            需要更新的监控对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.UpdateMonitorModel.Id">
+            <summary>
+            内码主键
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.UpdateMonitorModel.ObjId">
+            <summary>
+            业务对象Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.UpdateMonitorModel.Val">
+            <summary>
+            值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.UpdateMonitorModel.BatchId">
+            <summary>
+            执行批次
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.UpdateMonitorModel.EntityId">
+            <summary>
+            实体ID，多行数据以此获取变更前数据
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.DeserializeMonitorModel">
+            <summary>
+            反序列需要的模型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.DeserializeMonitorModel.Id">
+            <summary>
+            内码主键
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.DeserializeMonitorModel.ObjId">
+            <summary>
+            业务对象Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.DeserializeMonitorModel.JsonData">
+            <summary>
+            Json数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.DeserializeMonitorModel.OpeateType">
+            <summary>
+            操作类型，对应DataOperateType枚举
+            </summary>
+            <remarks>
+            0未知操作, 1不执行任何操作, 2待插入行, 3待更新行, 4待删除行
+            </remarks>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.AutoUpdateDiffDataScheule.DeserializeMonitorModel.CreateDate">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule">
+            <summary>
+            业务数据日志归档和清理执行计划
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule.BackDataLog(Kingdee.BOS.Context)">
+            <summary>
+            备份数据
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule.CleanData(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogClearRuleSet)">
+            <summary>
+            备份数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="setting"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule.SetStatus(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            设置执行计划的状态
+            </summary>
+            <param name="ctx"></param>
+            <param name="schedule"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule.ClearMqTable(Kingdee.BOS.Context)">
+            <summary>
+            清理mq表
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule.ClearTransactionTable(Kingdee.BOS.Context)">
+            <summary>
+            清理事务表
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule.GetDataCount(Kingdee.BOS.Context)">
+            <summary>
+            获取表中的待更新的数据数
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule.BackUpData(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.BackupRuleSetting)">
+            <summary>
+            备份数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="model"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogBackAndCleanSchedule.UpdateBackupTableName(Kingdee.BOS.Context)">
+            <summary>
+            更新归档表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.CalculateDiffData(Kingdee.BOS.Context,System.String,System.String,System.Int64,System.Int64)">
+            <summary>
+            计算版本差异数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dataId"></param>
+            <param name="curBatchId"></param>
+            <param name="preBatchId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.CalculateDiffData(Kingdee.BOS.Context,System.String,System.String,System.Int64,System.Int64,System.Boolean)">
+            <summary>
+            计算归档数据差异
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dataId"></param>
+            <param name="curBatchId"></param>
+            <param name="preBatchId"></param>
+            <param name="isBackData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.CalculateDeleteData(Kingdee.BOS.Context,System.String,System.String,System.Int64)">
+            <summary>
+            获取删除的数据包，合并以后的
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dataId"></param>
+            <param name="curBatchId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.GetDiffUpdateModel(Kingdee.BOS.Context,System.String,System.String,System.Int64,System.Int64,System.Boolean,System.Boolean)">
+            <summary>
+            获取计算上一个版本计算的模型
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="formId">业务对象id</param>
+            <param name="dataId">主键id</param>
+            <param name="curBatchId">当前批次id</param>
+            <param name="preBatchId">前一批次id</param>
+            <param name="isBackData">是否是归档数据</param>
+            <param name="isUpdateDbStatus">是否更新数据库状态位</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.CalculateAndUpdateDiff(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogDiffOption)">
+            <summary>
+            计算不同版本差异并更新
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="option">数据版本差异参数</param>
+            <returns></returns>
+            <remarks>
+            此方法计算差异逻辑有问题，只能用于比较
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.CalcDiffAndUpdate(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogDiffOption)">
+            <summary>
+            计算不同版本差异并更新
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="option">数据版本差异参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.CalculateDiffData(Kingdee.BOS.Context,System.String,System.String,System.Int64)">
+            <summary>
+            获取差量变化，并更细数据（汇总表点击使用）
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dataId"></param>
+            <param name="batchId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.UpdateLogStatus(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.DataLogDiff,Kingdee.BOS.Apm.DataChange.DataLogDiffOption)">
+            <summary>
+            更新数据库状态
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="dataDiff">版本差异数据</param>
+            <param name="option">版本差异参数</param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.GetMonitorTableName(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取监控设置
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.GenBackupTable(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            生成归档表
+            </summary>
+            <param name="ctx"></param>
+            <param name="wholeTable"></param>
+            <param name="diffTable"></param>
+            <param name="formId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.IsMissExtendField(System.String)">
+            <summary>
+            是否缺少扩展字段
+            </summary>
+            <param name="exceptionMessage">Exception 异常消息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataLogService.AddExtendFields(Kingdee.BOS.Context,System.String,System.Int32)">
+            <summary>
+             新增业务数据日志扩展字段（如：明细表及明细归档表的 FENTITYOPERATETYPE）
+            </summary>
+            <param name="ctx"></param>
+            <param name="tableName">明细表</param>
+            <param name="tabType">tabType=0 默认为为明细表</param>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn">
+            <summary>
+            数据监控报表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn.wholeBackTable">
+            <summary>
+            全量归档表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn.diffBackTable">
+            <summary>
+            差量归档表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn.isDefaultScheme">
+            <summary>
+            是否默认过滤方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn.GetSelectId(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取选中id
+            </summary>
+            <param name="filter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn.GetWhereSql(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取where语句
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn.GetCustFilterData(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.String,System.String)">
+            <summary>
+            获取过滤值
+            </summary>
+            <param name="filterData"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn.GetOrderBy(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取排序信息
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorRptSericePlugIn.GetFilterTableName(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            通过过滤页面传递的业务对象获取对应的记录表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDataValidator">
+            <summary>
+            检查是否有数据校验器
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDataValidator.FormIdList">
+            <summary>
+            校验的表单列表集合
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDetailsRptServicePlugIn">
+            <summary>
+            业务数据日志明细表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDetailsRptServicePlugIn.isDefaultScheme">
+            <summary>
+            是否默认过滤方案
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDetailsRptServicePlugIn.formId">
+            <summary>
+            表单id
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDetailsRptServicePlugIn.GetFilterTableName(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            通过过滤页面传递的业务对象获取对应的记录表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDetailsRptServicePlugIn.GetFitlerFilter(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            使用表别名替换
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDetailsRptServicePlugIn.GetCustFilterData(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.String,System.String)">
+            <summary>
+            获取过滤值
+            </summary>
+            <param name="filterData"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorDetailsRptServicePlugIn.GetOrderBy(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取排序信息
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DataMonitorLogServicePlugIn">
+            <summary>
+            记录设置的日志记录
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.DeleteServicePlugIn">
+            <summary>
+            删除插件，需要检查是否有数据
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.DataLog.DeleteServicePlugIn.RollbackData(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.OperationRollbackDataArgs)">
+            <summary>
+            失败回滚内存数据
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.DataLog.UnAuditServicePlugIn">
+            <summary>
+            反审核禁用监控插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.MonitorRequestService.GetPerformaceTraceViewForExport(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取需要导出的报告数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="traceId">跟踪编码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.MsgQueue.ParaChangeMsgQueueService.SendMessage(Kingdee.BOS.CloudQueue.Client.ApmDataLogMqSendClient,Kingdee.BOS.Core.Schedules.AsyncMessage)">
+            <summary>
+            
+            </summary>
+            <param name="client"></param>
+            <param name="msg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ParameterChangeRequestService.Save(Kingdee.BOS.Apm.DataChange.DispatcherParameterChangeRequest)">
+            <summary>
+            保存日志记录
+            </summary>
+            <param name="dispatcherRequest"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.ParameterChangeRequestService.GetInsertDataList(Kingdee.BOS.Context,Kingdee.BOS.Apm.DataChange.ParameterChangeEntity,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.Dictionary{System.String,System.Int64},System.Int64,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field})">
+            <summary>
+            插入新增的记录
+            </summary>
+            <param name="ctx"></param>
+            <param name="entity"></param>
+            <param name="info"></param>
+            <param name="idDictionary"></param>
+            <param name="userId"></param>
+            <param name="fieldList"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Apm.App.Core.PerformanceRequestService">
+            <summary>
+            应用性能日志服务类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.PerformanceRequestService.Save(Kingdee.BOS.Apm.DispatcherSegmentRequest)">
+            <summary>
+            保存日志
+            </summary>
+            <param name="dispatcherRequest"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.PerformanceRequestService.SaveBatch(System.Collections.Generic.List{Kingdee.BOS.Apm.DispatcherSegmentRequest})">
+            <summary>
+            批量保存日志
+            </summary>
+            <param name="dispatcherRequests"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.PerformanceRequestService.GetRequestUpdateSql(System.String,System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam}@)">
+            <summary>
+            更新外键FID（关联页面信息表）
+            </summary>
+            <param name="fid"></param>
+            <param name="requestId"></param>
+            <param name="paras"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.PerformanceRequestService.GetRequestOperateUpdateSql(System.Int64,System.String,System.String,System.Collections.Generic.List{Kingdee.BOS.SqlParam}@)">
+            <summary>
+            更新请求的操作名称和ID（仅做显示用途）
+            </summary>
+            <param name="operateId"></param>
+            <param name="operateName"></param>
+            <param name="requestId"></param>
+            <param name="paras"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.PerformanceRequestService.GetPerformaceTraceView(Kingdee.BOS.Context,System.String)">
+            <summary>
+            性能日志查询
+            </summary>
+            <param name="ctx"></param>
+            <param name="traceId">跟踪ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.PerformanceRequestService.GetPerformaceTraceViewCommon(Kingdee.BOS.Context,System.String,System.Boolean)">
+            <summary>
+            性能日志查询
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="traceId">跟踪ID</param>
+            <param name="isExport">是否导出</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Apm.App.Core.PerformanceRequestService.GetPerformaceTraceViewForExport(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取导出日志
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="traceId">跟踪ID</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

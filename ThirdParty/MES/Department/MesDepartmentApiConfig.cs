@@ -13,5 +13,11 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Department
 
         /// <summary>无上级部门时传给 MES 的固定编码。</summary>
         public const string TopDepartmentCode = "top_department";
+
+        /// <summary>部门基础资料「管理系统」字段（T_BD_DEPARTMENT）。</summary>
+        public const string ManagementSystemField = "F_NSP_System";
+
+        /// <summary>管理系统枚举值：MES + ERP 双系统（枚举项名称 MES,ERP）。</summary>
+        public const string ManagementSystemMesErp = "MES_ERP";
     }
 }

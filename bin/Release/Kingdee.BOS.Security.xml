@@ -1,0 +1,2071 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.Security</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.Security.AES.AES256Encryptor">
+            <summary>
+            aes 256
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.IEncryptor">
+            <summary>
+            加密器接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.IEncryptor.Encrypt(System.Byte[])">
+            <summary>
+            加密
+            </summary>
+            <param name="products"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.IEncryptor.Decrypt(System.Byte[])">
+            <summary>
+            解密
+            </summary>
+            <param name="content"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.Security.AES.AES256Encryptor._aesManaged">
+            <summary>
+            ase manage
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.AES.AES256Encryptor.#ctor(System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="keyBuffer">key 32位节</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.AES.AES256Encryptor.#ctor(System.Byte[],System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="keyBuffer">key 32位节</param>
+            <param name="iv">偏移量 16字节</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.AES.AES256Encryptor.GetAESProvider(System.Byte[],System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="keyBuffer">key 32位节</param>
+            <param name="iv">偏移量</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.AES.AES256Encryptor.Encrypt(System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="buffer"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.AES.AES256Encryptor.Decrypt(System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="buffer"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.AES.AES256Encryptor.Dispose">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.GenernalAESProvider">
+            <summary>
+            CipherMode:ECB
+            PaddingMode:ISO10126
+            适用于java平台
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.GenernalAESProvider.GetRandomKey(System.String)">
+            <summary>
+            获取随机有效key
+            </summary>
+            <param name="strkey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.GenernalAESProvider.GetAesProvider(System.String)">
+            <summary>
+            get aes provider
+            </summary>
+            <param name="strkey">key值</param>
+            <returns>aes provider</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.GenernalAESProvider.GetAesProvider(System.String,System.Byte[])">
+            <summary>
+            get aes provider
+            </summary>
+            <param name="strkey">key值</param>
+            <param name="iv">iv值</param>
+            <returns>aes provider</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Security.GenernalAESProvider.IV">
+            <summary>
+            ase iv
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.GenernalAESEncryptor">
+            <summary>
+            通用aes加密
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.GenernalAESEncryptor._provider">
+            <summary>
+            provider
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.GenernalAESEncryptor.#ctor(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="key"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.GenernalAESEncryptor.#ctor(System.String,System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="key"></param>
+            <param name="iv"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.GenernalAESEncryptor.Encrypt(System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="plainContent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.GenernalAESEncryptor.Decrypt(System.Byte[])">
+            <summary>
+            
+            </summary>
+            <param name="cipherContent"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.FormIdEncrypter">
+            <summary>
+            单据Id加密
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.FormIdEncrypter.IsKingdee(System.String)">
+            <summary>
+            检查是否金蝶单据
+            </summary>
+            <param name="formId">单据id</param>
+            <returns>是/否</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.FormIdEncrypter.GenerateFormId(System.String,System.String)">
+            <summary>
+            生成单据ID
+            </summary>
+            <param name="formid">原始单据ID</param>
+            <param name="password">密钥</param>
+            <returns>签名后单据ID</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.FormIdEncrypter.MD5Encrypt16(System.String)">
+            <summary>
+            16位MD5加密
+            </summary>
+            <param name="data"></param>
+            <returns>md5字符串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.FormIdEncrypter.GetUniqueId(System.Int32)">
+            <summary>
+            生成UniqueId
+            </summary>
+            <param name="length">长度</param>
+            <returns>唯一id</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.CellConverter">
+            <summary>
+            加密单元转换器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.CellConverter.GetCellRentRanges(Kingdee.BOS.Security.KBC.LicFileInfo,System.String,System.DateTime)">
+            <summary>
+            从kbc许可转换成加密单元组
+            </summary>
+            <param name="licFileInfo">kbc许可文件</param>
+            <param name="productId">kbc产品ID</param>
+            <param name="sysDateTime">系统时间</param>
+            <returns>加密单元组</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.CellConverter.SetModuleEncryptionUnits(System.DateTime,System.Collections.Generic.List{Kingdee.BOS.Security.KBC.CellRentRange},Kingdee.BOS.Security.KBC.GroupInfo,System.String)">
+             <summary>
+             设置模块组的加密单元
+             </summary>
+             <param name="sysDateTime">系统时间</param>
+             <param name="encryptionUnits">加密单元</param>
+             <param name="group">许可组</param>
+            <param name="productId">kbc产品ID</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.CellConverter.GetCellsWithIndex(System.Collections.Generic.List{Kingdee.BOS.Security.KBC.CellRentRange})">
+            <summary>
+            获取一维加密单元（加密单元做为索引值，购买数量为数组值）
+            </summary>
+            <param name="encryptionUnits">加密单元（二维）</param>
+            <returns>加密单元</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.CellRentRange">
+            <summary>
+            加密单元购买区间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.CellRentRange.Index">
+            <summary>
+            加密单元索引值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.CellRentRange.Value">
+            <summary>
+            购买的数量
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.CellRentRange.BeginDateTime">
+            <summary>
+            开始日期（日期型）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.CellRentRange.EndDateTime">
+            <summary>
+            结束日期（日期型）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.ControlTypeMapper">
+            <summary>
+            控制类型映射器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.ControlTypeMapper.GetControlPolicy(System.Collections.Generic.List{System.Int32},System.String,System.Int32,System.String,System.String)">
+            <summary>
+            获取控制策略
+            </summary>
+            <param name="cells">加密单元</param>
+            <param name="kbcControlType">许可类型 1-注册用户制,2-并发用户制</param>
+            <param name="licType">类型	0-临时许可，1-正式许可</param>
+            <param name="billingType">计费方式 1-买断 4-订阅</param>
+            <param name="deployType">部署类型	1-公有云 2-私有云</param>
+            <returns>控制策略</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.ControlTypeMapper.OnlyViewModeControl(System.Collections.Generic.List{System.Int32})">
+            <summary>
+            仅查询模式控制
+            </summary>
+            <param name="cells">加密单元</param>
+            <returns>是否</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.EncryptionUnitInfo">
+            <summary>
+            加密单元信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.EncryptionUnitInfo.GetEncryptionUnit(System.String,System.String)">
+            <summary>
+            获取加密单元值
+            </summary>
+            <param name="appGroup">分组ID</param>
+            <param name="productId">产品ID</param>
+            <returns>加密单元</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.EncryptionUnitMapper">
+            <summary>
+            加密单元与许可分组的映射器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.EncryptionUnitMapper.GetEncryptionUnit(System.String,System.String)">
+            <summary>
+            根据许可分组编号获取对应的加密单元
+            </summary>
+            <param name="appGroup">许可分组编号</param>
+            <param name="productId">产品ID</param>
+            <returns>加密单元</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.KBCLicFile">
+            <summary>
+            KBC许可文件类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.KBCLicFile.GetLicFile(System.String)">
+            <summary>
+            获取KBC许可信息
+            </summary>
+            <param name="licContent">许可内容</param>
+            <returns>许可信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.KBCLicFile.DeAES(System.Byte[],System.String)">
+            <summary>
+            AES解密
+            </summary>
+            <param name="data"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.KBCLicFile.GetLicFileInfoExtension(System.Byte[],System.DateTime)">
+            <summary>
+            获取KBC许可扩展信息
+            </summary>
+            <param name="licContent">许可内容</param>
+            <param name="systemDateTime">系统时间</param>
+            <returns>许可扩展信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.KBCLicFile.GetLicFileInfoExtension(System.String,System.DateTime)">
+            <summary>
+            获取KBC许可扩展信息
+            </summary>
+            <param name="licContent">许可内容</param>
+            <param name="systemDateTime">系统时间</param>
+            <returns>许可扩展信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.KBCLicFile.CheckLicFile(System.Byte[])">
+            <summary>
+            检查许可文件是否有效
+            </summary>
+            <param name="licContent">许可文件</param>
+            <returns>是否有效</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.KBCProductConst">
+            <summary>
+            金蝶产品模型常量
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.KBCProductConst.SubscriptionReg">
+            <summary>
+            订阅模式许可
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.KBCProductConst.OffLineRegisterUser">
+            <summary>
+            注册用户线下模式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.KBCProductConst.ControlPolicyForRegisterCloudUser">
+            <summary>
+            注册用户控制模式(云端注册用户）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.KBCProductConst.ControlPolicyForRegisterUserV2">
+            <summary>
+            注册用户控制模式V2
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.KBCProductId">
+            <summary>
+            KBC产品ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.KBCProductId.KBCId">
+            <summary>
+            kbc的产品ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.KBCProductId.ERPId">
+            <summary>
+            ERP产品ID
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.KBCProductIdMapper">
+            <summary>
+            KBC产品ID映射器
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.KBCProductIdMapper.s_kbcProductIds">
+            <summary>
+             KBC产品ID映射列表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.KBCProductIdMapper.GetProductId(System.String)">
+            <summary>
+            根据KBC产品ID，查找对应的产品编码，如：kingdee k3 cloud erp V7.6.1.3
+            </summary>
+            <param name="kbcId">KBC产品ID</param>
+            <returns>产品编码，如：kingdee k3 cloud erp V7.6.1.3</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.KeyInfo">
+            <summary>
+            秘钥信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.KeyInfo.GeKeyInfo(System.String)">
+            <summary>
+            获取秘钥信息
+            </summary>
+            <param name="id">标识</param>
+            <returns>秘钥信息</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.KeyInfo.Id">
+            <summary>
+            标识Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.KeyInfo.PublicKeyContent">
+            <summary>
+            公钥
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.KeyInfo.DeKeyContent">
+            <summary>
+            解密密钥
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.Model.CustomerInfo">
+            <summary>
+            客户信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.CustomerInfo.id">
+            <summary>
+            KBC中的客户ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.CustomerInfo.name">
+            <summary>
+            企业名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.CustomerInfo.tid">
+            <summary>
+            企业平台中的客户ID
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.ExtraDataInfo">
+            <summary>
+            扩展信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ExtraDataInfo.regUsers">
+            <summary>
+            注册用户信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ExtraDataInfo.tag">
+            <summary>
+            其它标签信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.GroupInfo">
+            <summary>
+            许可分组信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.GroupInfo.GetCurrentRentRange(System.DateTime)">
+            <summary>
+            获取当前区间的租赁信息
+            </summary>
+            <param name="systemDateTime">当前系统时间</param>
+            <returns>租赁信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.GroupInfo.GetCount(System.DateTime)">
+            <summary>
+            获取许可分组的购买数量
+            </summary>
+            <param name="systemDateTime">系统时间</param>
+            <returns>购买数量</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.simpleCode">
+            <summary>
+            分组简码	软件分组为系统维护实际简码 独立模块：singleModule（固定值）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.EncryptionUnit">
+            <summary>
+            加密单元
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.name">
+            <summary>
+            分组名称	软件分组为系统维护实际名称 独立模块:独立模块（固定值） 资源：资源（固定值）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.count">
+            <summary>
+            购买用户数,只适用于买断类许可
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.countType">
+            <summary>
+            数量类型	1.其他类 2.短信条数 3.门店数 4.设备数 5.税号 6.票量 7.流量 8.用户数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.deployType">
+            <summary>
+            部署类型	1-公有云 2-私有云
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.billingType">
+            <summary>
+            计费方式	1-买断 4-订阅
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.rentRange">
+            <summary>
+            分组类租赁分段信息	只适用于订阅类许可。不同时段交付用户可能不一样，比如在实施过程阶段和全面使用阶段，交付模块及用户可能不一样
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.MinBeginDateTime">
+            <summary>
+            最早的开始时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.MaxEndDateTime">
+            <summary>
+            最晚的结束时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.modules">
+            <summary>
+            模块信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.productId">
+            <summary>
+            分组所属产品ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.GroupInfo.sn">
+            <summary>
+            分组所属sn
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.IssuerInfo">
+            <summary>
+            许可发行方
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.IssuerInfo.name">
+            <summary>
+            发行方名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.IssuerInfo.version">
+            <summary>
+            许可生产版本
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.Model.KBCLicenseInfo">
+            <summary>
+            KBC-License信息格式
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.KBCLicenseInfo.license">
+            <summary>
+            license 格式是 LicDataInfo
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.KBCLicenseInfo.prod_inst_code">
+            <summary>
+            产品实例
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.KBCLicenseInfo.source">
+            <summary>
+            source
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.LicDataInfo">
+            <summary>
+            许可接口数据结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicDataInfo.license">
+            <summary>
+            许可内容	json字符串
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicDataInfo.sign">
+            <summary>
+            签名	将license进行RSA私钥签名（同上说明）签名的结果，产品端进行验签,`查看签名（sign）与验签（verify）示例代码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicDataInfo.productId">
+            <summary>
+            销售产品Id	验签产品id， 取客户最早购买的有效产品（不包含已过期产品），该产品配置的公私钥，作为本次sign的公私钥
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicDataInfo.secretKey">
+            <summary>
+            密钥标识	在销售产品Id不可用的情况下，客户端可以将此参数值作为key,公钥值作为value配置成系统参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicDataInfo.LicFileInfo">
+            <summary>
+            许可文件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.LicFileInfo">
+            <summary>
+            许可信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.billingType">
+            <summary>
+            计费方式	 1-买断 4-订阅
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.code">
+            <summary>
+            正式许可：修正为主产品序列号（如果传的是副产品的话）；临时许可:流程ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.controlType">
+            <summary>
+            许可类型	 1-注册用户制 2-并发用户制
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.createDate">
+            <summary>
+            许可创建时间，GMT1970年以来的毫秒数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.createDateStr">
+            <summary>
+            许可创建时间，yyyy-MM-dd HH:mm:ss 格式，仅查看，不推荐使用
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.CreateDate">
+            <summary>
+            许可创建时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.deployType">
+            <summary>
+            部署类型	 1-公有云 2-私有云
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.deviceId">
+            <summary>
+            设备标识、软件特征码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.expireDate">
+            <summary>
+            许可到期日时间戳	GMT1970年以来的毫秒数,根据产品定义，永久许可还是临时许可决定此许可内容的有效期
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.expireDateStr">
+            <summary>
+            许可到期日,yyyy-MM-dd HH:mm:ss 格式，仅查看，不推荐使用
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.ExpireDate">
+            <summary>
+            许可到期日
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.extraData">
+            <summary>
+            扩展信息 由企业平台或产品的运维系统传递该属性的值，也可能由KBC添加一个子字段:licExtProp
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.groups">
+            <summary>
+            分组信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.instanceId">
+            <summary>
+            云平台产品实例id	否	建议使用productInfos中的值（字段不删除，有值）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.issuer">
+            <summary>
+            许可发行方
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.productId">
+            <summary>
+            主产品ID	否	多个产品使用同一环境时，且许可格式中含多个产品的许可，则最早购买的产品作为许可的主产品，如果该产品过期，则用其他产品的ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.productInfos">
+            <summary>
+            其他购买产品信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.productName">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.productVersion">
+            <summary>
+            产品版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.sceneType">
+            <summary>
+            场景类型	否	POC-poc环境，DEV-开发环境，TEST-测试环境，UAT-用户验收环境，PRD-生产环境， TEMP-临时许可等 （来源于合同或者许可申请单）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.type">
+             <summary>
+            0-临时许可，1-正式许可
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.showWaterMark">
+            <summary>
+            是否显示水印	否	临时许可是否打印水印 true:打印 false:不打印
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.licExpireDate">
+            <summary>
+            此产品验权到期日时间戳	否	GMT1970年以来的毫秒数，指许可文件的有效期，到期后需要更新许可才能继续使用，不同于expireDateStr，指购买产品的租赁有效期。
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.LicExpireDate">
+            <summary>
+            产品验权到期日
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.licCreateDate">
+            <summary>
+            许可创建日期时间戳
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.LicCreateDate">
+            <summary>
+            许可创建日期
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicFileInfo.CustomerInfo">
+            <summary>
+            客户名称（默认取第一个产品的客户名称）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.Model.LicFileInfoExtension">
+            <summary>
+            许可+扩展信息
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.Model.LicFileInfoExtension._systemDateTime">
+            <summary>
+            系统时间
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.Model.LicFileInfoExtension._licFileInfo">
+            <summary>
+            许可信息
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.Model.LicFileInfoExtension._ontrolPolicy">
+            <summary>
+            许可控制模式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.Model.LicFileInfoExtension._productId">
+            <summary>
+            产品id
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.KBC.Model.LicFileInfoExtension._customer">
+            <summary>
+            客户信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.LicFileInfoExtension.ErpProductId">
+            <summary>
+            产品Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.LicFileInfoExtension.Customer">
+            <summary>
+            客户信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.LicResponseInfo">
+            <summary>
+            许可接口返回值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicResponseInfo.success">
+            <summary>
+            结果	true-成功 false-失败
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicResponseInfo.errorCode">
+            <summary>
+            错误代码	接口正常为”0”
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicResponseInfo.message">
+            <summary>
+            接口返回描述
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.LicResponseInfo.data">
+            <summary>
+            数据结果
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.ModuleInfo">
+            <summary>
+            许可文件的模块购买信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.RentRange">
+            <summary>
+            分组类租赁分段信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.RentRange.GetCurrentRentRange(System.DateTime)">
+            <summary>
+            获取当前区间的有效租赁信息
+            </summary>
+            <param name="systemDateTime">当前系统时间</param>
+            <returns>租赁信息</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.RentRange.count">
+            <summary>
+            分组用户数，当billingtype为订阅时，与groups对象中的count无关系，产品端根据本参数值用户数控制逻辑	
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.RentRange.beginDate">
+            <summary>
+            用户数生效日期（字符串）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.RentRange.endDate">
+            <summary>
+            用户数结束日期（字符串）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.RentRange.BeginDateTime">
+            <summary>
+            用户数生效日期（日期型）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.RentRange.EndDateTime">
+            <summary>
+            用户数结束日期（日期型）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ModuleInfo.simpleCode">
+            <summary>
+            模块简码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ModuleInfo.EncryptionUnit">
+            <summary>
+            加密单元
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ModuleInfo.productId">
+            <summary>
+            模块所属产品id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ModuleInfo.name">
+            <summary>
+            模块名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ModuleInfo.deployType">
+            <summary>
+            部署类型	1-公有云 2-私有云
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ModuleInfo.billingType">
+            <summary>
+            计费方式	1-买断 4-订阅
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ModuleInfo.sn">
+            <summary>
+            分组所属sn
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ModuleInfo.rentRange">
+            <summary>
+            订阅时长跟购买数量
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.ProductInfo">
+            <summary>
+            其他购买产品信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.ProductInfo.GetCellRentRanges(Kingdee.BOS.Security.KBC.LicFileInfo,System.DateTime)">
+            <summary>
+            获取加密单元购买情况
+            </summary>
+            <returns>加密单元</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.ProductInfo.GetCells(Kingdee.BOS.Security.KBC.LicFileInfo,System.DateTime)">
+            <summary>
+            获取一维加密单元（加密单元做为索引值，购买数量为数组值）
+            </summary>
+            <returns>加密单元</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.ProductInfo.ControlPolicy(Kingdee.BOS.Security.KBC.LicFileInfo,System.DateTime)">
+            <summary>
+            许可控制模式
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KBC.ProductInfo.IsOnlyViewMode(Kingdee.BOS.Security.KBC.LicFileInfo,System.DateTime)">
+            <summary>
+            是否仅查询模式
+            </summary>
+            <param name="licFileInfo">licFileInfo</param>
+            <param name="systemDateTime">systemDateTime</param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.controlType">
+            <summary>
+            许可类型	1-注册用户制,2-并发用户制
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.customer">
+            <summary>
+            企业信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.id">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.instanceId">
+            <summary>
+            云平台产品实例id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.name">
+            <summary>
+            产品名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.oldProductTag">
+            <summary>
+            产品标识	产品升级时，升级前该产品的标识，KBC销售产品对象中物料字段的编码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.productTag">
+            <summary>
+            产品的标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.sn">
+            <summary>
+            KBC产品SN	正式许可：KBC产品SN，临时许可：临时许可申请单编码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.vendor">
+            <summary>
+            供应商
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.version">
+            <summary>
+            产品版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.serviceEndDate">
+            <summary>
+            服务截止时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.ServiceEndDate">
+            <summary>
+            服务截止时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.ProductInfo.ErpProductId">
+            <summary>
+            产品Id（产品真实ID)
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.Model.KBCRegUserDataInfo">
+            <summary>
+            注册用户信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.KBCRegUserDataInfo.fields">
+             <summary>
+            属性列表
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.KBCRegUserDataInfo.data">
+            <summary>
+            注册用户值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Model.KBCRegUserDataInfo.count">
+            <summary>
+            注册用户数量
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KBC.Vendor">
+            <summary>
+            供应商信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Vendor.id">
+            <summary>
+            供应商ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Vendor.name">
+            <summary>
+            供应商名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.KBC.Vendor.version">
+            <summary>
+            产品内部版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.LicFileModel.ProductInstanceID">
+            <summary>
+            云平台产品实例ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.LicFileModel.ExpireDateStr">
+            <summary>
+            有效时间字符串
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.LicFileModel.RegUsers">
+            <summary>
+            注册用户
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.LicFileModel.ExpireDate">
+            <summary>
+            有效时间
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.Old.EncodingType">
+            <summary> 
+            获取文件的编码格式 
+            </summary> 
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.EncodingType.GetEncoding(System.Byte[])">
+            <summary>
+            编码格式 
+            </summary>
+            <param name="data">注册用户</param>
+            <returns>编码格式</returns>
+        </member>
+        <!-- 对于成员“M:Kingdee.BOS.Security.Old.EncodingType.IsUTF8Bytes(System.Byte[])”忽略有格式错误的 XML 注释 -->
+        <member name="T:Kingdee.BOS.Security.Subscription.AESEncryptor">
+            <summary>
+            AES加、解密（订阅模式）
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Subscription.AESEncryptor.AesEncrypt(System.String,System.String)">
+            <summary>
+             AES 加密
+            </summary>
+            <param name="data">原始数据</param>
+            <param name="key">加密key</param>
+            <returns>加密后的值</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Subscription.AESEncryptor.AesDecrypt(System.String,System.String)">
+            <summary>
+             AES 解密
+            </summary>
+            <param name="data">加密的值</param>
+            <param name="key">解密key</param>
+            <returns>原始数据</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.Subscription.KDProductUserEncryptor">
+            <summary>
+            订阅模式验权信息解密
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Subscription.KDProductUserEncryptor.Decrypt(Kingdee.BOS.BusinessEntity.Lic.Subscription.AuthUserResult)">
+            <summary>
+            解密验权信息
+            </summary>
+            <param name="info">原始信息</param>
+            <returns>加密信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.IProductModelEncryptor.Decrypt(System.Byte[],System.Boolean)">
+            <summary>
+            模型解密
+            </summary>
+            <param name="content">内容</param>
+            <param name="content">是否云ERP</param>
+            <returns>解密内容</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.IProductModelEncryptor.Encrypt(System.Byte[],System.String)">
+            <summary>
+            模型加密
+            </summary>
+            <param name="content">内容</param>
+            <param name="privateKey">私钥</param>
+            <returns>加密后内容</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.ISVProductModelEncryptor">
+            <summary>
+            伙伴产品模型加密、解密类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ISVProductModelEncryptor.Decrypt(System.Byte[],System.Boolean)">
+            <summary>
+            模型解密
+            </summary>
+            <param name="content">内容</param>
+            <param name="content">是否云ERP</param>
+            <returns>解密内容</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ISVProductModelEncryptor.Encrypt(System.Byte[],System.String)">
+            <summary>
+            模型加密
+            </summary>
+            <param name="content">内容</param>
+            <param name="privateKey">私钥</param>
+            <returns>加密后内容</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KDAesEncryptor">
+            <summary>
+            高级加密标准（AES）
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KDAesEncryptor.Encrypt(System.Byte[],System.String)">
+            <summary>
+            加密
+            </summary>
+            <param name="sSource">需要加密的内容</param>
+            <returns>密钥</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KDAesEncryptor.Decrypt(System.Byte[],System.String)">
+            <summary>
+            解密
+            </summary>
+            <param name="sSource">需要解密的内容</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.BigDataEncryption">
+            <summary>
+            大数据加密类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.BigDataEncryption.Encrypt(System.Byte[],System.String)">
+            <summary>
+            解密大数据
+            大数据用AES加密，AES的密钥通过RSA加密，因此，解密算法如下
+            1、截取加密后的AES密钥
+            2、将密钥RSA解密
+            3、用解密后的密钥进行AES解密
+            </summary>
+            <param name="block">要解密的数据</param>
+            <param name="keyPath">私钥文件全路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.BigDataEncryption.Decrypt(System.Byte[],System.String)">
+            <summary>
+            解密大数据
+            大数据用AES加密，AES的密钥通过RSA加密，因此，解密算法如下
+            1、截取加密后的AES密钥
+            2、将密钥RSA解密
+            3、用解密后的密钥进行AES解密
+            </summary>
+            <param name="block">要解密的数据</param>
+            <param name="keyPath">私钥文件全路径</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KeysManager">
+            <summary>
+            密钥管理
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KeysManager.GetPrivateKey(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="packageid"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.Old.INI">
+            <summary>
+            An easy to use, managed class to create, read, write, and modify INI files.
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.#ctor">
+            <summary>
+            Creates a new INI class.
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.Add(System.String)">
+            <summary>
+            Adds a new section to the INI file.
+            </summary>
+            <param name="section">The name of the section to add.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.Add(System.String,System.String,System.Object)">
+            <summary>
+            Adds a new field to the INI file.
+            </summary>
+            <param name="section">The section to add the field under.</param>
+            <param name="field">The name of the field.</param>
+            <param name="value">The value to add. The value must be either a number, a boolean, or a string.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.Remove(System.String)">
+            <summary>
+            Removes a section from the INI file.
+            </summary>
+            <param name="section">The name of the section to remove.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.Remove(System.String,System.String)">
+            <summary>
+            Removes a field from a specified section in the INI file.
+            </summary>
+            <param name="section">The name of the section to look under.</param>
+            <param name="field">The name of the field to remove.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.SectionExists(System.String)">
+            <summary>
+            Checks to see if a section exists.
+            </summary>
+            <param name="section">The name of the section to check.</param>
+            <returns>Boolean</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.FieldExists(System.String,System.String)">
+            <summary>
+            Checks to see if a field inside of a section exists.
+            </summary>
+            <param name="section">The name of the section to check under.</param>
+            <param name="field">The name of the field to look for.</param>
+            <returns>Boolean</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.GetField(System.String,System.String)">
+            <summary>
+            Returns the value of a field in the specified section.
+            </summary>
+            <param name="section">The specified section to look under.</param>
+            <param name="field">The field to look for.</param>
+            <returns>Object</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.GetBooleanField(System.String,System.String)">
+            <summary>
+            Returns the value of a field in the specified section as a boolean
+            </summary>
+            <param name="section">The specified section to look under.</param>
+            <param name="field">The field to look for.</param>
+            <returns>Boolean</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.GetNumberField(System.String,System.String)">
+            <summary>
+            Returns the value of a field in the specified section as a decimal.
+            </summary>
+            <param name="section">The specified section to look under.</param>
+            <param name="field">The field to look for.</param>
+            <returns>Decimal</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.GetStringField(System.String,System.String)">
+            <summary>
+            Returns the value of a field in the specified section as a string.
+            </summary>
+            <param name="section">The specified section to look under.</param>
+            <param name="field">The field to look for.</param>
+            <returns>String</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.SetField(System.String,System.String,System.Object)">
+            <summary>
+            Sets the value of the specified field.
+            </summary>
+            <param name="section">The section to look under.</param>
+            <param name="field">The field to look for.</param>
+            <param name="value">The value to set.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.SetBooleanField(System.String,System.String,System.Boolean)">
+            <summary>
+            Sets the value of the specified field to a boolean value.
+            </summary>
+            <param name="section">The section to look under.</param>
+            <param name="field">The field to look for.</param>
+            <param name="value">The value to set.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.SetNumberField(System.String,System.String,System.Decimal)">
+            <summary>
+            Sets the value of the specified field to a numerical value.
+            </summary>
+            <param name="section">The section to look under.</param>
+            <param name="field">The field to look for.</param>
+            <param name="value">The value to set.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.INI.SetStringField(System.String,System.String,System.String)">
+            <summary>
+            Sets the value of the specified field to a string value.
+            </summary>
+            <param name="section">The section to look under.</param>
+            <param name="field">The field to look for.</param>
+            <param name="value">The value to set.</param>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.INI.Items">
+            <summary>
+            Internal use, used for making sure sections and their respective items are kept organized.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.INI.Sections">
+            <summary>
+            Get the different sections in the INI file.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.INI.Item(System.String)">
+            <summary>
+            A public accessor to retrieve items based on their section
+            </summary>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.Old.SectionDoesNotExistException">
+            <summary>
+            This exception is thrown whenever the specified section does not exist.
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.Old.FieldDoesNotExistException">
+            <summary>
+            This exception is thrown whenever the specified field inside a section does not exist.
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.Old.Item">
+            <summary>
+            This structure contains the INI data read from the file.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.Item.Field">
+            <summary>
+            The field name of this item.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.Item.Value">
+            <summary>
+            The value of the object.
+            
+            The type of value will either be:
+            1) String
+            2) Boolean
+            3) Decimal
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.Old.LicModel.UpdateControlPolicy">
+            <summary>
+            更新加密控制模式
+            </summary>
+            <param name="model"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.LicModel.RegUsers">
+            <summary>
+            注册用户列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.LicModel.ProductInstanceID">
+            <summary>
+            云平台产品实例ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.LicModel.SubscriptionDate">
+            <summary>
+            订阅许可鉴权的有效时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.LicModel.IdentityCode">
+            <summary>
+            服务识别码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.LicModel.Source">
+            <summary>
+            kbc.icrm
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.Old.LicModel.PublicCloudKbcLicense">
+            <summary>
+            公寓云KBC许可
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.KDProductModelEncryptor">
+            <summary>
+            金蝶标准产品模型加密、解密类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KDProductModelEncryptor.Decrypt(System.Byte[],System.Boolean)">
+            <summary>
+            模型解密
+            </summary>
+            <param name="content">内容</param>
+            <param name="content">是否云ERP</param>
+            <returns>解密内容</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.KDProductModelEncryptor.Encrypt(System.Byte[],System.String)">
+            <summary>
+            模型加密
+            </summary>
+            <param name="content">内容</param>
+            <param name="privateKey">私钥</param>
+            <returns>加密后内容</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductModelEncryptor.Decrypt(System.String,System.Byte[],System.Boolean)">
+            <summary>
+            模型解密
+            </summary>
+            <param name="productName">产品名称</param>
+            <param name="content">内容</param>
+            <param name="content">是否云ERP</param>
+            <returns>解密内容</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductModelEncryptor.Encrypt(System.String,System.Byte[],System.String)">
+            <summary>
+            模型加密
+            </summary>
+            <param name="productName">产品名称</param>
+            <param name="content">内容</param>
+            <param name="privateKey">私钥</param>
+            <returns>加密后内容</returns>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_1_Version">
+            <summary>
+            V7.5.1产品版本号（V7.5的公有云企业版本）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_2_Version">
+            <summary>
+            V7.5.2产品版本号（线下混合云）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_3_Version">
+            <summary>
+            V7.5.3产品版本号（V7.5的公有云标准版本）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_4_Version">
+            <summary>
+            V7.5.4产品版本号（V7.5的企业版混合云）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_Version">
+            <summary>
+            V7.5产品版本号
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_1_2_Version">
+            <summary>
+            V7.5.1.2产品版本号（企业版公有云）V7.5新报价
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_2_2_Version">
+            <summary>
+            V7.5.2.2产品版本号（标准版混合云）V7.5新报价
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_4_2_Version">
+            <summary>
+            V7.5.4.2产品版本号（企业版混合云）V7.5新报价
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_3_2_Version">
+            <summary>
+            V7.5.4.3产品版本号（标准版公有云）V7.5新报价
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V7_5_5_2_Version">
+            <summary>
+            V7.5.5.2产品版本号（企业版私有云）V7.5.1
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Private_V76_1_2_Version">
+            <summary>
+            金蝶云星空（企业版）V7.6-私有云 
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Public_V76_1_1_Version">
+            <summary>
+            金蝶云星空（企业版）V7.6-公有云
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Subscription_V76_1_3_Version">
+            <summary>
+            金蝶云星空（企业版）V7.6-私有云（订阅）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Std_Subscription_V76_0_2_Version">
+            <summary>
+            金蝶云星空（标准版）V7.6-私有云（订阅）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Private_V77_1_2_Version">
+            <summary>
+            金蝶云星空（企业版）V7.7-私有云 
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Public_V77_1_1_Version">
+            <summary>
+            金蝶云星空（企业版）V7.7-公有云
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Subscription_V77_1_3_Version">
+            <summary>
+            金蝶云星空（企业版）V7.7-私有云（订阅）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Std_Subscription_V77_0_2_Version">
+            <summary>
+            金蝶云星空（标准版）V7.7-私有云（订阅）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Private_V80_Version">
+            <summary>
+            金蝶云星空（企业版）私有云 -V8.0
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Public_V80_1_1_Version">
+            <summary>
+            金蝶云星空（企业版）公有云-V8.0.1.1
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Subscription_V80_1_3_Version">
+            <summary>
+            金蝶云星空（企业版）私有云（订阅）-V8.0.1.3
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Std_Subscription_V80_0_3_Version">
+            <summary>
+            金蝶云星空（标准版）私有云（订阅）-V8.0.0.3
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Private_V81_Version">
+            <summary>
+            金蝶云星空（企业版）私有云 -V8.1
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Public_V81_1_1_Version">
+            <summary>
+            金蝶云星空（企业版）公有云-V8.1.1.1
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Subscription_V81_1_3_Version">
+            <summary>
+            金蝶云星空（企业版）私有云（订阅）-V8.1.1.3
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Std_Subscription_V81_0_3_Version">
+            <summary>
+            金蝶云星空（标准版）私有云（订阅）-V8.1.0.3
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Private_V82_Version">
+            <summary>
+            金蝶云星空（企业版）私有云 -V8.2
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Public_V82_1_1_Version">
+            <summary>
+            金蝶云星空（企业版）公有云-V8.2.1.1
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Ent_Subscription_V82_1_3_Version">
+            <summary>
+            金蝶云星空（企业版）私有云（订阅）-V8.2.1.3
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.Std_Subscription_V82_0_3_Version">
+            <summary>
+            金蝶云星空（标准版）私有云（订阅）-V8.2.0.3
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.MAIN_VERSION_FILE_NAME">
+            <summary>
+            Kingdee.BOS.dll
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion.V72standardErps">
+            <summary>
+             V7.2老客户的升级版本
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion._CyCloudMaps">
+            <summary>
+            标准产品-》餐饮产品映射关系
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.ProductVersion._PRODUCTS">
+            <summary>
+            产品列表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductVersion.InitializeCyMaps">
+            <summary>
+            初始化标准产品-》餐饮产品映射关系
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductVersion.InitializeProducts">
+            <summary>
+            初始化产品列表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductVersion.GetVersion(System.String)">
+            <summary>
+            获取产品版本
+            </summary>
+            <param name="productName">产品名称</param>
+            <returns>产品版本</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductVersion.GetCurrentProductName">
+            <summary>
+            获取最新的产品名称
+            </summary>
+            <returns>产品名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductVersion.GetCurrentStandardEditionProductName">
+            <summary>
+            获取标准版最新的产品名称
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductVersion.GetProcutDllVersion">
+            <summary>
+            获取产品组件版本
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ProductVersion.GetProcutVersionFromFile">
+            <summary>
+            从或版本号
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Security.ProductVersion.CyCloudMaps">
+            <summary>
+            标准产品-》餐饮产品映射关系
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.ProductVersionInfo">
+            <summary>
+            产品版本信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.ProductVersionInfo.Id">
+            <summary>
+            产品ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.ProductVersionInfo.IsStandard">
+            <summary>
+            是否标准产品
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.ProductVersionInfo.Version">
+            <summary>
+            产品版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.ProductVersionInfo.Type">
+            <summary>
+            产品类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.ProductVersionInfo.IsV72X">
+            <summary>
+            是否V7.2老客户的升级版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.ProductVersionInfo.ProductEdition">
+            <summary>
+            产品版本：1:标准版，0:企业版
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.ProductVersionInfo.IsStandardEdition">
+            <summary>
+            判断产品是否为标准版
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.RSA1024">
+            <summary>
+            许可文件RSA1024解密类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.RSA1024.Decode(System.String)">
+            <summary>
+            License文件字段值解值
+            </summary>
+            <param name="input">License文件字段值</param>
+            <returns>解密后的值</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.RSA1024.GetLicPublicKey">
+            <summary>
+            获取许可文件公钥
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.RSA1024.HexToStr(System.String)">
+            <summary>
+            十六进制字符到字符的转换函数
+            </summary>
+            <param name="HexStr">十六进制字符</param>
+            <returns>字符串</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.RSAEncryptor">
+            <summary>
+            证书方式加密器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.RSAEncryptor.Encrypt(System.Byte[])">
+            <summary>
+            加密
+            </summary>
+            <param name="plainContent"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.RSAEncryptor.Decrypt(System.Byte[])">
+            <summary>
+            解密
+            </summary>
+            <param name="cipherContent"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.CertUtil">
+            <summary>
+            Summary description for CertUtil.
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.RSAForISV.Decode(System.String)">
+            <summary>
+            License文件字段值解值
+            </summary>
+            <param name="input">License文件字段值</param>
+            <returns>解密后的值</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.EncryptorContainer">
+            <summary>
+            加密器容器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.EncryptorContainer.GetEncryptor(Kingdee.BOS.Security.EncryptMethodologies,System.Object[])">
+            <summary>
+            根据加密类型获取相应的加密器对象
+            </summary>
+            <param name="method"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.CryptographicEncryptor">
+            <summary>
+            对称密码密码加密器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.CryptographicEncryptor.#ctor(Kingdee.BOS.Security.ICipherkeyProvider)">
+            <summary>
+            默认以机器码作为加密密钥
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.CryptographicEncryptor.Encrypt(System.Byte[])">
+            <summary>
+            加密
+            </summary>
+            <param name="prodxml"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.CryptographicEncryptor.Decrypt(System.Byte[])">
+            <summary>
+            解密
+            </summary>
+            <param name="cipherContent"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.EncryptMethodologies">
+            <summary>
+            加密方法
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.EncryptMethodologies.Password">
+            <summary>
+            对称，密码方式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.EncryptMethodologies.RSA">
+            <summary>
+            非对称，证书方式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Security.EncryptMethodologies.Rijndael">
+            <summary>
+            AES
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.ICipherkeyProvider">
+            <summary>
+            对称加密时，密钥提供程序
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.ICipherkeyProvider.GetCipherkey">
+            <summary>
+            获取加密密钥
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.SecureDataEx">
+            <summary>
+            DPAPI函数封装和扩展
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Encrypt(System.String)">
+            <summary>
+            字符串加密，密钥为空串
+            </summary>
+            <param name="plainText"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Encrypt(System.String,Kingdee.BOS.Security.SecureDataEx.KeyType)">
+            <summary>
+            字符串加密
+            </summary>
+            <param name="plainText"></param>
+            <param name="keyType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Encrypt(System.String,Kingdee.BOS.Security.SecureDataEx.KeyType,System.String)">
+            <summary>
+            字符串加密
+            </summary>
+            <param name="plainText">明文</param>
+            <param name="keyType">Key类型</param>
+            <param name="entropy">密码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Encrypt(System.String,Kingdee.BOS.Security.SecureDataEx.KeyType,System.String,System.String)">
+            <summary>
+            字符串加密
+            </summary>
+            <param name="plainText">明文</param>
+            <param name="keyType">Key类型</param>
+            <param name="entropy">密码</param>
+            <param name="description">描述</param>
+            <returns>密文</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Encrypt(System.Byte[],Kingdee.BOS.Security.SecureDataEx.KeyType,System.Byte[],System.String)">
+            <summary>
+            字节流加密
+            </summary>
+            <param name="plainTextBytes">明文</param>
+            <param name="keyType">Key类型</param>
+            <param name="entropyBytes">密码</param>
+            <param name="description">描述</param>
+            <returns>密文字节流</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Decrypt(System.String)">
+            <summary>
+            解密加密后的字符串
+            </summary>
+            <param name="cipherText">密文</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Decrypt(System.String,System.String@)">
+            <summary>
+             解密加密后的字符串
+            </summary>
+            <param name="cipherText">密文</param>
+            <param name="description">描述</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Decrypt(System.String,System.String,System.String@)">
+            <summary>
+            解密加密后的字符串
+            </summary>
+            <param name="cipherText"></param>
+            <param name="entropy"></param>
+            <param name="description"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.SecureDataEx.Decrypt(System.Byte[],System.Byte[],System.String@)">
+            <summary>
+            解密加密后的字节
+            </summary>
+            <param name="cipherTextBytes"></param>
+            <param name="entropyBytes"></param>
+            <param name="description"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.Security.SecureDataEx.KeyType.None">
+            <summary>
+            默认值，支持xml持久化处理，默认为0时的强制转换(使用时没有初始化）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.RSAUtils">
+            <summary>
+            RSA帮助类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.RSAUtils.GenerateSignature(System.String,System.String)">
+            <summary>
+            生成签名
+            </summary>
+            <param name="plainData">数据</param>
+            <param name="privateKey">私钥</param>
+            <returns>签名内容</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.RSAUtils.VerifySignature(System.String,System.String,System.String)">
+            <summary>
+            验证签名
+            </summary>
+            <param name="plainData">数据</param>
+            <param name="sign">签名</param>
+            <param name="publicKey">公钥</param>
+            <returns>签名是否正确</returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.RSAUtils.RSAKEY">
+            <summary>
+            KEY 结构体
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.RSAUtils.RSAKEY.PublicKey">
+            <summary>
+            公钥
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Security.RSAUtils.RSAKEY.PrivateKey">
+            <summary>
+            私钥
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Security.SimplePassportEncryptor">
+            <summary>
+            简易证书加密类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XMLSignature.Sign(System.String,System.String,System.Security.Cryptography.RSACryptoServiceProvider)">
+            <summary>
+            签名XML
+            </summary>
+            <param name="fromfile"></param>
+            <param name="tofile"></param>
+            <param name="key"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XMLSignature.Sign(System.String,System.Security.Cryptography.RSACryptoServiceProvider)">
+            <summary>
+            签名XML
+            </summary>
+            <param name="fromfile"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XMLSignature.Sign(System.Xml.XmlDocument,System.Security.Cryptography.RSACryptoServiceProvider)">
+            <summary>
+            签名XML
+            </summary>
+            <param name="fromdoc"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XMLSignature.Verify(System.Xml.XmlDocument)">
+            <summary>
+            验证签名
+            </summary>
+            <param name="signedDoc"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XMLSignature.Verify(System.String)">
+            <summary>
+            验证签名
+            </summary>
+            <param name="xmlfile"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Security.XunTongHelper">
+            <summary>
+            讯通加密类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.EncryptPwd(System.String,System.String)">
+            <summary>
+            userSalt加密
+            </summary>
+            <param name="userName">用户名</param>
+            <param name="pwd">密码</param>
+            <returns>加密后的字符串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.Sign(System.String,System.String)">
+            <summary>
+            用私钥对信息生成数字签名
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.RSAEncrypt(System.String,System.String)">
+            <summary>
+            RSA加密
+            </summary>
+            <param name="strData">要加密的数据</param>
+            <param name="keyPath">私钥文件全路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.RSADecrypt(System.Byte[],System.String)">
+            <summary>
+            RSA解密
+            </summary>
+            <param name="strData">要解密的数据</param>
+            <param name="keyPath">私钥文件全路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.DecryptLarger(System.Byte[],System.String)">
+            <summary>
+            解密大数据
+            大数据用AES加密，AES的密钥通过RSA加密，因此，解密算法如下
+            1、截取加密后的AES密钥
+            2、将密钥RSA解密
+            3、用解密后的密钥进行AES解密
+            </summary>
+            <param name="block">要解密的数据</param>
+            <param name="keyPath">私钥文件全路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.EncryptLarger(System.Byte[],System.String)">
+            <summary>
+            加密大数据
+            大数据用AES加密，AES的密钥通过RSA加密，因此，加密算法如下
+            1、随机生成16byte的AES密钥
+            2、用秘钥将数据加密
+            3、将密钥通过RSA加密
+            4、将加密后的密钥与加密后的数据连接起来
+            5、生成base64字符串输出
+            </summary>
+            <param name="block">要加密的数据</param>
+            <param name="keyPath">私钥文件全路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.ReadKeyContent(System.String)">
+            <summary>
+            读取key文件内容
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.priDecrypt(System.Byte[],System.Security.Cryptography.RSACryptoServiceProvider)">
+            <summary>
+            只用n和d来进行RSA解密,已用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.priDecryptByte(System.Byte[],System.Security.Cryptography.RSACryptoServiceProvider)">
+            <summary>
+            只用n和d来进行RSA解密,已用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.AESDecrypt(System.Byte[],System.Byte[])">
+            <summary>
+            AES解密
+            </summary>
+            <param name="encryptData">密文</param>
+            <param name="key">密钥</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.AESEncrypt(System.Byte[],System.Byte[])">
+            <summary>
+            AES加密
+            </summary>
+            <param name="toEncrypt">待加密内容</param>
+            <param name="key">AES密钥</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.AESEncrypt(System.String,System.String)">
+            <summary>
+            有密码的AES加密 
+            </summary>        
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Security.XunTongHelper.AESDecrypt(System.String,System.String)">
+            <summary>
+            AES解密
+            </summary>       
+            <returns></returns>
+        </member>
+    </members>
+</doc>

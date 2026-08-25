@@ -18,6 +18,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
         private const string KgUnitCode = "kg";
         private const string FixedBatchNoRuleCode = "wl";
         private const string InventoryAttrDisplayValue = "生产日期,入厂日期,有效期至";
+        private const string InventoryAttrNotNullValue = "生产日期,有效期至";
+        private const string InboundWayValue = "规格入库";
         private const string BizRangeDefault = "仓储,采购,销售,自制,质量,投料";
         private const string BizRangePurchased = "仓储,采购,销售,质量,投料";
         private const string PurchasedErpClsId = "1";
@@ -81,15 +83,18 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
             }
 
             string produceUnitNumber = NormalizeUnitNumber(row.ProduceUnitNumber);
+            string produceUnitName = row.ProduceUnitName?.Trim() ?? string.Empty;
             if (string.IsNullOrWhiteSpace(produceUnitNumber))
             {
                 produceUnitNumber = baseUnitNumber;
+                produceUnitName = row.BaseUnitName?.Trim() ?? string.Empty;
             }
 
             return new MesMaterialImportRequest
             {
                 MaterialCategoryCode = row.CategoryNumber?.Trim() ?? string.Empty,
                 MaterialCode = materialCode,
+                InboundWay = InboundWayValue,
                 MaterialName = row.Name.Trim(),
                 Specification = row.Specification?.Trim() ?? string.Empty,
                 UnitCode = storeUnitNumber,
@@ -99,11 +104,13 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
                 BatchNoRuleCode = MapBatchNoRuleCode(row),
                 BizType = MapBizType(row.ErpClsId),
                 InventoryAttrDisplay = InventoryAttrDisplayValue,
+                InventoryAttrNotNull = InventoryAttrNotNullValue,
                 BizRange = MapBizRange(row.ErpClsId),
                 DefaultWarehouseCode = row.DefaultStockNumber?.Trim() ?? string.Empty,
                 FifoAttr = FifoAttrValue,
                 FifoEnabled = FifoEnabledValue,
                 ProductionUnitCode = produceUnitNumber,
+                FeedUnitName = produceUnitName,
                 EnableFlag = EnableFlagValue,
                 Items = MapItems(row, materialCode, baseUnitNumber),
                 CustomFields = MapCustomFields(row)
@@ -408,7 +415,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
                 case "M":
                     return "月";
                 case "D":
-                    return "天";
+                    return "日";
                 default:
                     return expUnit.Trim();
             }

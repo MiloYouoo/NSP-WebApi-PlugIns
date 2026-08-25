@@ -1,0 +1,184 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.AOP</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.AOP.BaseInterceptor">
+            <summary>
+            切面基类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.BaseInterceptor.GetFixAttribute(Castle.DynamicProxy.IInvocation)">
+            <summary>
+            根据AttributeType获取对应的Attribute 实例
+            </summary>
+            <param name="invocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.BaseInterceptor.GetFixAttribute(Castle.DynamicProxy.IInvocation,System.Type)">
+            <summary>
+            根据theType获取对应的Attribute 实例
+            </summary>
+            <param name="invocation"></param>
+            <param name="theType"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.AOP.BaseInterceptor.AttributeType">
+            <summary>
+            指定跟切面绑定的属性
+            具体切面可以根据是否指定了某种属性才走切面逻辑
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.AOP.ServiceFactoryAopExtension">
+            <summary>
+            ServiceFactoryAopExtension
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.AOP.ServiceFactoryAopExtension._generator">
+            <summary>
+            创建一个代理
+            </summary>
+            If disableSignedModule is true forces all types to be generated into an unsigned module.
+        </member>
+        <member name="M:Kingdee.BOS.AOP.ServiceFactoryAopExtension.AOP``1(``0,System.Type)">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="t">具体类型的实例</param>
+            <param name="interfaceType">接口类型</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.AOP.UseCacheAttribute">
+            <summary>
+            使用缓存属性
+            标记了该属性的方法会走缓存逻辑，
+            注意对应的基础资料修改，需要释放缓存
+            如果是基础资料相关的缓存，建议支持参数的BaseDataInfoAttribute，要不然其他基础资料修改也会清除该缓存
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheAttribute.#ctor(System.String[])">
+            <summary>
+            
+            </summary>
+            <param name="formId">缓存所依赖的业务对象FormId，表示当前缓存依赖业务对象整体，任一业务对象改变，都将清除缓存
+            </param>
+        </member>
+        <member name="P:Kingdee.BOS.AOP.UseCacheAttribute.FormIds">
+            <summary>
+            业务对象FormId
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.AOP.BaseDataInfoAttribute">
+            <summary>
+            标记方法参数是业务对象信息，表示该缓存只依赖特定值的业务对象
+            标记给业务对象ID，Number
+            只有标记了业务对象属性，对应业务对象改变时才会自动清理缓存
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.BaseDataInfoAttribute.#ctor(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="formId"></param>
+        </member>
+        <member name="P:Kingdee.BOS.AOP.BaseDataInfoAttribute.FormId">
+            <summary>
+            业务对象FormId
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.AOP.UseCacheInterceptor">
+            <summary>
+            使用缓存切面
+            标记了UseCacheAttribute的方法才会走缓存逻辑
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheInterceptor.PerformProceed(Castle.DynamicProxy.IInvocation)">
+            <summary>
+            执行当前方法
+            </summary>
+            <param name="invocation"></param>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheInterceptor.FindContext(Castle.DynamicProxy.IInvocation)">
+            <summary>
+            返回参数中的Context，没有找到返回NUll
+            </summary>
+            <param name="invocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheInterceptor.FindBaseDataInfo(Castle.DynamicProxy.IInvocation)">
+            <summary>
+            找出标记了BaseDataInfoAttribute的参数
+            只支持简单类型，或者简单类型集合
+            </summary>
+            <param name="invocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheInterceptor.GetRelyFormIds(Kingdee.BOS.AOP.UseCacheAttribute,System.Collections.Generic.List{System.Tuple{System.String,System.String}})">
+            <summary>
+            收集所有的依赖业务对象标示
+            </summary>
+            <param name="useCacheAttribute"></param>
+            <param name="lstBaseDataInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheInterceptor.GetCacheTags(Kingdee.BOS.AOP.UseCacheAttribute,System.Collections.Generic.List{System.Tuple{System.String,System.String}})">
+            <summary>
+            缓存依赖项_基础资料内码（或编码）、useCacheAttribute.FormIds
+            </summary>
+            <param name="useCacheAttribute"></param>
+            <param name="lstBaseDataInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheInterceptor.CustomCacheKey(Castle.DynamicProxy.IInvocation)">
+            <summary>
+            自定义缓存的key
+            </summary>
+            <param name="invocation"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheInterceptor.GetArgumentValue(System.Object)">
+            <summary>
+            object 转 string
+            </summary>
+            <param name="arg"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.AOP.UseCacheInterceptor.AttributeType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.AOP.UseCacheManager">
+            <summary>
+            配合UseCacheInterceptor，清理缓存
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheManager.ClearCache(Kingdee.BOS.Context,System.String)">
+            <summary>
+            清除以formId作为缓存段的所有缓存
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId">缓存段（业务对象标示）</param>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheManager.ClearCache(Kingdee.BOS.Context,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            清理基础资料相关缓存
+            UseCacheInterceptor添加缓存
+            基础资料改变时（修改、删除）调用这里清除缓存
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId">缓存段（业务对象标示）</param>
+            <param name="lstMayCachedRelyData">业务对象可能参与缓存依赖的值，常用的有内码、编码。标记了BaseDataInfoAttribute属性的那些参数值</param>
+        </member>
+        <member name="M:Kingdee.BOS.AOP.UseCacheManager.ClearRegionCacheByTags(Kingdee.BOS.Context,System.String,System.String[])">
+            <summary>
+            清除特定区域的依赖缓存
+            </summary>
+            <param name="ctx"></param>
+            <param name="region">区域标示，为空表示默认区域</param>
+            <param name="lstCacheTags"></param>
+        </member>
+    </members>
+</doc>

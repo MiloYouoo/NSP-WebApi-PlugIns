@@ -64,6 +64,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory
                     BatchNo = ReadBatchNo(entry),
                     ProduceDate = ReadDate(entry, "ProduceDate", "FProduceDate"),
                     ExpiryDate = ReadDate(entry, "ExpiryDate", "FExpiryDate"),
+                    StockStatusName = ReadBaseName(entry, "StockStatusId", "FStockStatusId", "STOCKSTATUSID"),
                     Remark = ReadString(entry, "EntryNote", "FEntryNote", "Note", "FNote")
                 });
             }
@@ -212,6 +213,32 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory
                         if (!string.IsNullOrWhiteSpace(number))
                         {
                             return number;
+                        }
+                    }
+                }
+                catch
+                {
+                    // 实体上无此属性时跳过
+                }
+            }
+
+            return string.Empty;
+        }
+
+        /// <summary>读取基础资料中文名称（如库存状态 Name）。</summary>
+        private static string ReadBaseName(DynamicObject row, params string[] keys)
+        {
+            foreach (string key in keys)
+            {
+                try
+                {
+                    object val = row[key];
+                    if (val is DynamicObject dyn)
+                    {
+                        string name = ReadString(dyn, "Name", "FName");
+                        if (!string.IsNullOrWhiteSpace(name))
+                        {
+                            return name.Trim();
                         }
                     }
                 }

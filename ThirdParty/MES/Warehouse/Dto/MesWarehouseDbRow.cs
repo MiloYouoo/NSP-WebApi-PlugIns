@@ -13,5 +13,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Warehouse.Dto
 
         /// <summary>是否启用仓位 FISOPENLOCATION。</summary>
         public string IsOpenLocation { get; set; }
+
+        /// <summary>管理系统 F_NSP_System。</summary>
+        public string ManagementSystem { get; set; }
     }
 }

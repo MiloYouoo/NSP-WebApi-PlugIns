@@ -1,0 +1,2164 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.App.LogService</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.App.LogService.BaseDataCollector">
+            <summary>
+            基础资料数据收集者(收集的表通过配置传输)
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.BaseDataCollector.IsCollectByManager">
+            <summary>
+            是否被Manager调用
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.CloudAnalyseData">
+            <summary>
+             用户行为分析服务
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.CloudAnalyseData._isBackground">
+            <summary>
+            云验证接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            定时实行的内容
+            </summary>
+            <param name="ctx"></param>
+            <param name="schedule"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.ObtainCustomName(Kingdee.BOS.Context)">
+            <summary>
+            获取客户信息
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.GetSendInfo(Kingdee.BOS.Context,Kingdee.BOS.JSON.JSONObject,System.Boolean)">
+            <summary>
+            获取当前要发送的信息
+            这个主要是心跳时间实现用户数据的传输
+            这里由程序来判断是否联网
+            </summary>
+            <param name="ctx">上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.GetICConfigFromService(Kingdee.BOS.Context)">
+            <summary>
+            获取服务端当前配置信息
+            </summary>
+            <param name="ctx">上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.GenSendParameters(Kingdee.BOS.Context)">
+            <summary>
+            产生需要发送的数据
+            主要是手动点击界面按钮实现用户数据的传输
+            这个由用户判断是否联网
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.GenerateSendInfo(Kingdee.BOS.Context)">
+            <summary>
+            生成需要发送出去的数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="statisticsDynamicObjs">需要发送出去的数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.GenerateCloudValidateInfo(Kingdee.BOS.Context,Kingdee.BOS.JSON.JSONArray,System.Boolean,System.String)">
+            <summary>
+            获取云校验数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.GenSendParas(Kingdee.BOS.Context,System.Boolean)">
+            <summary>
+            产生
+            </summary>
+            <param name="ctx"></param>
+            <param name="isMastSendCV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.SaveCouterInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CounterInfo},System.Boolean)">
+            <summary>
+            搜集性能和用户操作数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="counterInfos"></param>
+            <param name="isValidate"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CloudAnalyseData.SaveUserBehaviors(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            收集特质的用户操作数据；
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.ClientTypeCollector.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            直接收集，这个地方处理的是 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.ClientTypeCollector.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            后台收集的方法 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns>返回给平台，平台统一放在发送表中；</returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.ClientTypeCollector.InfoCollector">
+            <summary>
+            收集者的类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.ClientTypeCollector.IsCollectByManager">
+            <summary>
+            直接收集（CollectDirectly）时，是否由统一有Manager进行处理； Manager进行处理会直接保存到发送表中；
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.CollectorAssistant.PrepareDataTable">
+            <summary>
+            初始化DataTable
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.CollectorAssistant.CollectInfoForSend(Kingdee.BOS.Log.UserBehavior,System.Int64)">
+            <summary>
+            生成数据表
+            </summary>
+            <param name="userBehavior"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.CollectorAssistant.SetContent(System.Data.DataRow,System.String,System.Int64)">
+            <summary>
+            设置内容
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.CollectorAssistant.InitObj(System.Int64,System.Data.DataTable)">
+            <summary>
+            生成新的数据行
+            </summary>
+            <param name="row"></param>
+            <param name="curTypeId"></param>
+            <param name="dt"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.CollectorAssistant.Encrypt(System.String)">
+            <summary>
+            使用DEC加密URL（sl不支持，暂时不用）
+            </summary>
+            <param name="decUrl">加密对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.CollectorAssistant.GZipCompress(System.Byte[])">
+            <summary>
+            GZip压缩函数
+            </summary>
+            <param name="url"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.CollectorHelper">
+            <summary>
+            collector helper
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectorHelper.GetProductInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取产品信息
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectorHelper.InitilazeUserBehaviorContent(Kingdee.BOS.App.LogService.ProductExtendInfo)">
+            <summary>
+            
+            </summary>
+            <param name="productExtendInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.ProductExtendInfo">
+            <summary>
+            ProductExtendInfo 
+            产品信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.ProductExtendInfo.ProductInstanceID">
+            <summary>
+            prod_inst_code
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.ProductExtendInfo.RegistrationCode">
+            <summary>
+            软件特征码
+            regCode
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.ProductExtendInfo.ProductVer">
+            <summary>
+            产品版本
+            productVer
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            功能说明：直接收集（不走计划任务调度的收集方式：手动对收集的数据做归并处理） 使用要求：将收集的数据传入该方法，并在该方法中将数据归并至待发送表（若此时IsCollectByManager为True，可以不实现该方法）
+            限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            功能说明：通过后台计划任务收集数据（计划任务自动将返回的数据直接转移到统一待发送表） 使用要求：通过configs获取收集到的数据并返回 限制：
+            1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns>返回给平台，平台统一放在发送表中；</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.GetUserBehaviors(Kingdee.BOS.Context)">
+            <summary>
+            组织所有待发送的财务人员数据
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.IsReady">
+            <summary>
+            是否准备发送列表中的数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.QueryUserParas(Kingdee.BOS.Context)">
+            <summary>
+            查询用户身份
+            </summary>
+            <param name="ctx"></param>
+            <returns>FKEY, FUSERID, FPARAMETEROBJID, FPARAMETERS</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.QueryUserRoles(Kingdee.BOS.Context)">
+            <summary>
+            将用户参数中的用户身份信息转换为自定义的UserRole列表
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.QueryFINUsers(Kingdee.BOS.Context)">
+            <summary>
+            查询所有拥有总账子系统查询权限的用户
+            </summary>
+            <param name="ctx">Context</param>
+            <returns>用户列表</returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.InfoCollector">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <!-- 对于成员“P:Kingdee.BOS.App.LogService.Collector.FINUserListCollector.IsCollectByManager”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.App.LogService.Collector.ForgetPwdCollector.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            直接收集，这个地方处理的是 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.ForgetPwdCollector.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            后台收集的方法 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns>返回给平台，平台统一放在发送表中；</returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.ForgetPwdCollector.InfoCollector">
+            <summary>
+            收集者的类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.ForgetPwdCollector.IsCollectByManager">
+            <summary>
+            直接收集（CollectDirectly）时，是否由统一有Manager进行处理； Manager进行处理会直接保存到发送表中；
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.IDEBehaviorCollector">
+            <summary>
+            IDE数据收集者
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.CollectionManager.recordCount">
+            <summary>
+            暂时1百万条
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.InitManager">
+            <summary>
+            加载所有插件到_infoDic中
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.LoadParam(System.Collections.Generic.Dictionary{Kingdee.BOS.Log.InfoCollectorEnum,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig}})">
+            <summary>
+            加载初始化配置信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.GetSendInfo(Kingdee.BOS.Context,Kingdee.BOS.JSON.JSONArray)">
+            <summary>
+            获取用户信息；
+            </summary>
+            <param name="ctx"></param>
+            <param name="logConfigure"></param>
+            <param name="paramArray"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.GetSendGlobalConfigs(System.Int32@,System.Int32@)">
+            <summary>
+            获取发送配置
+            </summary>
+            <param name="sendCount"></param>
+            <param name="singleBlockSize"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.CollectInBackground(Kingdee.BOS.Context)">
+            <summary>
+            后台收集
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.GetCollectGlobalConfigs(System.Int32@,System.Int32@,System.String@,Kingdee.BOS.JSON.JSONArray@)">
+            <summary>
+            获取收集的配置
+            </summary>
+            <param name="collectCount"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            直接收集用户信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.CollectByManager(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior},System.Int32,System.Int32)">
+            <summary>
+            统一处理
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.CanSendICInfoInCurUser(Kingdee.BOS.Context)">
+            <summary>
+            是否可以传输收集的信息；
+            这里主要是通过判断当前发送信息的人是否已经超过配额；
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.SaveICConfig(Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            保存收集者的用户信息；
+            这个地方可能需要考虑多线程；
+            </summary>
+            <param name="icInfoConfig"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.LoadICConfig">
+            <summary>
+            从用户参数获取配置文件
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.CollectionManager.LoadDefaultIcInfoConfig">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.CollectionManager.ServerUrl">
+            <summary>
+            服务器的url
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LicInfoCollector">
+            <summary>
+            lic信息收集
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector">
+            <summary>
+            登陆用户信息采集
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.AdjustContent(System.Object)">
+            <summary>
+            功能说明：采用直接收集(CollectDirectly)，且作CollectByManager统一处理时(IsCollectByManager返回为True)，对content进行调整；
+            </summary>
+            <param name="content"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            功能说明：直接收集（不走计划任务调度的收集方式：手动对收集的数据做归并处理） 使用要求：将收集的数据传入该方法，并在该方法中将数据归并至待发送表（若此时IsCollectByManager为True，可以不实现该方法）
+            限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            功能说明：通过后台计划任务收集数据（计划任务自动将返回的数据直接转移到统一待发送表） 使用要求：通过configs获取收集到的数据并返回 限制：
+            1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns>返回给平台，平台统一放在发送表中；</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.GetUserBehaviorDataList(Kingdee.BOS.JSON.JSONArray,Kingdee.BOS.App.LogService.ProductExtendInfo)">
+            <summary>
+            
+            </summary>
+            <param name="jsDatas"></param>
+            <param name="productInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.Clear(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            清空数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="endTime">结束时间</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.GetUserList(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            获取登陆用户列表采集数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="endTime">结束时间</param>
+            <returns>采集结果列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.WriteDebugLog(System.String,System.Object[])">
+            <summary>
+            WriteDebugLog
+            </summary>
+            <param name="msgFormat">msg format</param>
+            <param name="paras">parameter list</param>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.InfoCollector">
+            <summary>
+            数据类型
+            </summary>
+        </member>
+        <!-- 对于成员“P:Kingdee.BOS.App.LogService.Collector.LoggedUserInfoCollector.IsCollectByManager”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.App.LogService.Collector.OnlineActionCollector.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            直接收集，这个地方处理的是 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.OnlineActionCollector.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            后台收集的方法 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns>返回给平台，平台统一放在发送表中；</returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.OnlineActionCollector.InfoCollector">
+            <summary>
+            收集者的类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.OnlineActionCollector.IsCollectByManager">
+            <summary>
+            直接收集（CollectDirectly）时，是否由统一有Manager进行处理； Manager进行处理会直接保存到发送表中；
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SMSInfoBigDataCollection.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            直接收集，这个地方处理的是 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SMSInfoBigDataCollection.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            后台收集的方法 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns>返回给平台，平台统一放在发送表中；</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SMSInfoBigDataCollection.GetSMSUsedInfo(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior}@)">
+            <summary>
+            获取用户短信购买情况和使用情况
+            </summary>
+            <param name="last">存储对象</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SMSInfoBigDataCollection.GetYunZhiJiaInfo(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior}@)">
+            <summary>
+            获取云之家配置
+            </summary>
+            <param name="ctx"></param>
+            <param name="prod_inst_code"></param>
+            <param name="regCode"></param>
+            <param name="userBehaviors"></param>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.SMSInfoBigDataCollection.InfoCollector">
+            <summary>
+            收集者的类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.SMSInfoBigDataCollection.IsCollectByManager">
+            <summary>
+            直接收集（CollectDirectly）时，是否由统一有Manager进行处理； Manager进行处理会直接保存到发送表中；
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector">
+            <summary>
+            特殊的表单数据收集器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector.CreateReportParameter(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            获取打开界面的参数
+            </summary>
+            <param name="status"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector.CreateListOpenParameter(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Contracts.IMetaDataService)">
+            <summary>
+            获取打开界面的参数
+            </summary>
+            <param name="status"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector.GetReportModel(System.String)">
+            <summary>
+            获取视图模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector.GetListFilterModel(Kingdee.BOS.Core.DynamicForm.FormServiceProvider)">
+            <summary>
+            创建过滤条件模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector.GetFilterModel(Kingdee.BOS.Core.DynamicForm.FormServiceProvider)">
+            <summary>
+            创建过滤条件模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector.CreateListView">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector.GetListServiceProvider">
+            <summary>
+            获取序时薄服务提供者
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.SpecialBillDataCollector.GetReportServiceProvider(System.String)">
+            <summary>
+            获取报表服务提供者
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.SqlConSumCollector">
+            <summary>
+            SQL耗时超时数据收集者
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.SqlConSumCollector.GetSqlConSumInfo(Kingdee.BOS.Context,Kingdee.BOS.JSON.JSONArray)">
+            <summary>
+            生成客户名称和服务地址
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.SqlConSumCollector.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            每天凌晨执行一次
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UIPatternCollector.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            直接收集，这个地方处理的是 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UIPatternCollector.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            后台收集的方法 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns>返回给平台，平台统一放在发送表中；</returns>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.UIPatternCollector.InfoCollector">
+            <summary>
+            收集者的类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.UIPatternCollector.IsCollectByManager">
+            <summary>
+            直接收集（CollectDirectly）时，是否由统一有Manager进行处理； Manager进行处理会直接保存到发送表中；
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserAgreementAndPrivacyPolicyCollector.AdjustContent(System.Object)">
+            <summary>
+            数据包数据调整函数
+            </summary>
+            <param name="content"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserAgreementAndPrivacyPolicyCollector.CollectDirectly(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior})">
+            <summary>
+            直接收集，这个地方处理的是 限制： 
+            1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 
+            2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="behaviors"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserAgreementAndPrivacyPolicyCollector.CollectInBackground(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CollectorConfig})">
+            <summary>
+            后台收集的方法 限制： 1. 单条记录大小不能超过云服务器定义的大小（现在定义为10K） 2. 返回记录的条数不能超过云服务器定义的数量（现在定义为1W条）
+            </summary>
+            <param name="ctx"></param>
+            <param name="configs"></param>
+            <returns>返回给平台，平台统一放在发送表中；</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserAgreementAndPrivacyPolicyCollector.AppendUserBehavior(System.String,System.String,System.Linq.IGrouping{System.Object,Kingdee.BOS.Orm.DataEntity.DynamicObject},System.Collections.Generic.List{Kingdee.BOS.Log.UserBehavior}@)">
+            <summary>
+            构建用户行为的json字符串
+            </summary>
+            <param name="prod_inst_code">产品实例id</param>
+            <param name="regCode">产品序列号</param>
+            <param name="group">收集表的列</param>
+            <param name="userBehaviors">输出json</param>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.UserAgreementAndPrivacyPolicyCollector.InfoCollector">
+            <summary>
+            收集者的类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.Collector.UserAgreementAndPrivacyPolicyCollector.IsCollectByManager">
+            <summary>
+            直接收集（CollectDirectly）时，是否由统一有Manager进行处理； Manager进行处理会直接保存到发送表中；
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.UserListCollector">
+            <summary>
+            用户列表数据收集者
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserListCollector.GetUserInfo(Kingdee.BOS.Context,Kingdee.BOS.JSON.JSONArray)">
+            <summary>
+            生成客户名称和服务地址
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.ProductVer">
+            <summary>
+            K3Cloud的版本号
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.StatCounterInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CounterInfo})">
+            <summary>
+            对获取到的数据进行初步统计
+            </summary>
+            <param name="ctx"></param>
+            <param name="counterInfos"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.SaveUECounterInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CounterInfo})">
+            <summary>
+            保存用户体验的数据；
+            </summary>
+            <param name="ctx"></param>
+            <param name="counterInfos"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.PrepareDataUETable">
+            <summary>
+            准备DataTable
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.DealComData(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{System.String},System.Int32)">
+            <summary>
+            处理标准用户体验的数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="statisticsDynamicObjs"></param>
+            <param name="fidList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.GetJsonArr(System.String,Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            获取Json队列
+            </summary>
+            <param name="curKey"></param>
+            <param name="sourceJsonObj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.HasCurJsonObj(System.String,System.String,Kingdee.BOS.JSON.JSONArray,Kingdee.BOS.JSON.JSONObject@)">
+            <summary>
+            获取Json对象
+            </summary>
+            <param name="curKey"></param>
+            <param name="curValue"></param>
+            <param name="sourceJsonObjs"></param>
+            <param name="curJsonObj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.SaveCounterForSend(Kingdee.BOS.Context)">
+            <summary>
+            把收集来的初步统计结果再进行一次统计，并准备发送(直接有SQL)
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.UserOperationCollector.ClearCounter(Kingdee.BOS.Context)">
+            <summary>
+            清除表内无用的数据；
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.Collector.Utils">
+            <summary>
+            通用
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Collector.Utils.sqlConSumSql">
+            <summary>
+            SQL耗时收集，只发送前一天的数据
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Collector.Utils.userListrole">
+            <summary>
+            ROLE
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Collector.Utils.userListorg">
+            <summary>
+            ORG
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Collector.Utils.userListuser">
+            <summary>
+            User
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Collector.Utils.userListgroup">
+            <summary>
+            GROUP
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Collector.Utils.GetEntryIds(Kingdee.BOS.Context,System.Int32,System.String)">
+            <summary>
+            获取单据体内码集合
+            </summary>
+            <param name="tempTableDataCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogSqlHelper.Persistence(Kingdee.BOS.Context,System.String[])">
+            <summary>
+            把信息存入queue列表中，当满threshold后，自动入库
+            </summary>
+            <param name="_ctx"></param>
+            <param name="strArray"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogSqlHelper.ForcedClear(System.Object,System.Timers.ElapsedEventArgs)">
+            <summary>
+            每隔20分钟 如果不够100条记录，则强制入库一次
+            </summary>
+            <param name="_ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogSqlHelper.ExcuteNoQuery(Kingdee.BOS.Context,System.Collections.Generic.Queue{System.String[]})">
+            <summary>
+            入库
+            </summary>
+            <param name="_ctx"></param>
+            <param name="lst"></param>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.LogSqlHelper.threshold">
+            <summary>
+            配置单次入库的数目(从7.0开始设置为100条，并且定时清理入库)
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.App.LogService.LogSqlHelper.sqlComsumLst">
+            <summary>
+            收集到的数据
+            </summary>
+        </member>
+        <!-- 对于成员“P:Kingdee.BOS.App.LogService.LogSqlHelper.curTime”忽略有格式错误的 XML 注释 -->
+        <member name="T:Kingdee.BOS.App.LogService.LocalDataStatisticsJob">
+            <summary>
+            工作跟踪任务计划
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalDataStatisticsJob.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            定时实行的内容
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="schedule">计划任务属性</param>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.LocalDataStatisticsTasks._tasks">
+            <summary>
+            任务列表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.LocalDataStatisticsTasks.#ctor">
+            <summary>
+            构造列表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.LocalDataStatisticsTasks.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            任务执行
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="schedule">任务计划</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LocalData.OperativeTrackFromLogTask">
+            <summary>
+            工作跟踪任务计划
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.OperativeTrackFromLogTask.StartStatistics(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            从上机操作日志提取工作轨迹数据
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="schedule">计划任务属性</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.OperativeTrackFromLogTask.ClearOperativeTrackYesterday(Kingdee.BOS.Context)">
+            <summary>
+            清理统计表中昨天的功能使用统计数据，以便重新统计
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.OperativeTrackFromLogTask.CollectOperativeTrack(Kingdee.BOS.Context)">
+            <summary>
+            归档每日工作轨迹
+            </summary>
+            <param name="ctx">当前上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.OperativeTrackFromLogTask.ClearOperativeTrackLastMonth(Kingdee.BOS.Context)">
+            <summary>
+            清理上月的功能使用统计数据，以便重新统计
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.OperativeTrackFromLogTask.CollectOperativeTrackMonth(Kingdee.BOS.Context)">
+            <summary>
+            每月工作轨迹统计
+            </summary>
+            <param name="ctx">当前上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.OperativeTrackFromLogTask.UpdateOperativeTrackMonthGrowth(Kingdee.BOS.Context)">
+            <summary>
+            更新每月工作轨迹的环比数值
+            </summary>
+            <param name="ctx">当前上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.OperativeTrackFromLogTask.DeleteOperativeTrack(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            删除指定月数的每日工作轨迹数据
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="monthCounts">指定删除几个月的数据</param>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserLoginStatisticsTask.CYCLEEND">
+            <summary>
+            定义循环计时中每天的最后一秒为05:59:59
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserLoginStatisticsTask.StartStatistics(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            统计动作
+            </summary>
+            <param name="ctx"></param>
+            <param name="schedule"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserLoginStatisticsTask.ClearLastMonthData(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            清理上月月报的数据，一遍重新统计
+            </summary>
+            <param name="ctx"></param>
+            <param name="curMonth"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserLoginStatisticsTask.FillUserLoginMonthReport(Kingdee.BOS.Context,System.DateTime,System.Collections.Generic.Dictionary{System.Int64,System.Int32},System.Collections.Generic.List{Kingdee.BOS.App.LogService.LocalData.UserLoginMonthRep})">
+            <summary>
+            填充用户登陆月报的List
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="curMonth">当前月份</param>
+            <param name="dicTopCounts">用户上Top（登陆最早）榜的次数</param>
+            <param name="repItems">用户登陆月报的List</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserLoginStatisticsTask.InsertUserLoginMonthReport(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.App.LogService.LocalData.UserLoginMonthRep})">
+            <summary>
+            将用户登陆月报数据插入数据库
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="repItems">用户登陆月报的List</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserLoginStatisticsTask.QueryTopCounts(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            查询上一月份所有用户上Top（登陆最早）榜的次数
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="curMonth">当前月份</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserLoginStatisticsTask.DeleteUserLoginStatistics(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            删除指定个月之前的用户登陆统计数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="monthCounts">指定月数</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask">
+            <summary>
+            用户在线情况统计
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.TABLE_OPERATELOG">
+            <summary>
+            上机操作日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.TABLE_OPERATELOGBK">
+            <summary>
+            上机操作日志备份
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.TABLE_OBJECTTYPE">
+            <summary>
+            业务对象
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.TABLE_USERONLINE_DETAIL">
+            <summary>
+            用户登录情况
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.TABLE_USER">
+            <summary>
+            用户
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.TABLE_USERUSEDMODULE">
+            <summary>
+            用户使用模块
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.TABLE_USERONLINE_STATISTICS">
+            <summary>
+            用户在线情况统计（按天）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask._time_start">
+            <summary>
+            处理数据的范围 - 起始时间
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask._time_end">
+            <summary>
+            处理数据的范围 - 截止时间
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.InitExecuteDuration(Kingdee.BOS.Context)">
+            <summary>
+            初始化执行区间 - 处理数据的范围
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.StatisticsUsedModules(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.StatisticsUserOnline(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.QueryUserUsedModules(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.ReadUserUsedModules(System.Data.DataSet)">
+            <summary>
+            
+            </summary>
+            <param name="dataset"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.CombineUserUsedModules(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.BusinessEntity.UserOnline.UserUsedModule})">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="useds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.PrepareUserUsedModulesDataTable">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.BuildUserUsedModulesDataTable(System.Collections.Generic.List{Kingdee.BOS.BusinessEntity.UserOnline.UserUsedModule},System.Data.DataTable)">
+            <summary>
+            
+            </summary>
+            <param name="useds_group"></param>
+            <param name="dt"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.CleanUserUsedModules(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.FillInUserUsedModules(Kingdee.BOS.Context,System.Data.DataTable)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="dt"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.QueryUserOnlineStatistics(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.FixIds4UserOnlineStatistics(Kingdee.BOS.Context,System.Data.DataTable)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="dataset"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.FixMeta4UserOnlineStatistics(Kingdee.BOS.Context,System.Data.DataTable)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="table"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.CleanUserOnlineStatistics(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserOnlineStatisticsTask.FillUserOnlineStatistics(Kingdee.BOS.Context,System.Data.DataTable)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="dataset"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LocalData.UserProcessStatisticsTask">
+            <summary>
+            审批流程参与统计统计
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserProcessStatisticsTask.StartStatistics(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            统计动作
+            </summary>
+            <param name="ctx"></param>
+            <param name="schedule"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserProcessStatisticsTask.GetSqlParameters">
+            <summary>
+            获取通用的sql参数列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserProcessStatisticsTask.ClearUserProcessLastMonth(Kingdee.BOS.Context)">
+            <summary>
+            清理上月的工作流统计数据，以便重新统计
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserProcessStatisticsTask.StatisticsUserProcess(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            统计上个月各用户已完成的所有流程
+            从流程实例表获取数据；
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="paras">sql参数列表</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.UserProcessStatisticsTask.StatisticsUserProcessHis(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            统计上个月各用户已完成的所有流程
+            从流程实例归档表获取数据
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="paras">sql参数列表</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.YearlyReportTask.IsTaskBeenRun(Kingdee.BOS.Context)">
+            <summary>
+            统计任务是否已经运行过了
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.YearlyReportTask.Statistics(Kingdee.BOS.Context)">
+            <summary>
+            统计内容
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.YearlyReportTask.StatisticsLogin(Kingdee.BOS.Context)">
+            <summary>
+            统计用户年度登陆信息
+            </summary>
+            <param name="ctx">Context</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.YearlyReportTask.StatisticsForms(Kingdee.BOS.Context)">
+            <summary>
+            统计业务对象使用情况
+            统计每个人使用保存操作最多的时间区间
+            </summary>
+            <param name="ctx">Context</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.YearlyReportTask.StatisticsMsgCounter(Kingdee.BOS.Context)">
+            <summary>
+            统计用户消息数
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.YearlyReportTask.StatisticsWorkflow(Kingdee.BOS.Context)">
+            <summary>
+            统计工作流上下游最亲密人及与之完成的流程数量
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.YearlyReportTask.StatisticsUnusedObjectType(Kingdee.BOS.Context)">
+            <summary>
+            统计购买未使用的业务对象
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LocalData.YearlyReportTask.StatisticsKeyWord(Kingdee.BOS.Context)">
+            <summary>
+            关联关键词
+            使用审核功能较多的用户使用type='0' 的随机关键词
+            使用最多的单据属于财务领域的用户，使用type='1' 的随机关键词
+            未匹配到关键词的用户，使用Type='2' 的随机关键词
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.Log">
+            <summary>
+             Log class
+            </summary>
+            <summary>
+             Log class
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Log._disposeLockTimeout">
+            <summary>
+            disposeLockTimeout
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Log._disposed">
+            <summary>
+            disposed
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.Log._logWriterLock">
+            <summary>
+            logWriterLock
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.#ctor">
+            <summary>
+            Initializes a new instance of the 
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.WriteLog(Kingdee.BOS.Context,Kingdee.BOS.Core.Log.LogObject)">
+            <summary>
+            WriteLog
+            </summary>
+            <param name="ctx">ctx</param>
+            <param name="logObject">logObject</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.DoWriteLog(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Core.Log.LogObject})">
+            <summary>
+            DoWriteLog
+            </summary>
+            <param name="ctx">ctx</param>
+            <param name="logObjects">logObjects</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.HasOperateLog(Kingdee.BOS.Context,System.String)">
+            <summary>
+            是否存在某种操作日志
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="operateName">操作名称</param>
+            <returns>是否存在</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetListParams(Kingdee.BOS.Context,Kingdee.BOS.Core.Log.LogObject)">
+            <summary>
+            获得日志参数信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logObject">日志参数信息</param>
+            <returns>日志参数信息</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BatchWriteLog(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Core.Log.LogObject})">
+            <summary>
+            写批量日志
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logObjects">日志信息列表</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BatchWriteLogNoCathException(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Core.Log.LogObject})">
+            <summary>
+            写批量日志不捕捉异常
+            </summary>
+            <param name="ctx"></param>
+            <param name="logObjects"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.QueueLogObject(Kingdee.BOS.Context,Kingdee.BOS.Core.Log.LogObject)">
+            <summary>
+            把LogObject放入队列
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logObject">日志信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.FlushLogQueue(Kingdee.BOS.Context,Kingdee.BOS.Core.Log.LogObject)">
+            <summary>
+            执行队列中的日志，写入数据库
+            </summary>
+            <param name="ctx">上下文</param> 
+            <param name="logObject">日志信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupLog(Kingdee.BOS.Context)">
+            <summary>
+            备份日志
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns>备份结果</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BacktoLogDB(Kingdee.BOS.Context,Kingdee.BOS.BusinessEntity.OperateLogRule,Kingdee.BOS.Core.Log.BackupResult)">
+            <summary>
+            备份日志到日志库
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logrule">日志规则</param>
+            <param name="result">备份结果</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackToFile(Kingdee.BOS.Context,Kingdee.BOS.BusinessEntity.OperateLogRule,Kingdee.BOS.Core.Log.BackupResult)">
+            <summary>
+            清理上机操作日志为excel文件
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logrule">日志清理规则</param>
+            <param name="result">清理结果结果</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CheckBackupPathWritable(System.String)">
+            <summary>
+            检查是否有权限写文件到备份地址
+            </summary>
+            <param name="backupPath">日志备份地址</param>
+            <returns>是否有权限</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupLogDataToFile(Kingdee.BOS.Context,System.String,System.Int32)">
+            <summary>
+            备份操作日志到本地文件
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="backupPath">本地备份地址</param>
+            <param name="opreateLogBKLength">备份长度</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupOldBkTableData(Kingdee.BOS.Context,System.String,System.Int32)">
+            <summary>
+            备份备份表数据到本地文件
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="backupPath">本地备份地址</param>
+            <param name="opreateLogBKLength">备份长度</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupLogDataToExcel(Kingdee.BOS.Context,System.String,System.Int32,System.String)">
+            <summary>
+            备份日志到本地文件方法
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="backupPath">本地备份地址</param>
+            <param name="opreateLogBKLength">备份长度</param>
+            <param name="tableName">表名</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackUpLogDataToFileServer(Kingdee.BOS.Context,Kingdee.BOS.BusinessEntity.OperateLogRule)">
+            <summary>
+            备份备份表中数据到文件服务器
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logrule">备份规则</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.UploadAttachment(Kingdee.BOS.Context,System.String,System.Byte[])">
+            <summary>
+            上传至文件服务器的方法
+            </summary>
+            <param name="fileName"></param>
+            <param name="dataBuff"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackUpDBLogDataToFileServer(Kingdee.BOS.Context,Kingdee.BOS.BusinessEntity.OperateLogRule)">
+            <summary>
+            备份日志库文件到文件服务器
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logrule">备份规则</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupLogToBkTable(Kingdee.BOS.Context,System.Double,Kingdee.BOS.Core.Log.BackupResult)">
+            <summary>
+            备份日志到备份表中
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="value">日志临界值</param>
+            <param name="result">备份结果</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetComputerName(Kingdee.BOS.Context)">
+            <summary>
+            获取机器名称
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns>机器名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetComputerIP(System.String)">
+            <summary>
+            获取ip地址
+            </summary>
+            <param name="str">ip信息</param>
+            <returns>ip地址</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetNotNullValue(System.String)">
+            <summary>
+            判断值是否为空
+            </summary>
+            <param name="value">参数值</param>
+            <returns>返回值</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetMaxLengthString(System.String,System.Int32)">
+            <summary>
+            获取最大长度
+            </summary>
+            <param name="value">参数值</param>
+            <param name="iMaxLength">最大长度</param>
+            <returns>返回值</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            后台执行日志归档
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="schedule">归档信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.Excute(Kingdee.BOS.Context,System.Object)">
+            <summary>
+            执行日志保存
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="arg">日志对象</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetDataInfo(System.Object)">
+            <summary>
+            获取数据信息
+            </summary>
+            <param name="arg">参数</param>
+            <returns>返回值</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetOrgName(Kingdee.BOS.Context,System.String,System.Int32)">
+            <summary>
+            获取组织名称
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="orgId">组织id</param>
+            <param name="localeId">多语言id</param>
+            <returns>组织名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetEnvironmenName(Kingdee.BOS.Context,System.String,System.Int32)">
+            <summary>
+            获取操作场景枚举项名称
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="enumItemId">枚举项id</param>
+            <param name="localeId">多语言id</param>
+            <returns>组织名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetEnvironmenNameById(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            通过枚举值获取操作场景枚举项名称
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="enumItemId">枚举项id</param>
+            <returns>操作场景枚举项名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetSubSystemName(Kingdee.BOS.Context,System.String,System.Int32)">
+            <summary>
+            获取子系统名称
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="subSystemId">子系统ID</param>
+            <param name="localeId">多语言id</param>
+            <returns>子系统名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetObjectTypeName(Kingdee.BOS.Context,System.String,System.Int32)">
+            <summary>
+            获取业务对象名称
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="objectTypeId">业务对象Id</param>
+            <param name="localeId">多语言id</param>
+            <returns>业务对象名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetObjTypeId(Kingdee.BOS.Context,Kingdee.BOS.Core.Log.LogObject)">
+            <summary>
+            获得业务对象唯一标识
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logObject">日志信息</param>
+            <returns>业务对象唯一标识</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.ChangeObjTypeId(Kingdee.BOS.Context,System.String)">
+            <summary>
+            修改元数据ID得值，从元数据表中切换成正确的值
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="objectTypeId">元数据ID</param>
+            <returns>数据库中元数据ID</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateLogDataTable">
+            <summary>
+            创建一个日志数据表
+            </summary>
+            <returns>日志数据表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateLogDBDataTable">
+            <summary>
+            创建日志库日志表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateLogDataSubTable">
+            <summary>
+            创建一个日志数据子表
+            </summary>
+            <returns>日志数据子表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateLogDataSubMLTable">
+            <summary>
+            创建一个日志数据子表多语言表
+            </summary>
+            <returns>数据子表多语言表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateLogDataSubBkTable">
+            <summary>
+            创建日志备份子表
+            </summary>
+            <returns>日志备份子表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateOrgTable">
+            <summary>
+            获取组织名称
+            </summary>
+            <returns>组织名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateSubSystemTable">
+            <summary>
+            创建子系统功能表
+            </summary>
+            <returns>子系统功能表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateObjectTypeTable">
+            <summary>
+            创建对象类型表
+            </summary>
+            <returns>对象类型表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.CreateFormenumItemTable">
+            <summary>
+            创建操作场景表
+            </summary>
+            <returns>操作场景表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupLogDataToLogDB(Kingdee.BOS.Context,Kingdee.BOS.Core.Log.BackupResult)">
+            <summary>
+            每月备份日志表中的数据到日志库
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="result">备份结果</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupOldLogDataToLogDB(Kingdee.BOS.Context,Kingdee.BOS.Core.Log.BackupResult)">
+            <summary>
+            每月备份备份表中的数据到日志库
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="result">备份结果</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetInitInfo(Kingdee.BOS.Context)">
+            <summary>
+            是否初始化为一个表查询日志库
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.SetLogDBTable(Kingdee.BOS.Context)">
+            <summary>
+            重新设置日志库表配置信息
+            </summary>
+            <param name="ctx">上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupToLogDB(Kingdee.BOS.Context,Kingdee.BOS.Core.Log.BackupResult,System.String)">
+            <summary>
+            每月备份上机操作日志到日志库中
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="result">备份结果</param>
+            <param name="tableName">日志表名称</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetSubTableName(System.Boolean)">
+            <summary>
+            获取日志表的子表（t_bas_operateLog_s 或 t_bas_operateLogBK_s）
+            </summary>
+            <param name="isBackLogTable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackupLogToLogDBTable(Kingdee.BOS.Context,System.Double,Kingdee.BOS.Core.Log.BackupResult,System.String)">
+            <summary>
+            每天定时备份日志到日志库
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="value">日志临界值</param>
+            <param name="result">备份结果</param>
+            <param name="tableName">操作表名</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.BackUpToLogDB(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            插入到日志库中
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logInfoDOC">查询结果</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.DeleteToLogDB(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            插入报错后删除已经插入的数据
+            </summary>
+            <param name="ctx">日志库上下恩</param>
+            <param name="logInfoDOC">删除的数据</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.SetOrgInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取组织名称
+            </summary>
+            <param name="ctx">上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.SetSubSystemInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取子系统名称
+            </summary>
+            <param name="ctx">上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.SetObjectTypeInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取元数据信息
+            </summary>
+            <param name="ctx">上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.SetFormenumItemInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取操作场景名称
+            </summary>
+            <param name="ctx">上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.AddLogInfoRow(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Data.DataTable@,System.Data.DataRow)">
+            <summary>
+            添加一条日志信息行
+            </summary>
+            <param name="logInfoDOC">上机操作日志信息</param>
+            <param name="logInfodt">日志信息表</param>
+            <param name="dr">一行日志信息</param>
+            <returns>日志信息行</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.AddLogSubRow(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Data.DataTable@,System.Data.DataRow)">
+            <summary>
+            添加上机操作日志子表信息行
+            </summary>
+            <param name="logInfoDOC">上机操作日志信息</param>
+            <param name="logInfodt">子表信息行</param>
+            <param name="dr">一行日志信息</param>
+            <returns>日志信息行</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.AddLogInfoRowForDB(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Data.DataTable@,System.Data.DataRow)">
+            <summary>
+            添加一条日志信息行
+            </summary>
+            <param name="logInfoDOC">上机操作日志信息</param>
+            <param name="logInfodt">日志信息表</param>
+            <param name="dr">一行日志信息</param>
+            <returns>日志信息行</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.AddLogEntityRow(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Data.DataTable@,System.Data.DataRow)">
+            <summary>
+            添加一条日志备份信息行
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logInfoDOC">上机操作日志信息</param>
+            <param name="dtEntity">日志备份信息表</param>
+            <param name="drEntity">一行日志备份信息</param>
+            <returns>日志备份信息行</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.AddLogSubRow(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Data.DataTable@,System.Data.DataRow)">
+            <summary>
+            添加一条日志子表行
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logInfoDOC">上机操作日志信息</param>
+            <param name="dtSub">日志子表</param>
+            <param name="drSub">一行日志子表</param>
+            <returns>日志子表行</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.AddLogSubMLRow(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Data.DataTable@,System.Data.DataRow,System.Data.DataRow,System.Int32)">
+            <summary>
+            添加一条日志多语言子表行
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="logInfoDOC">上机操作日志信息</param>
+            <param name="dtSubML">多语言表</param>
+            <param name="drSub">日志子表行</param>
+            <param name="drSubML">一行日志多语言子表</param>
+            <param name="localeid">多语言id</param>
+            <returns>日志多语言子表行</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetUserName(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            获取用户名称
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">userId</param>
+            <returns>用户名称</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetLogCount(Kingdee.BOS.Context,System.Boolean,System.String,System.String)">
+            <summary>
+            获取查询出的日志个数
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="isLogDB">是否日志库</param>
+            <param name="strWhere">查询条件</param>
+            <param name="strOrderBy">排序</param>
+            <returns>日志个数</returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.Log.GetLoginfo(Kingdee.BOS.Context,System.Boolean,System.String,System.String)">
+            <summary>
+            获取日志信息列表
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="isLogDB">是否日志库</param>
+            <param name="strWhere">查询条件</param>
+            <param name="strOrderBy">排序</param>
+            <returns>日志信息</returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LogPlatform.BaseLogPlatformService`1">
+            <summary>
+            统一日志平台服务基类
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.BaseLogPlatformService`1.Save(Kingdee.BOS.Context,`0)">
+            <summary>
+            保存日志
+            </summary>
+            <param name="log">日志实体</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.BaseLogPlatformService`1.BatchSave(Kingdee.BOS.Context,System.Collections.Generic.List{`0})">
+            <summary>
+            批量保存日志
+            </summary>
+            <param name="logs">日志实体集合</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.BaseLogPlatformService`1.GetInsertSql">
+            <summary>
+            获取日志插入Sql语句
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.BaseLogPlatformService`1.GetData(Kingdee.BOS.Context,System.Collections.Generic.List{`0})">
+            <summary>
+            获取批量日志数据表
+            </summary>
+            <param name="logs">日志实体集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.BaseLogPlatformService`1.GetSqlParams(Kingdee.BOS.Context,`0)">
+            <summary>
+            获取单条日志插入参数集合
+            </summary>
+            <param name="log">日志实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.BaseLogPlatformService`1.Excute(Kingdee.BOS.Context,System.Object)">
+            <summary>
+            将日志信息保存至数据库
+            </summary>
+            <param name="ctx">登录上下文环境</param>
+            <param name="arg">日志信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.BaseLogPlatformService`1.GetDataInfo(System.Object)">
+            <summary>
+            用于消息日志的序列化字符串
+            </summary>
+            <param name="arg">日志信息</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LogPlatform.LogClearService">
+            <summary>
+            日志清理服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.LogClearService.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            执行计划入口函数：清理日志库中的日志数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="schedule"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.LogClearService.ClearLayoutLog(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            业务对象布局日志清理
+            </summary>
+            <param name=""></param>
+            <param name="nowTime"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.LogClearService.ClearPlugInLog(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            清理插件日志
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="nowTime"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.LogClearService.ClearWebAPILog(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            清理WebAPI日志
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="nowTime"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.LogClearService.ClearScheduleLog(Kingdee.BOS.Context,System.DateTime)">
+            <summary>
+            清理执行计划日志
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="nowTime"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LogPlatform.PlugInLogService">
+            <summary>
+            统一日志平台插件日志服务
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LogPlatform.ScheduleLogService">
+            <summary>
+            计划任务日志处理服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.ScheduleLogService.GetDataInfo(System.Object)">
+            <summary>
+            用于消息日志的序列化字符串
+            </summary>
+            <param name="arg"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.ScheduleLogService.CreateDataTable">
+            <summary>
+            创建一个执行计划日志数据表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.ScheduleLogService.GetTaskName(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取任务名称
+            </summary>
+            <param name="ctx"></param>
+            <param name="subSystemId"></param>
+            <param name="localeId"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.LogPlatform.WebApiLogService">
+            <summary>
+            WebApi统一日志服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.WebApiLogService.GetDataInfo(System.Object)">
+            <summary>
+            用于消息日志的序列化字符串
+            </summary>
+            <param name="arg"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.WebApiLogService.CreateDataTable">
+            <summary>
+            创建一个WebApi日志数据表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.WebApiLogService.GetSubSystemName(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取子系统名称
+            </summary>
+            <param name="ctx"></param>
+            <param name="subSystemId"></param>
+            <param name="localeId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.LogPlatform.WebApiLogService.GetObjectTypeName(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取业务对象名称
+            </summary>
+            <param name="ctx"></param>
+            <param name="objectTypeId"></param>
+            <param name="localeId"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.OSSLogs.ErpUserInfoTask">
+            <summary>
+            用户信息 - 客户名称，用户名称，用户角色，分组等
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.OSSLogs.IOSSLogUploadTask">
+            <summary>
+            对象存储日志上传服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.IOSSLogUploadTask.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            执行子任务项
+            </summary>
+            <param name="ctx"></param>
+            <param name="schedule"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.ErpUserInfoTask.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            执行入口
+            </summary>
+            <param name="ctx"></param>
+            <param name="schedule"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.ErpUserInfoTask.PutStatisticData(Kingdee.BOS.Context)">
+            <summary>
+            向日志采集系统投放数据
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.ErpUserInfoTask.GetUserListSqls">
+            <summary>
+            取数SQL，与 GetUserTables 结果一一对应
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.ErpUserInfoTask.GetUserTables">
+            <summary>
+            取数缓存表，与 GetUserListSqls 结果一一对应
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.ErpUserInfoTask.GetUserOrgList(Kingdee.BOS.Context,System.Data.DataSet,System.Data.DataRow)">
+            <summary>
+            获取用户组织关联信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="ds"></param>
+            <param name="dr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.ErpUserInfoTask.ScanErpUserProperty(Kingdee.BOS.Context,System.Data.DataSet,System.Data.DataRow,System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},System.String)">
+            <summary>
+            扫描取数中间表中的数据，填充 ERP 用户属性信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="ds"></param>
+            <param name="dr"></param>
+            <param name="orglst"></param>
+            <param name="grouplst"></param>
+            <param name="rolelst"></param>
+            <param name="orgstr"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.OSSLogs.OSSLogUploadTasks">
+            <summary>
+            对象存储日志上传任务集
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.OSSLogs.OSSLogUploadTasks._tasks">
+            <summary>
+            任务集
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.OSSLogUploadTasks.#ctor">
+            <summary>
+            构造列表
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogs.OSSLogUploadTasks.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            任务执行
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="schedule">任务计划</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.OSSLogs.TableRowCountsTask">
+            <summary>
+            表行数 - 基础资料行数等
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.OSSLogs.UserLoginLogoutTask">
+            <summary>
+            用户登录登出信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.OSSLogUploadJob">
+            <summary>
+            OSS 日志上传任务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.OSSLogUploadJob.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            定时执行
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="schedule">计划任务属性</param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.TimeCostCollector">
+            <summary>
+            计划之后对于性能方面的监控全部放在这里进行处理；（慢慢取代）
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.TimeCostCollector.PrepareDataTCTable">
+            <summary>
+            装备
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.TimeCostCollector.SaveTCInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Log.CounterInfo})">
+            <summary>
+            保存时间成本数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="counterInfos"></param>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.BackgroundUESender">
+            <summary>
+            用户行为数据收集
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.BackgroundUESender.ICConfigCallBack(System.String,Kingdee.BOS.Log.AnalyseLogInfo)">
+            <summary>
+            回调函数
+            </summary>
+            <param name="ret"></param>
+            <param name="loginfo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.BackgroundUESender.GetDataFromDB">
+            <summary>
+            填充待发送数组 _sendInfos
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.BackgroundUESender.RequestMyself">
+            <summary>
+            请求管理中心
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.BackgroundUESender.SetFlags(System.Boolean)">
+            <summary>
+            发送数据状态改为 停止
+            </summary>
+            <param name="isrunning"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.BackgroundUESender.IsSendByBackground(Kingdee.BOS.Context)">
+            <summary>
+            通过用户参数判断当前账套环境的后台数据传输是否正在进行中
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob">
+            <summary>
+            用户在线时长统计，默认每半小时一次
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.TABLE_USERLOGIN_STATISTICS">
+            <summary>
+            用户登录请求统计表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.TABLE_USERS">
+            <summary>
+            用户表
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.TABLE_USERONLINE_DETAIL">
+            <summary>
+            用户在线情况详情
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.SESSION_TIMEOUT">
+            <summary>
+            IIS Session 超时时间（秒）
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob._time_start">
+            <summary>
+            处理数据的范围 - 起始时间
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob._time_end">
+            <summary>
+            处理数据的范围 - 截止时间
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.Run(Kingdee.BOS.Context,Kingdee.BOS.Core.Schedule)">
+            <summary>
+            定时执行的内容
+            </summary>
+            <param name="ctx">当前上下文</param>
+            <param name="schedule">计划任务属性</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.InitExecuteDuration(Kingdee.BOS.Context)">
+            <summary>
+            初始化执行区间 - 处理数据的范围
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.SyncUserOnlineDetails(Kingdee.BOS.Context)">
+            <summary>
+            同步 用户在线情况详情
+            范围： 前一天23时至当前天24时期间的数据
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.DeleteUserSeachInfo(Kingdee.BOS.Context)">
+            <summary>
+            删除用户搜索信息
+            </summary>
+            <param name="ctx">上下文</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.UpdateUserLoginOutTime(Kingdee.BOS.Context)">
+            <summary>
+            更新一些历史上用户退出时间
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.QueryUserLoginTimeLast(Kingdee.BOS.Context)">
+            <summary>
+            所有用户的倒数第二次登录的时间
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.QueryUserOnlineDetails(Kingdee.BOS.Context)">
+            <summary>
+            当前用户登录情况 获取 用户在线情况数据
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.ReadUserLoginTimeLast(System.Data.DataSet)">
+            <summary>
+            从 DataSet 读取用户的倒数第二次登录的时间
+            </summary>
+            <param name="dataset"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.ReadUserOnlineDetails(System.Data.DataSet)">
+            <summary>
+            从 DataSet 读取用户在线情况数据
+            </summary>
+            <param name="dataset"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.FixUserOnlineDetails(System.Collections.Generic.List{Kingdee.BOS.BusinessEntity.UserOnline.UserOnlineDetail})">
+            <summary>
+            矫正用户在线情况数据
+            </summary>
+            <param name="details"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.FixUserOnlineDetailsGroup(System.Collections.Generic.List{Kingdee.BOS.BusinessEntity.UserOnline.UserOnlineDetail},System.Linq.IGrouping{System.Int64,Kingdee.BOS.BusinessEntity.UserOnline.UserOnlineDetail})">
+            <summary>
+            矫正用户在线情况数据 - 按用户组
+            </summary>
+            <param name="details_fixed"></param>
+            <param name="group"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.FixUserOfflineDetail(System.Nullable{System.DateTime}@,System.Nullable{System.DateTime}@,Kingdee.BOS.BusinessEntity.UserOnline.UserOnlineDetail)">
+            <summary>
+            校正用户不在线时长
+            </summary>
+            <param name="lastLoginTime"></param>
+            <param name="lastLogoutTime"></param>
+            <param name="detail"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.FixUserOnlineDetail(System.Collections.Generic.List{Kingdee.BOS.BusinessEntity.UserOnline.UserOnlineDetail})">
+            <summary>
+            设置每次连续登录时长
+            </summary>
+            <param name="ds"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.FixUserOnlineDetail(System.Nullable{System.DateTime},Kingdee.BOS.BusinessEntity.UserOnline.UserOnlineDetail)">
+            <summary>
+            校正用户在线情况数据 - 按单次登录
+            </summary>
+            <param name="nextLoginTime"></param>
+            <param name="detail"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.PrepareUserOnlineDetailDataTable">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.BuildUserOnlineDetailDataTable(System.Collections.Generic.List{Kingdee.BOS.BusinessEntity.UserOnline.UserOnlineDetail},System.Data.DataTable)">
+            <summary>
+            将用户在线情况数据装入 DataTable
+            </summary>
+            <param name="details">用户在线情况</param>
+            <param name="dt">DataTable</param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.CleanUserOnlineDetails(Kingdee.BOS.Context)">
+            <summary>
+            清理当前范围的用户在线情况数据
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.App.LogService.UserOnlineStatisticsJob.FillInUserOnlineDetails(Kingdee.BOS.Context,System.Data.DataTable)">
+            <summary>
+            填入用户在线情况数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="dt">用户在线情况数据</param>
+        </member>
+    </members>
+</doc>

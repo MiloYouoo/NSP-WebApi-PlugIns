@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.VerificationService</name>
+    </assembly>
+    <members>
+        <member name="P:Kingdee.BOS.VerificationService.ByBoughtVeriServiceArgs.Identifier">
+            <summary>
+            以保障组件间相互信任
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.ByBoughtVeriServiceArgs.SubSysNameInProductModel">
+            <summary>
+            当前业务对象在产品模型中的名称，以便于正确提示
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.VerificationService.Services.Args.LoanByUserArgs.#ctor(System.String,System.String,System.String,System.String)">
+            <summary>
+            管理站点预借支许可参数
+            </summary>
+            <param name="packageId"></param>
+            <param name="domainId"></param>
+            <param name="subSysId"></param>
+            <param name="formId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.VerificationService.Services.Args.LoanByUserArgs.#ctor(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            单据的许可校验参数
+            </summary>
+            <param name="packageId">包ID</param>
+            <param name="domainId">领域ID</param>
+            <param name="subSysId">子系统ID</param>
+            <param name="formId">单据ID</param>
+            <param name="rawSubSysId">原始的子系统ID（打开单据传入的子系统ID)</param>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.Services.Args.LoanByUserArgs.PackageId">
+            <summary>
+            所在的产品包
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.Services.Args.LoanByUserArgs.DomainId">
+            <summary>
+            哪个分组，即业务领域
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.Services.Args.LoanByUserArgs.FormId">
+            <summary>
+            哪个窗体引起的租借
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.Services.Args.LoanByUserArgs.SubSysId">
+            <summary>
+            当前窗体所在的子系统标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.Services.Args.LoanByUserArgs.RawSubSysId">
+            <summary>
+            原始的子系统ID（打开单据传入的子系统ID)
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.MobileDevicesAmountVeriServiceArgs.MobileAppInfo">
+            <summary>
+            移动终端信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.MobileDevicesAmountVeriServiceArgs.IsNeedLoan">
+            <summary>
+            是否需要向管理站点预借支
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.Services.UsersAmountForISVVeriServiceArgs.IsNeedLoan">
+            <summary>
+            是否需要向管理站点预借支
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.VerificationService.UsersAmountVeriServiceArgs.IsNeedLoan">
+            <summary>
+            是否需要向管理站点预借支
+            </summary>
+        </member>
+        <!-- 对于成员“M:Kingdee.BOS.VerificationService.CallServiceVerifyProxy.VerifyInternal(Kingdee.BOS.Context,Kingdee.BOS.VerificationService.CallServiceVeriServiceArgs)”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.VerificationService.UsersAmountForISVVeriService.VerifyInternal(Kingdee.BOS.Context,Kingdee.BOS.VerificationService.Services.UsersAmountForISVVeriServiceArgs)">
+            <summary>
+            根据LinkedFormId链验证许可
+            </summary>
+            <param name="ctx"></param>
+            <param name="verifyArgs"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.VerificationService.UsersAmountVeriService.VerifyInternal(Kingdee.BOS.Context,Kingdee.BOS.VerificationService.UsersAmountVeriServiceArgs)">
+            <summary>
+            根据LinkedFormId链验证许可
+            </summary>
+            <param name="ctx"></param>
+            <param name="verifyArgs"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

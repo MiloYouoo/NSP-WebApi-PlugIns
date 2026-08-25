@@ -18,7 +18,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Customer
             return _httpClient.PostWithAccessToken(
                 MesCustomerApiConfig.ImportUrl,
                 body,
-                "MES 客户同步失败");
+                "MES 客户同步失败",
+                includePayloadInError: true);
         }
     }
 }

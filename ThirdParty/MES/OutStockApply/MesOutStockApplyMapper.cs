@@ -98,7 +98,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.OutStockApply
             {
                 BuildCustomField(MesInventoryCustomFieldCodes.SourceDocLineId, entry.EntryId),
                 BuildCustomField(MesInventoryCustomFieldCodes.ToProductTime, entry.ProduceDate),
-                BuildCustomField(MesInventoryCustomFieldCodes.ToValidity, entry.ExpiryDate)
+                BuildCustomField(MesInventoryCustomFieldCodes.ToValidity, entry.ExpiryDate),
+                BuildCustomField(MesInventoryCustomFieldCodes.QualityStatus, entry.StockStatusName)
             };
         }
 

@@ -19,9 +19,55 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
     internal static class MesMaterialSyncStore
     {
         private const int DefaultLocaleId = 2052;
+
+        /// <summary>仅同步该使用组织编码下的物料，避免分配至其他组织后重复推送 MES。</summary>
+        public const string AllowedUseOrgNumber = "100";
+
         public const string MesSyncedField = "F_NSP_MES";
+        /// <summary>是否需要同步MES（勾选才同步）。</summary>
+        public const string NeedSyncToMesField = "F_NSP_iSMES";
         public const string DocumentStatusField = "FDOCUMENTSTATUS";
         public const string AuditedStatus = "C";
+
+        public static bool IsAllowedUseOrgMaterial(Context ctx, string materialId)
+        {
+            if (string.IsNullOrWhiteSpace(materialId))
+            {
+                return false;
+            }
+
+            string sql = string.Format(
+                "SELECT COUNT(1) AS MatchCount " +
+                "FROM T_BD_MATERIAL M " +
+                "INNER JOIN T_ORG_ORGANIZATIONS O ON M.FUSEORGID = O.FORGID " +
+                "WHERE M.FMATERIALID = {0} AND O.FNUMBER = N'{1}'",
+                materialId,
+                AllowedUseOrgNumber);
+
+            DynamicObjectCollection rows = DBUtils.ExecuteDynamicObject(ctx, sql);
+            if (rows == null || rows.Count == 0)
+            {
+                return false;
+            }
+
+            object val = rows[0]["MatchCount"];
+            if (val == null)
+            {
+                return false;
+            }
+
+            if (val is int intVal)
+            {
+                return intVal > 0;
+            }
+
+            if (val is long longVal)
+            {
+                return longVal > 0;
+            }
+
+            return int.TryParse(val.ToString(), out int count) && count > 0;
+        }
 
         public static MesMaterialDbRow LoadMesData(Context ctx, string materialId)
         {
@@ -47,6 +93,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
                 "ISNULL(CONVERT(VARCHAR(10), MS.FEXPUNIT), '') AS MesExpUnit, " +
                 "ISNULL(SK.FNUMBER, '') AS MesDefaultStockNumber, " +
                 "ISNULL(PU.FNUMBER, '') AS MesProduceUnitNumber, " +
+                "ISNULL(PUL.FNAME, '') AS MesProduceUnitName, " +
                 "ISNULL(MP.FINCREASEQTY, 0) AS MesMinPackQty, " +
                 "ISNULL(CONVERT(VARCHAR(50), M.F_nsp_Consignor), '') AS MesConsignorType, " +
                 "ISNULL(CUST.FNUMBER, '') AS MesCustomerNumber, " +
@@ -64,6 +111,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
                 "LEFT JOIN T_BD_STOCK SK ON MS.FSTOCKID = SK.FSTOCKID " +
                 "LEFT JOIN T_BD_MATERIALPRODUCE MPR ON M.FMATERIALID = MPR.FMATERIALID " +
                 "LEFT JOIN T_BD_UNIT PU ON MPR.FPRODUCEUNITID = PU.FUNITID " +
+                "LEFT JOIN T_BD_UNIT_L PUL ON PU.FUNITID = PUL.FUNITID AND PUL.FLOCALEID = {0} " +
                 "LEFT JOIN T_BD_MATERIALPLAN MP ON M.FMATERIALID = MP.FMATERIALID " +
                 "LEFT JOIN T_BD_CUSTOMER CUST ON M.F_Nsp_Customer = CUST.FCUSTID " +
                 "LEFT JOIN T_BD_SUPPLIER SUPP ON M.F_Nsp_Supplier = SUPP.FSUPPLIERID " +
@@ -79,7 +127,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
 
             DynamicObject row = rows[0];
             string materialNumber = ReadString(row, "MesNumber");
-            string attachmentLink = LoadAttachmentLink(ctx, materialNumber);
+            string attachmentLink = LoadAttachmentLink(ctx, materialId, materialNumber);
             LoadMaterialCategoryBatchInfo(
                 ctx,
                 materialNumber,
@@ -105,6 +153,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
                 ExpUnit = ReadString(row, "MesExpUnit"),
                 DefaultStockNumber = ReadString(row, "MesDefaultStockNumber"),
                 ProduceUnitNumber = ReadString(row, "MesProduceUnitNumber"),
+                ProduceUnitName = ReadString(row, "MesProduceUnitName"),
                 MinPackQty = ReadDecimal(row, "MesMinPackQty"),
                 ConsignorType = ReadString(row, "MesConsignorType"),
                 CustomerNumber = ReadString(row, "MesCustomerNumber"),
@@ -115,7 +164,40 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
             };
         }
 
-        private static string LoadAttachmentLink(Context ctx, string materialNumber)
+        /// <summary>
+        /// 优先取物料「图片」页签（FIMAGEFILESERVER），找不到再取附件面板（T_BAS_Attachment）。
+        /// </summary>
+        private static string LoadAttachmentLink(Context ctx, string materialId, string materialNumber)
+        {
+            string relativePath = LoadImageRelativePath(ctx, materialId);
+            if (string.IsNullOrWhiteSpace(relativePath))
+            {
+                relativePath = LoadAttachmentRelativePath(ctx, materialNumber);
+            }
+
+            return BuildAttachmentLink(ctx, relativePath);
+        }
+
+        private static string LoadImageRelativePath(Context ctx, string materialId)
+        {
+            if (string.IsNullOrWhiteSpace(materialId))
+            {
+                return string.Empty;
+            }
+
+            string sql = string.Format(
+                "SELECT TOP 1 ISNULL(b.FRELATIVEPATH, '') AS AttachmentRelativePath " +
+                "FROM T_BD_MATERIAL M " +
+                "LEFT JOIN T_BAS_FileServerFileInfo b " +
+                "ON CONVERT(VARCHAR(50), M.FIMAGEFILESERVER) = CONVERT(VARCHAR(50), b.FFILEID) " +
+                "WHERE M.FMATERIALID = {0} " +
+                "AND ISNULL(b.FRELATIVEPATH, '') <> ''",
+                materialId.Trim());
+
+            return QueryRelativePath(ctx, sql);
+        }
+
+        private static string LoadAttachmentRelativePath(Context ctx, string materialNumber)
         {
             if (string.IsNullOrWhiteSpace(materialNumber))
             {
@@ -131,14 +213,18 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
                 "AND ISNULL(b.FRELATIVEPATH, '') <> ''",
                 safeNumber);
 
+            return QueryRelativePath(ctx, sql);
+        }
+
+        private static string QueryRelativePath(Context ctx, string sql)
+        {
             DynamicObjectCollection rows = DBUtils.ExecuteDynamicObject(ctx, sql);
             if (rows == null || rows.Count == 0)
             {
                 return string.Empty;
             }
 
-            string relativePath = ReadString(rows[0], "AttachmentRelativePath");
-            return BuildAttachmentLink(ctx, relativePath);
+            return ReadString(rows[0], "AttachmentRelativePath");
         }
 
         private static string BuildAttachmentLink(Context ctx, string relativePath)
@@ -165,16 +251,16 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
 
         private static string ResolveFileServerBaseUrl(Context ctx)
         {
-            string shareDataUrl = TryGetShareDataModelWJUrl();
-            if (!string.IsNullOrWhiteSpace(shareDataUrl))
-            {
-                return shareDataUrl.Trim().TrimEnd('/');
-            }
-
             string configUrl = MesApiConfig.FileServerBaseUrl?.Trim();
             if (!string.IsNullOrWhiteSpace(configUrl))
             {
                 return configUrl.TrimEnd('/');
+            }
+
+            string shareDataUrl = TryGetShareDataModelWJUrl();
+            if (!string.IsNullOrWhiteSpace(shareDataUrl))
+            {
+                return shareDataUrl.Trim().TrimEnd('/');
             }
 
             string kingdeeUrl = TryGetFileServerUrlFromContext(ctx);
@@ -384,14 +470,30 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
 
         public static bool IsSynced(Context ctx, string materialId)
         {
+            return IsCheckboxTrue(ctx, materialId, MesSyncedField, "MesSynced");
+        }
+
+        /// <summary>是否勾选「是否需要同步MES」（F_NSP_iSMES）。未勾选则不同步。</summary>
+        public static bool IsNeedSyncToMes(Context ctx, string materialId)
+        {
+            return IsCheckboxTrue(ctx, materialId, NeedSyncToMesField, "NeedSyncToMes");
+        }
+
+        private static bool IsCheckboxTrue(
+            Context ctx,
+            string materialId,
+            string fieldName,
+            string aliasName)
+        {
             if (string.IsNullOrWhiteSpace(materialId))
             {
                 return false;
             }
 
             string sql = string.Format(
-                "SELECT {0} AS MesSynced FROM T_BD_MATERIAL WHERE FMATERIALID = {1}",
-                MesSyncedField,
+                "SELECT {0} AS {1} FROM T_BD_MATERIAL WHERE FMATERIALID = {2}",
+                fieldName,
+                aliasName,
                 materialId);
             DynamicObjectCollection rows = DBUtils.ExecuteDynamicObject(ctx, sql);
             if (rows == null || rows.Count == 0)
@@ -399,7 +501,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material
                 return false;
             }
 
-            object val = rows[0]["MesSynced"] ?? rows[0][MesSyncedField];
+            object val = rows[0][aliasName] ?? rows[0][fieldName];
             if (val == null)
             {
                 return false;

@@ -56,6 +56,13 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory
             KingdeeInventoryDocType docType,
             DynamicObject billEntity)
         {
+            // 与单据同步同一门槛：仓库管理系统非 MES_ERP 时不推批次。
+            MesInventoryDbRow gateRow = MesInventoryBillLoader.LoadForSync(ctx, businessInfo, docType, billEntity);
+            if (!MesWarehouseManagementSystemChecker.ShouldSyncInventoryByWarehouseCode(ctx, gateRow.WarehouseCode))
+            {
+                return;
+            }
+
             DynamicObject fullBill = MesInventoryBillLoader.LoadBillEntity(ctx, businessInfo, docType, billEntity);
             IList<MesInventoryBatchDbRow> batchRows = MesInventoryEntityReader.ReadBatchRows(fullBill, docType);
             if (batchRows == null || batchRows.Count == 0)

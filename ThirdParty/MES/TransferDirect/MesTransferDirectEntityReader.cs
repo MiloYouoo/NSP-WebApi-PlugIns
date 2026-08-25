@@ -89,6 +89,11 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect
                     BatchNo = ReadBatchNo(entry),
                     ProduceDate = ReadInboundProduceDate(entry),
                     ExpiryDate = ReadInboundExpiryDate(entry),
+                    DestStockStatusName = ReadBaseName(
+                        entry,
+                        "DestStockStatusId",
+                        "FDestStockStatusId",
+                        "DESTSTOCKSTATUSID"),
                     Remark = ReadString(entry, "EntryNote", "FEntryNote", "Note", "FNote")
                 });
             }
@@ -198,6 +203,32 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect
                         if (!string.IsNullOrWhiteSpace(number))
                         {
                             return number;
+                        }
+                    }
+                }
+                catch
+                {
+                    // 实体上无此属性时跳过
+                }
+            }
+
+            return string.Empty;
+        }
+
+        /// <summary>读取基础资料中文名称（如调入库存状态 Name）。</summary>
+        private static string ReadBaseName(DynamicObject row, params string[] keys)
+        {
+            foreach (string key in keys)
+            {
+                try
+                {
+                    object val = row[key];
+                    if (val is DynamicObject dyn)
+                    {
+                        string name = ReadString(dyn, "Name", "FName");
+                        if (!string.IsNullOrWhiteSpace(name))
+                        {
+                            return name.Trim();
                         }
                     }
                 }

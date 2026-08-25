@@ -1,0 +1,279 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.MessageCenter.ServiceHelper</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper">
+            <summary>
+            消息中心设置服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.GetSystemSetting(Kingdee.BOS.Context)">
+            <summary>
+            获取系统用户消息设置
+            即Admin消息设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户Id</param>
+            <returns>用户消息设置</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.GetSetting(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            获取用户消息设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户Id</param>
+            <returns>用户消息设置</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.GetSetting(Kingdee.BOS.Context,System.Int64,System.Boolean)">
+            <summary>
+            获取用户消息设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户Id</param>
+            <param name="isCache">是否缓存获取；</param>
+            <returns>用户消息设置</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.SetSetting(Kingdee.BOS.Context,System.Int64,Kingdee.BOS.BusinessEntity.MessageCenter.Setting.MessageSetting)">
+            <summary>
+            设置用户消息设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户Id</param>
+            <param name="messageSetting">消息设置</param>
+            <returns>成功Successful返回true，否则Successful返回false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.GetUserMessageRemindSetting(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            获取用户消息提醒设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户Id</param>
+            <returns>用户提醒消息设置</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.SetUserMessageRemindSetting(Kingdee.BOS.Context,System.Int64,Kingdee.BOS.BusinessEntity.MessageCenter.Setting.UserMessageRemindSetting)">
+            <summary>
+            设置用户消息提醒设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户Id</param>
+            <param name="userMessageRemindSetting">消息提醒设置</param>
+            <returns>成功Successful返回true，否则Successful返回false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.ClearMessageSettingCache(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            清空消息设置缓存
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户Id</param>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.IsEnabledKingdeeYunYing(Kingdee.BOS.Context,System.Boolean)">
+            <summary>
+            是否开启金蝶运营
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="isSetting">是否设置</param>
+            <returns>开启金蝶运营返回true;否则返回false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.IsEnabledOperationAction(Kingdee.BOS.Context)">
+            <summary>
+            是否启用后方操作服务触发
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户Id</param>
+            <returns>启用后方操作服务触发返回true;否则返回false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageCenterSettingServiceHelper.GetInfoCenterSetting(Kingdee.BOS.Context,Kingdee.BOS.BusinessEntity.MessageCenter.MessageCenterInfoCenterType)">
+            <summary>
+            获取信息中心消息设置
+            </summary>
+            <param name="ctx"></param>
+            <param name="infoType">信息中心类型</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.MessageCenter.ServiceHelper.MessageContentServiceHelper">
+            <summary>
+            消息内容服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageContentServiceHelper.GetMessageVariableDisplayInfoCollection(Kingdee.BOS.Context,Kingdee.BOS.Core.MessageCenter.MessageItemEntityInfo)">
+            <summary>
+            获取消息变量显示集合
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageItemEntityInfo">消息信息</param>
+            <returns>消息变量显示集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageContentServiceHelper.GetMessageDataTableCollection(Kingdee.BOS.Context,Kingdee.BOS.Core.MessageCenter.MessageItemEntityInfo)">
+            <summary>
+            获取指定消息表变量展示数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageItemEntityInfo">消息信息</param>
+            <returns>消息表变量展示数据</returns>
+        </member>
+        <member name="T:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper">
+            <summary>
+            消息发送服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper.SendObjectMessage(Kingdee.BOS.Context,Kingdee.BOS.MessageCenter.Model.ObjectMessageSendInfo)">
+            <summary>
+            发送指定单据消息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageSendInfo">消息发送数据</param>
+            <returns>发送成功返回Successful=true;否则Successful=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper.AsyncSendObjectMessage(Kingdee.BOS.Context,Kingdee.BOS.MessageCenter.Model.ObjectMessageSendInfo)">
+            <summary>
+            异步发送指定单据消息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageSendInfo">消息发送数据</param>
+            <returns>异步提交消息发送成功返回Successful=true;否则Successful=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper.SendBatchObjectMessage(Kingdee.BOS.Context,Kingdee.BOS.MessageCenter.Model.BatchObjectMessageSendInfo)">
+            <summary>
+            发送批量单据消息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageSendInfo">消息发送数据</param>
+            <returns>发送成功返回Successful=true;否则Successful=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper.AsyncSendBatchObjectMessage(Kingdee.BOS.Context,Kingdee.BOS.MessageCenter.Model.BatchObjectMessageSendInfo)">
+            <summary>
+            异步发送批量单据消息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageSendInfo">消息发送数据</param>
+            <returns>异步提交消息发送成功返回Successful=true;否则Successful=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper.SendSimpleTextMessage(Kingdee.BOS.Context,Kingdee.BOS.MessageCenter.Model.SimpleTextMessageSendInfo)">
+            <summary>
+            发送通用文本消息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageSendInfo">消息发送数据</param>
+            <returns>发送成功返回Successful=true;否则Successful=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper.AsyncSendSimpleTextMessage(Kingdee.BOS.Context,Kingdee.BOS.MessageCenter.Model.SimpleTextMessageSendInfo)">
+            <summary>
+            异步通用文本消息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageSendInfo">消息发送数据</param>
+            <returns>异步提交消息发送成功返回Successful=true;否则Successful=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper.SendTestMessage(Kingdee.BOS.Context,Kingdee.BOS.MessageCenter.Model.TestMessageSendInfo)">
+            <summary>
+            发送测试消息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageSendInfo">消息发送数据</param>
+            <returns>发送成功返回Successful=true;否则Successful=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSendServiceHelper.AsyncSendTestMessage(Kingdee.BOS.Context,Kingdee.BOS.MessageCenter.Model.TestMessageSendInfo)">
+            <summary>
+            异步发送测试消息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageSendInfo">消息发送数据</param>
+            <returns>异步提交消息发送成功返回Successful=true;否则Successful=false</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.GetAllMsgSrcSetting(Kingdee.BOS.Context,System.Boolean)">
+            <summary>
+            获取所有有效消息来源——消息设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="isDefault">是否默认设置</param>
+            <returns>消息来源</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.GetAllMsgSrcRemind(Kingdee.BOS.Context,System.Boolean)">
+            <summary>
+            获取所有有效消息来源——消息提醒
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="isDefault">是否默认设置</param>
+            <returns>消息来源</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.GetMsgSrcSetting(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取消息来源设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="fid">消息设置内码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.GetMsgSrcRemind(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取用户消息来源提醒
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="fid">消息设置内码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.SetMsgSrcSetting(Kingdee.BOS.Context,System.String,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            设置用户消息来源
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="fId">消息设置参数内码ID</param>
+            <param name="dycolMsgSrcSetSet">消息来源设置集合</param>
+            <param name="dycolMsgSrcRemind">消息来源提醒集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.GetUserReceiveSetting(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            获取用户消息接收设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户ID</param>
+            <returns>消息接收设置集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.GetUserRemindSetting(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            获取用户提醒设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户ID</param>
+            <returns>提醒设置集合</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.ClearUserReceiveSettingCache(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            清除指定用户消息接收设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户ID</param>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageSourceServiceHelper.ClearUserRemindSettingCache(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            清除指定用户消息提醒设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="userId">用户ID</param>
+        </member>
+        <member name="T:Kingdee.BOS.MessageCenter.ServiceHelper.MessageViewSetServiceHelper">
+            <summary>
+            消息查看设置服务Helper
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageViewSetServiceHelper.GetMessageViewSet(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            根据消息Id获取消息查看设置
+            </summary>
+            <param name="ctx">ctx</param>
+            <param name="messageId">消息Id</param>
+            <returns>消息查看设置</returns>
+        </member>
+        <member name="M:Kingdee.BOS.MessageCenter.ServiceHelper.MessageViewSetServiceHelper.GetHistoryMessageViewSet(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            根据历史消息Id获取消息查看设置
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="messageId">历史消息ID</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,58 @@
+﻿序号,分类,单据名称,表单Id,物理表,配置类型,标识/字段名,类型建议,标题建议,是否必做,触发时机/说明,服务插件完整类名,完成勾选,备注
+1,基础资料,物料,BD_MATERIAL,T_BD_MATERIAL,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.Material.ServicePlugIn.BdMaterialSync2MesOperationPlugIn,,
+2,基础资料,物料,BD_MATERIAL,T_BD_MATERIAL,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步按钮；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.Material.ServicePlugIn.BdMaterialSync2MesOperationPlugIn,,
+3,基础资料,物料,BD_MATERIAL,T_BD_MATERIAL,插件注册,BdMaterialSync2MesOperationPlugIn,操作服务插件,物料同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Material.ServicePlugIn.BdMaterialSync2MesOperationPlugIn,,
+4,基础资料,物料,BD_MATERIAL,T_BD_MATERIAL,字段确认,F_nsp_Consignor,下拉/辅助资料,货主类型,确认,物料同步映射依赖，正式环境已有可跳过,,,若测试已有则对照正式是否一致
+5,基础资料,物料,BD_MATERIAL,T_BD_MATERIAL,字段确认,F_Nsp_Customer,基础资料引用,货主客户,确认,货主类型为客户时使用,,,若测试已有则对照正式是否一致
+6,基础资料,物料,BD_MATERIAL,T_BD_MATERIAL,字段确认,F_Nsp_Supplier,基础资料引用,货主供应商,确认,货主类型为供应商时使用,,,若测试已有则对照正式是否一致
+7,基础资料,物料分组,BD_MATERIALGROUP,T_BD_MATERIALGROUP,插件注册,BdMaterialGroupSync2MesOperationPlugIn,操作服务插件,物料分组同步MES,是,仅挂 Save；不可加自定义字段,NSP.Robin.WebApi.ThirdParty.MES.MaterialCategory.ServicePlugIn.BdMaterialGroupSync2MesOperationPlugIn,,平台封装对象，无 F_NSP_MES、无按钮
+8,基础资料,计量单位,BD_UNIT,T_BD_UNIT,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.Unit.ServicePlugIn.BdUnitSync2MesOperationPlugIn,,
+9,基础资料,计量单位,BD_UNIT,T_BD_UNIT,操作,F_NSP_2Mes,空操作,同步MES,是,仅手动同步，无 Audit 自动同步,NSP.Robin.WebApi.ThirdParty.MES.Unit.ServicePlugIn.BdUnitSync2MesOperationPlugIn,,
+10,基础资料,计量单位,BD_UNIT,T_BD_UNIT,插件注册,BdUnitSync2MesOperationPlugIn,操作服务插件,计量单位同步MES,是,挂在 F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Unit.ServicePlugIn.BdUnitSync2MesOperationPlugIn,,
+11,基础资料,供应商,BD_Supplier,T_BD_SUPPLIER,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.Supplier.ServicePlugIn.BdSupplierSync2MesOperationPlugIn,,
+12,基础资料,供应商,BD_Supplier,T_BD_SUPPLIER,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.Supplier.ServicePlugIn.BdSupplierSync2MesOperationPlugIn,,
+13,基础资料,供应商,BD_Supplier,T_BD_SUPPLIER,插件注册,BdSupplierSync2MesOperationPlugIn,操作服务插件,供应商同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Supplier.ServicePlugIn.BdSupplierSync2MesOperationPlugIn,,
+14,基础资料,客户,BD_Customer,T_BD_CUSTOMER,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.Customer.ServicePlugIn.BdCustomerSync2MesOperationPlugIn,,
+15,基础资料,客户,BD_Customer,T_BD_CUSTOMER,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.Customer.ServicePlugIn.BdCustomerSync2MesOperationPlugIn,,
+16,基础资料,客户,BD_Customer,T_BD_CUSTOMER,插件注册,BdCustomerSync2MesOperationPlugIn,操作服务插件,客户同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Customer.ServicePlugIn.BdCustomerSync2MesOperationPlugIn,,
+17,基础资料,部门,BD_Department,T_BD_DEPARTMENT,字段,F_NSP_MES,复选框,是否同步MES,是,未勾选走创建；已勾选走修改,NSP.Robin.WebApi.ThirdParty.MES.Department.ServicePlugIn.BdDepartmentSync2MesOperationPlugIn,,
+18,基础资料,部门,BD_Department,T_BD_DEPARTMENT,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.Department.ServicePlugIn.BdDepartmentSync2MesOperationPlugIn,,
+19,基础资料,部门,BD_Department,T_BD_DEPARTMENT,插件注册,BdDepartmentSync2MesOperationPlugIn,操作服务插件,部门同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Department.ServicePlugIn.BdDepartmentSync2MesOperationPlugIn,,
+20,基础资料,仓库,BD_STOCK,T_BD_STOCK,字段,F_NSP_MES,复选框,是否同步MES,是,仅普通仓/车间仓同步成功后勾选,NSP.Robin.WebApi.ThirdParty.MES.Warehouse.ServicePlugIn.BdStockSync2MesOperationPlugIn,,
+21,基础资料,仓库,BD_STOCK,T_BD_STOCK,字段,F_NSP_System,下拉/辅助资料,管理系统,是,枚举值：ERP、MES_ERP、MES,NSP.Robin.WebApi.ThirdParty.MES.Warehouse.ServicePlugIn.BdStockSync2MesOperationPlugIn,,库存单据同步前置条件，务必配置
+22,基础资料,仓库,BD_STOCK,T_BD_STOCK,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.Warehouse.ServicePlugIn.BdStockSync2MesOperationPlugIn,,
+23,基础资料,仓库,BD_STOCK,T_BD_STOCK,插件注册,BdStockSync2MesOperationPlugIn,操作服务插件,仓库同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Warehouse.ServicePlugIn.BdStockSync2MesOperationPlugIn,,
+24,基础资料,研发项目,BAS_PreBaseDataOne,T_BAS_PREBDONE,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.Project.ServicePlugIn.BasPreBaseDataOneSync2MesOperationPlugIn,,
+25,基础资料,研发项目,BAS_PreBaseDataOne,T_BAS_PREBDONE,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.Project.ServicePlugIn.BasPreBaseDataOneSync2MesOperationPlugIn,,
+26,基础资料,研发项目,BAS_PreBaseDataOne,T_BAS_PREBDONE,插件注册,BasPreBaseDataOneSync2MesOperationPlugIn,操作服务插件,研发项目同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Project.ServicePlugIn.BasPreBaseDataOneSync2MesOperationPlugIn,,
+27,生产,物料清单,ENG_BOM,T_ENG_BOM,字段,F_NSP_MES,复选框,是否同步MES,是,仅标记 BOM 本体同步状态,NSP.Robin.WebApi.ThirdParty.MES.Bom.ServicePlugIn.EngBomSync2MesOperationPlugIn,,替代方案不同步该标记
+28,生产,物料清单,ENG_BOM,T_ENG_BOM,字段,F_NSP_SFXH,复选框,是否循环BOM,是,同步到 MES circularbom 类字段,NSP.Robin.WebApi.ThirdParty.MES.Bom.ServicePlugIn.EngBomSync2MesOperationPlugIn,,
+29,生产,物料清单,ENG_BOM,T_ENG_BOM,字段,F_DSSCDD,复选框,是否电商BOM,是,同步到 MES commercebom 类字段,NSP.Robin.WebApi.ThirdParty.MES.Bom.ServicePlugIn.EngBomSync2MesOperationPlugIn,,若正式已有可跳过新建
+30,生产,物料清单,ENG_BOM,T_ENG_BOM,操作,F_NSP_2Mes,空操作,同步MES,是,同步 BOM 本体；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.Bom.ServicePlugIn.EngBomSync2MesOperationPlugIn,,
+31,生产,物料清单,ENG_BOM,T_ENG_BOM,操作,F_NSP_3Mes,空操作,同步替代方案,是,仅同步替代方案，不打 F_NSP_MES,NSP.Robin.WebApi.ThirdParty.MES.AlternativePlan.ServicePlugIn.EngBomAlternativePlanSync2MesOperationPlugIn,,
+32,生产,物料清单,ENG_BOM,T_ENG_BOM,插件注册,EngBomSync2MesOperationPlugIn,操作服务插件,物料清单同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Bom.ServicePlugIn.EngBomSync2MesOperationPlugIn,,
+33,生产,物料清单,ENG_BOM,T_ENG_BOM,插件注册,EngBomAlternativePlanSync2MesOperationPlugIn,操作服务插件,替代方案同步MES,是,挂在 F_NSP_3Mes,NSP.Robin.WebApi.ThirdParty.MES.AlternativePlan.ServicePlugIn.EngBomAlternativePlanSync2MesOperationPlugIn,,
+34,生产,计划订单,PLN_PLANORDER,T_PLN_PLANORDER,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.WorkOrder.ServicePlugIn.PlnPlanOrderSync2MesOperationPlugIn,,同步目标为 MES 生产工单
+35,生产,计划订单,PLN_PLANORDER,T_PLN_PLANORDER,字段,F_DSSCDD,复选框,是否电商BOM,是,计划订单同步映射依赖,NSP.Robin.WebApi.ThirdParty.MES.WorkOrder.ServicePlugIn.PlnPlanOrderSync2MesOperationPlugIn,,若正式已有可跳过新建
+36,生产,计划订单,PLN_PLANORDER,T_PLN_PLANORDER,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.WorkOrder.ServicePlugIn.PlnPlanOrderSync2MesOperationPlugIn,,
+37,生产,计划订单,PLN_PLANORDER,T_PLN_PLANORDER,插件注册,PlnPlanOrderSync2MesOperationPlugIn,操作服务插件,计划订单同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.WorkOrder.ServicePlugIn.PlnPlanOrderSync2MesOperationPlugIn,,
+38,库存,其他出库单,STK_MisDelivery,,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.Inventory.ServicePlugIn.StkMisDeliverySync2MesOperationPlugIn,,仓库须为 MES_ERP
+39,库存,其他出库单,STK_MisDelivery,,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；Save 同步批次；Submit 自动同步,NSP.Robin.WebApi.ThirdParty.MES.Inventory.ServicePlugIn.StkMisDeliverySync2MesOperationPlugIn,,
+40,库存,其他出库单,STK_MisDelivery,,插件注册,StkMisDeliverySync2MesOperationPlugIn,操作服务插件,其他出库单同步MES,是,挂在 Save、Submit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Inventory.ServicePlugIn.StkMisDeliverySync2MesOperationPlugIn,,
+41,库存,其他入库单,STK_MISCELLANEOUS,,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.Inventory.ServicePlugIn.StkMiscellaneousSync2MesOperationPlugIn,,仓库须为 MES_ERP
+42,库存,其他入库单,STK_MISCELLANEOUS,,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；Save 同步批次；Submit 自动同步,NSP.Robin.WebApi.ThirdParty.MES.Inventory.ServicePlugIn.StkMiscellaneousSync2MesOperationPlugIn,,
+43,库存,其他入库单,STK_MISCELLANEOUS,,插件注册,StkMiscellaneousSync2MesOperationPlugIn,操作服务插件,其他入库单同步MES,是,挂在 Save、Submit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Inventory.ServicePlugIn.StkMiscellaneousSync2MesOperationPlugIn,,
+44,库存,出库申请单,STK_OutStockApply,,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.OutStockApply.ServicePlugIn.StkOutStockApplySync2MesOperationPlugIn,,
+45,库存,出库申请单,STK_OutStockApply,,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；Save 同步批次；Audit 自动同步,NSP.Robin.WebApi.ThirdParty.MES.OutStockApply.ServicePlugIn.StkOutStockApplySync2MesOperationPlugIn,,注意是 Audit 不是 Submit
+46,库存,出库申请单,STK_OutStockApply,,插件注册,StkOutStockApplySync2MesOperationPlugIn,操作服务插件,出库申请单同步MES,是,挂在 Save、Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.OutStockApply.ServicePlugIn.StkOutStockApplySync2MesOperationPlugIn,,
+47,库存,直接调拨单,STK_TransferDirect,,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.TransferDirect.ServicePlugIn.StkTransferDirectSync2MesOperationPlugIn,,调出ERP+调入MES_ERP才同步
+48,库存,直接调拨单,STK_TransferDirect,,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；Save 同步批次；Submit 自动同步,NSP.Robin.WebApi.ThirdParty.MES.TransferDirect.ServicePlugIn.StkTransferDirectSync2MesOperationPlugIn,,
+49,库存,直接调拨单,STK_TransferDirect,,插件注册,StkTransferDirectSync2MesOperationPlugIn,操作服务插件,直接调拨单同步MES,是,挂在 Save、Submit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.TransferDirect.ServicePlugIn.StkTransferDirectSync2MesOperationPlugIn,,
+50,自定义资料,领料用途,k33d9d41b1d094ff79b652727fa93cde1,QDQP_t_Cust100005,字段,F_NSP_MES,复选框,是否同步MES,是,同步成功后程序自动勾选,NSP.Robin.WebApi.ThirdParty.MES.Purpose.ServicePlugIn.Cust100005Sync2MesOperationPlugIn,,表单标识以正式环境实际为准
+51,自定义资料,领料用途,k33d9d41b1d094ff79b652727fa93cde1,QDQP_t_Cust100005,操作,F_NSP_2Mes,空操作,同步MES,是,手动同步；插件同时挂接 Audit,NSP.Robin.WebApi.ThirdParty.MES.Purpose.ServicePlugIn.Cust100005Sync2MesOperationPlugIn,,
+52,自定义资料,领料用途,k33d9d41b1d094ff79b652727fa93cde1,QDQP_t_Cust100005,插件注册,Cust100005Sync2MesOperationPlugIn,操作服务插件,领料用途同步MES,是,挂在 Audit、F_NSP_2Mes,NSP.Robin.WebApi.ThirdParty.MES.Purpose.ServicePlugIn.Cust100005Sync2MesOperationPlugIn,,
+53,执行计划,计量单位每日同步,BD_UNIT,T_BD_UNIT,执行计划,MesUnitDailySyncSchedule,执行计划插件,计量单位每日同步MES,是,同步今日有修改的已审核单位,NSP.Robin.WebApi.ThirdParty.MES.Unit.SchedulePlugIn.MesUnitDailySyncSchedule,,建议每日凌晨执行
+54,执行计划,员工用户每日同步,BD_Empinfo,T_HR_EMPINFO,执行计划,MesUserDailySyncSchedule,执行计划插件,员工用户每日同步MES,是,同步今日有修改的已审核员工；无需加字段/按钮,NSP.Robin.WebApi.ThirdParty.MES.User.SchedulePlugIn.MesUserDailySyncSchedule,,建议每日凌晨执行
+55,部署,Release DLL,—,—,部署,NSP.Robin.WebApi.dll,程序集,正式环境插件DLL,是,Release 编译输出：项目\bin\Release\NSP.Robin.WebApi.dll,,,必须用 Release，不要用 Debug
+56,数据配置,仓库管理系统赋值,BD_STOCK,T_BD_STOCK,数据维护,F_NSP_System,枚举赋值,ERP / MES_ERP / MES,是,MES仓=MES_ERP；纯ERP仓=ERP,,,库存同步前置，漏配会静默跳过
+57,数据确认,物料类别批次对照表,—,NSP_LWCPPLPCDZB,数据确认,NSP_LWCPPLPCDZB,自定义表,物料类别批次编码对照,确认,物料同步批次编码映射依赖,,,正式若无此表需按测试环境补齐

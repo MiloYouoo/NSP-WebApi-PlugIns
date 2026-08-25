@@ -1,0 +1,834 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.K3.FIN.IV.App.Report</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService">
+            <author>rongzheng_hou</author>
+            <createDate>2016-09-13</createDate>
+            <summary>
+            销项发票明细表服务插件
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.isIncludeUnAudit">
+            <summary>
+            是否包括未审核单据
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.isByBill">
+            <summary>
+            是否按单据显示
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetReportTitles(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            设置报表主界面中的过滤字段的说明
+            </summary>
+            <param name="filter">过滤参数对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            返回报表列头
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetSummaryColumnInfo(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            返回报表汇总列
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            根据过滤条件及平台提供的临时表名，向临时表填充经过处理的报表数据
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.CreateDetailTableSql">
+            <summary>
+            创建明细临时表SQL
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.CreateSumTableSql">
+            <summary>
+            创建汇总临时表SQL
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetCGInvoiceData(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            根据过滤条件，从销售普通发票、销售增值税发票中获取数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetEXPInvoiceData(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            根据过滤条件，从销项费用增值税发票、销项费用普通发票中获取数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetWhereSql(Kingdee.BOS.Core.Report.IRptParams,System.String,System.Boolean)">
+            <summary>
+            获取Sql的过滤条件
+            </summary>
+            <param name="filter"></param>
+            <param name="IsInvoice"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetSumTempTableData(System.String,System.String)">
+            <summary>
+            获取汇总临时表数据
+            </summary>
+            <param name="detailTempTableName"></param>
+            <param name="sumTempTableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetReportData_Dtl(System.String,System.String,System.String)">
+            <summary>
+            将临时表中的数据插入到平台提供的临时表
+            </summary>
+            <param name="tableName">平台提供的临时表</param>
+            <param name="tmpAnalysisTblName">自定义的临时表</param>
+            <param name="sortString">排序字符串</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.JXIVDetailReportService.GetReportData_Sum(System.String,System.String,System.String)">
+            <summary>
+            将临时表中的数据插入到平台提供的临时表
+            </summary>
+            <param name="tableName">平台提供的临时表</param>
+            <param name="tmpAnalysisTblName">自定义的临时表</param>
+            <param name="sortString">排序字符串</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService">
+            <author>rongzheng_hou</author>
+            <createDate>创建日期 2016-03-25</createDate>
+            <alteration>变更记录</alteration>
+            <summary>
+            采购发票账龄分析表服务器插件
+            </summary>
+            <remarks>
+            位置：财务会计-发票管理-采购发票账龄分析表
+            </remarks>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.IsIncludeUnAudit">
+            <summary>
+            是否包括未审核单据
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.Date">
+            <summary>
+            报表查询日期
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.settleOrgIds">
+            <summary>
+            结算组织
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.contactFromTo">
+            <summary>
+            过滤往来单位
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.agingGroupDic">
+            <summary>
+            账龄分组
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.ksqlSeq">
+            <summary>
+            保存初始值
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.Initialize">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetReportTitles(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            设置报表主界面中的过滤字段的说明
+            </summary>
+            <param name="filter">过滤参数对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            返回报表列头，允许含子列头
+            </summary>
+            <param name="filter">过滤参数对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.LoadBillColumn(Kingdee.BOS.Core.List.ListHeader,System.Boolean)">
+            <summary>
+            加载对应单据的相关列
+            </summary>
+            <param name="header"></param>
+            <param name="isShowBillColumn"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.LoadBalanceColumn(Kingdee.BOS.Core.List.ListHeader,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{Kingdee.BOS.Core.CommonFilter.ColumnField})">
+            <summary>
+            加载对应币种的各区间余额列
+            </summary>
+            <param name="header"></param>
+            <param name="agingGroups"></param>
+            <param name="columnFields"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetSummaryColumnInfo(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            设置汇总信息
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            根据过滤条件及平台提供的临时表名，向临时表填充经过处理的报表数据
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.InitAgingGroupDic(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            初始化需要显示的账龄分组列
+            拼装报表时，需要根据账龄分组的设置，获取账龄分组列的数据
+            </summary>
+            <param name="filterObj"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.SetAmountDigit">
+            <summary>
+            设置金额字段的小数精度
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.CreatePayTempTable(System.String)">
+            <summary>
+            创建应付付款表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.InsertPayTempTable(System.String,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            插入应付付款表
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.CreateBillingTempTable(System.String)">
+            <summary>
+            创建应付开票表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.InsertBillingTempTable(System.String)">
+            <summary>
+            插入应付开票表
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.CreateBillingRecordTempTable(System.String)">
+            <summary>
+            创建开票记录表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.InsertBillingRecordTempTable(System.String)">
+            <summary>
+            插入开票记录表
+            </summary>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.CreatePayRecordTempTable(System.String)">
+            <summary>
+            创建付款记录表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.InsertPayRecordTempTable(System.String)">
+            <summary>
+            插入付款记录表
+            </summary>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.CreateSumTempTable(System.String)">
+            <summary>
+            创建汇总表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.InsertSumTempTable(System.String,System.String)">
+            <summary>
+            插入汇总表
+            </summary>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.CreateAllocationTempTable(System.String)">
+            <summary>
+            创建分配临时表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.InsertAllocationTempTable(System.String,System.String,System.String)">
+            <summary>
+            插入分配表数据
+            </summary>
+            <param name="sumTableName">汇总表</param>
+            <param name="RecTableName">收款表</param>
+            <param name="AllocationTableName">分配表</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.CreateDataTempTable(System.String)">
+            <summary>
+            创建数据临时表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.CreateAgingTempTable(System.String)">
+            <summary>
+            创建账龄临时表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetInvoiceData(Kingdee.BOS.Core.Report.IRptParams,System.String,System.String)">
+            <summary>
+            根据过滤条件，从应收单中获取所需的数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetExpInvoiceData(Kingdee.BOS.Core.Report.IRptParams,System.String,System.String)">
+            <summary>
+            根据过滤条件，从应收单中获取所需的数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetPayData(Kingdee.BOS.Core.Report.IRptParams,System.String,System.String)">
+            <summary>
+            根据过滤条件，从付款单中获取所需的数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetRefundData(Kingdee.BOS.Core.Report.IRptParams,System.String,System.String)">
+            <summary>
+            根据过滤条件，从付款退款单中获取所需的数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetWhereSql(Kingdee.BOS.Core.Report.IRptParams,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            获取Sql的过滤条件
+            </summary>
+            <param name="filter"></param>
+            <param name="IsInvoice"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetSettleOrgIds(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取结算组织
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetContactFromTo(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取往来单位
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetFilterTempTableData(System.String,System.String,System.String)">
+            <summary>
+            根据过滤条件，获取过滤临时表数据
+            </summary>
+            <param name="tmpTableName"></param>
+            <param name="tmpFilterTblName"></param>
+            <param name="filterString"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetAgingTempTableData(System.String,System.String,Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            获取账龄临时表数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="tmpAnalysisTblName">源表名</param>
+            <param name="filter">过滤对象</param>
+            <param name="sortBy">sortBy</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetAgingTempTableDataByBill(System.String,System.String,System.String,System.String)">
+            <summary>
+            取得一定到期天数的余额sql---按单显示
+            取得指定区间内的余额表：如 0 ~ 30 天;31 ~ 60 天
+            然后再将其与单据主数据关联，接接成行数据，即得到界面所有数据格式
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="tmpAnalysisTblName">源表名</param>
+            <param name="calcDateString">计算日字段：如业务日期还是到期日</param>
+            <param name="calcDateStd">计算标准日期</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetAgingTempTableDataByGroup(System.String,System.String,System.String,System.String,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            取得一定到期天数的余额sql---汇总显示
+            取得指定区间内的余额表：如 0 ~ 30 天;31 ~ 60 天
+            然后再将其与指定分组主数据关联，接接成行数据，即得到界面所有数据格式
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="tmpAnalysisTblName">源表名</param>
+            <param name="calcDateString">计算日字段：如业务日期还是到期日</param>
+            <param name="calcDateStd">计算标准日期</param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.GetReportData(System.String,System.String,System.String)">
+            <summary>
+            将临时表中的数据插入到平台提供的临时表
+            </summary>
+            <param name="tableName">平台提供的临时表</param>
+            <param name="tmpAnalysisTblName">自定义的临时表</param>
+            <param name="sortString">排序字符串</param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.Report.PurchaseAgingAnalysisService.allocationInfo">
+            <summary>
+            分配数据集合
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService">
+            <author>rongzheng_hou</author>
+            <createDate>创建日期 2016-03-25</createDate>
+            <alteration>变更记录</alteration>
+            <summary>
+            销售发票账龄分析表服务器插件
+            </summary>
+            <remarks>
+            位置：财务会计-发票管理-销售发票账龄分析表
+            </remarks>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.IsIncludeUnAudit">
+            <summary>
+            是否包括未审核单据
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.Date">
+            <summary>
+            报表查询日期
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.settleOrgIds">
+            <summary>
+            结算组织
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.contactFromTo">
+            <summary>
+            过滤往来单位
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.agingGroupDic">
+            <summary>
+            账龄分组
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.ksqlSeq">
+            <summary>
+            保存初始值
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.Initialize">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetReportTitles(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            设置报表主界面中的过滤字段的说明
+            </summary>
+            <param name="filter">过滤参数对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            返回报表列头，允许含子列头
+            </summary>
+            <param name="filter">过滤参数对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.LoadBillColumn(Kingdee.BOS.Core.List.ListHeader,System.Boolean)">
+            <summary>
+            加载对应单据的相关列
+            </summary>
+            <param name="header"></param>
+            <param name="isShowBillColumn"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.LoadBalanceColumn(Kingdee.BOS.Core.List.ListHeader,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{Kingdee.BOS.Core.CommonFilter.ColumnField})">
+            <summary>
+            加载对应币种的各区间余额列
+            </summary>
+            <param name="header"></param>
+            <param name="agingGroups"></param>
+            <param name="columnFields"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetSummaryColumnInfo(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            设置汇总信息
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            根据过滤条件及平台提供的临时表名，向临时表填充经过处理的报表数据
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.InitAgingGroupDic(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            初始化需要显示的账龄分组列
+            拼装报表时，需要根据账龄分组的设置，获取账龄分组列的数据
+            </summary>
+            <param name="filterObj"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.SetAmountDigit">
+            <summary>
+            设置金额字段的小数精度
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.CreateRecTempTable(System.String)">
+            <summary>
+            创建应收收款表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.InsertRecTempTable(System.String,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            插入应收收款表
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.CreateBillingTempTable(System.String)">
+            <summary>
+            创建应收开票表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.InsertBillingTempTable(System.String)">
+            <summary>
+            插入应收开票表
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.CreateBillingRecordTempTable(System.String)">
+            <summary>
+            创建开票记录表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.InsertBillingRecordTempTable(System.String)">
+            <summary>
+            插入开票记录表
+            </summary>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.CreateRecRecordTempTable(System.String)">
+            <summary>
+            创建收款记录表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.InsertRecRecordTempTable(System.String)">
+            <summary>
+            插入收款记录表
+            </summary>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.CreateSumTempTable(System.String)">
+            <summary>
+            创建汇总表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.InsertSumTempTable(System.String,System.String)">
+            <summary>
+            插入汇总表
+            </summary>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.CreateAllocationTempTable(System.String)">
+            <summary>
+            创建分配表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.InsertAllocationTempTable(System.String,System.String,System.String)">
+            <summary>
+            插入分配表数据
+            </summary>
+            <param name="sumTableName">汇总表</param>
+            <param name="RecTableName">收款表</param>
+            <param name="AllocationTableName">分配表</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.CreateDataTempTable(System.String)">
+            <summary>
+            创建数据临时表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.CreateAgingTempTable(System.String)">
+            <summary>
+            创建账龄临时表
+            </summary>
+            <param name="tempTableName">临时表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetInvoiceData(Kingdee.BOS.Core.Report.IRptParams,System.String,System.String)">
+            <summary>
+            根据过滤条件，从应收单中获取所需的数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetExpInvoiceData(Kingdee.BOS.Core.Report.IRptParams,System.String,System.String)">
+            <summary>
+            根据过滤条件，从费用发票中获取所需的数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetReceiveData(Kingdee.BOS.Core.Report.IRptParams,System.String,System.String)">
+            <summary>
+            根据过滤条件，从收款单中获取所需的数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetRefundData(Kingdee.BOS.Core.Report.IRptParams,System.String,System.String)">
+            <summary>
+            根据过滤条件，从收款退款单中获取所需的数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetWhereSql(Kingdee.BOS.Core.Report.IRptParams,System.String,System.Boolean,System.Boolean)">
+            <summary>
+            获取Sql的过滤条件
+            </summary>
+            <param name="filter"></param>
+            <param name="IsInvoice"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetFilterTempTableData(System.String,System.String,System.String)">
+            <summary>
+            根据过滤条件，获取过滤临时表数据
+            </summary>
+            <param name="tmpTableName"></param>
+            <param name="tmpFilterTblName"></param>
+            <param name="filterString"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetAgingTempTableData(System.String,System.String,Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            获取账龄临时表数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="tmpAnalysisTblName">源表名</param>
+            <param name="filter">过滤对象</param>
+            <param name="sortBy">sortBy</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetAgingTempTableDataByBill(System.String,System.String,System.String,System.String)">
+            <summary>
+            取得一定到期天数的余额sql---按单显示
+            取得指定区间内的余额表：如 0 ~ 30 天;31 ~ 60 天
+            然后再将其与单据主数据关联，接接成行数据，即得到界面所有数据格式
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="tmpAnalysisTblName">源表名</param>
+            <param name="calcDateString">计算日字段：如业务日期还是到期日</param>
+            <param name="calcDateStd">计算标准日期</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetAgingTempTableDataByGroup(System.String,System.String,System.String,System.String,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            取得一定到期天数的余额sql---汇总显示
+            取得指定区间内的余额表：如 0 ~ 30 天;31 ~ 60 天
+            然后再将其与指定分组主数据关联，接接成行数据，即得到界面所有数据格式
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="tmpAnalysisTblName">源表名</param>
+            <param name="calcDateString">计算日字段：如业务日期还是到期日</param>
+            <param name="calcDateStd">计算标准日期</param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetReportData(System.String,System.String,System.String)">
+            <summary>
+            将临时表中的数据插入到平台提供的临时表
+            </summary>
+            <param name="tableName">平台提供的临时表</param>
+            <param name="tmpAnalysisTblName">自定义的临时表</param>
+            <param name="sortString">排序字符串</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetSettleOrgIds(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取结算组织
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.GetContactFromTo(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取往来单位
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.Report.SalesAgingAnalysisService.allocationInfo">
+            <summary>
+            分配数据集合
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService">
+            <author>rongzheng_hou</author>
+            <createDate>2016-09-13</createDate>
+            <summary>
+            销项发票明细表服务插件
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.isIncludeUnAudit">
+            <summary>
+            是否包括未审核单据
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.isByBill">
+            <summary>
+            是否按单据显示
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetReportTitles(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            设置报表主界面中的过滤字段的说明
+            </summary>
+            <param name="filter">过滤参数对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetReportHeaders(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            返回报表列头
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetSummaryColumnInfo(Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            返回报表汇总列
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.BuilderReportSqlAndTempTable(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            根据过滤条件及平台提供的临时表名，向临时表填充经过处理的报表数据
+            </summary>
+            <param name="filter"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.CreateDetailTableSql">
+            <summary>
+            创建明细临时表SQL
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.CreateSumTableSql">
+            <summary>
+            创建汇总临时表SQL
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetCGInvoiceData(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            根据过滤条件，从销售普通发票、销售增值税发票中获取数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetEXPInvoiceData(Kingdee.BOS.Core.Report.IRptParams,System.String)">
+            <summary>
+            根据过滤条件，从销项费用增值税发票、销项费用普通发票中获取数据
+            </summary>
+            <param name="tmpTableName">表名</param>
+            <param name="filter">过滤对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetWhereSql(Kingdee.BOS.Core.Report.IRptParams,System.String,System.Boolean)">
+            <summary>
+            获取Sql的过滤条件
+            </summary>
+            <param name="filter"></param>
+            <param name="IsInvoice"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetSumTempTableData(System.String,System.String)">
+            <summary>
+            获取汇总临时表数据
+            </summary>
+            <param name="detailTempTableName"></param>
+            <param name="sumTempTableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetReportData_Dtl(System.String,System.String,System.String)">
+            <summary>
+            将临时表中的数据插入到平台提供的临时表
+            </summary>
+            <param name="tableName">平台提供的临时表</param>
+            <param name="tmpAnalysisTblName">自定义的临时表</param>
+            <param name="sortString">排序字符串</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.Report.XXIVDetailReportService.GetReportData_Sum(System.String,System.String,System.String)">
+            <summary>
+            将临时表中的数据插入到平台提供的临时表
+            </summary>
+            <param name="tableName">平台提供的临时表</param>
+            <param name="tmpAnalysisTblName">自定义的临时表</param>
+            <param name="sortString">排序字符串</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

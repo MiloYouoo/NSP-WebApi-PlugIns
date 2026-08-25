@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.FileConvert.Core</name>
+    </assembly>
+    <members>
+        <member name="F:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper._dctStandOutput">
+            <summary>
+            线程安全的记录标准输出流的字典。
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper._dctStandError">
+            <summary>
+            线程安全的记录错误输出流的字典。
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.GetSwfToolByStuffix(Kingdee.BOS.FileServer.Core.Object.Enum.DocumentType)">
+            <summary>
+            获得文件服务端的SWF转换工具物理路径。
+            </summary>
+            <param name="documentType">文件类型。</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.GetSwfToolByStuffixForWebSite(Kingdee.BOS.FileServer.Core.Object.Enum.DocumentType)">
+            <summary>
+            获得WebSite端的SWF转换工具物理路径。
+            </summary>
+            <param name="documentType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.NeedConvertToPDF(Kingdee.BOS.FileServer.Core.Object.Enum.DocumentType)">
+            <summary>
+            传入文档类型，返回是否需要转换为预览文档。
+            </summary>
+            <param name="documentType">文档类型。</param>
+            <returns>返回是否需要转换为预览文档。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.NeedConvertToNail(Kingdee.BOS.FileServer.Core.Object.Enum.DocumentType)">
+            <summary>
+            传入文档类型，返回是否需要生成缩略图。
+            </summary>
+            <param name="documentType">文档类型。</param>
+            <returns>返回是否需要生成缩略图。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.GetDocumentType(System.String)">
+            <summary>
+            传入文件后缀，返回文件类型。
+            </summary>
+            <param name="suffix">文件后缀。</param>
+            <returns>返回文件类型。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.GetDocumentConverter(Kingdee.BOS.FileServer.Core.Object.Enum.DocumentType)">
+            <summary>
+            传入文档类型，返回与之对应的PDF转换器。
+            </summary>
+            <param name="documentType">文档类型。</param>
+            <returns>返回与之对应的PDF转换器。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.GetDocumentConverterForTxt(Kingdee.BOS.FileServer.Core.Object.Enum.DocumentType)">
+            <summary>
+            传入文档类型，返回与之对应的PDF转换器。txt格式使用自己的转换器，而不是word文档的。
+            </summary>
+            <param name="documentType">文档类型。</param>
+            <returns>返回与之对应的PDF转换器。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.PDF2Swf(System.String,System.String,System.String,System.String)">
+            <summary>
+            PDF转swf,借助工具swftools
+            图片转swf
+            </summary>
+            <param name="appPath"></param>
+            <param name="Source"></param>
+            <param name="Des"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.GetStandErrorMsgHandler(System.Object,System.Diagnostics.DataReceivedEventArgs)">
+            <summary>
+            异步读取标准出错信息填充进安全字典内，供转换失败时作为展示给用户及日志记录的信息。
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.GetStandOutputMsgHandler(System.Object,System.Diagnostics.DataReceivedEventArgs)">
+            <summary>
+            异步读取标准输出信息填充进安全字典内，供转换失败时作为展示给用户及日志记录的信息。
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.ResizePic(Kingdee.BOS.FileServer.Core.KDFile,System.String)">
+            <summary>
+            传入文件信息，压缩图片。
+            </summary>
+            <param name="file">文件信息。</param>
+            <param name="dispath">目标缩略图路径。</param>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.ResizePic(Kingdee.BOS.FileServer.Core.KDFile,System.String,System.String)">
+            <summary>
+            传入文件信息及缩略图大小，压缩图片。
+            </summary>
+            <param name="file">文件信息。</param>
+            <param name="dispath">目标缩略图路径。</param>
+            <param name="nailsize">缩略图大小。</param>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.CheckDCOMConfig(Kingdee.BOS.FileServer.Core.Object.Enum.DocumentType)">
+            <summary>
+            传入文档类型，对指定类型DCOM组件进行实例化测试是否可用。
+            </summary>
+            <param name="docType"></param>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.DocumentConvertHelper.TryConvertByJob(System.Int32,System.String,System.String,System.String@)">
+            <summary>
+            尝试通过Job服务进行预览文件转换，返回转换是否成功。
+            </summary>
+            <param name="convertType">转换类型，Flash预览方式为0，PDF预览方式为1。</param>
+            <param name="sourceFilePath">源文件路径。</param>
+            <param name="targetFilePath">目标文件路径。</param>
+            <param name="msg">转换失败信息。</param>
+            <returns>返回转换是否成功。</returns>
+        </member>
+        <member name="T:Kingdee.BOS.FileConvert.Core.IPDFConverter">
+            <summary>
+            PDF转换器接口。
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.IPDFConverter.Convert(System.String,System.String)">
+            <summary>
+            传入源Office文档路径，生成PDF文档至传如的目标PDF文档路径下，返回是否转换成功。
+            </summary>
+            <param name="sourceFile">源Office文档路径。</param>
+            <param name="targetFile">目标PDF文档路径。</param>
+            <returns>返回是否转换成功。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.IPDFConverter.TryConvert(System.String,System.String,System.String@)">
+            <summary>
+            传入源Office文档路径，生成PDF文档至传如的目标PDF文档路径下，返回是否转换成功。
+            当转换失败时，携带回错误提示信息。
+            </summary>
+            <param name="sourceFile">源Office文档路径。</param>
+            <param name="targetFile">目标PDF文档路径。</param>
+            <param name="msg">当转换失败时，携带回错误提示信息。</param>
+            <returns>返回是否转换成功。</returns>
+        </member>
+        <member name="M:Kingdee.BOS.FileConvert.Core.IPDFConverter.Dispose">
+            <summary>
+            资源释放。
+            </summary>
+        </member>
+    </members>
+</doc>

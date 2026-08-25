@@ -1,0 +1,5113 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.Install.Core</name>
+    </assembly>
+    <members>
+        <member name="P:Kingdee.BOS.Install.Core.CommonHttpRequest.Tcode">
+            <summary>
+            Identity + TimeStamp + Data 拼接后的哈希值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CommonHttpRequest.SignData">
+            <summary>
+            对Tcode进行签名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CommonHttpResponse.Code">
+            <summary>
+            返回消息 默认 0成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CommonHttpResponse.Data">
+            <summary>
+            返回值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CommonHttpResponse.Msg">
+            <summary>
+            返回消息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpHandlerBase.Process(System.Net.HttpListenerContext)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.DeployHostHander.InternalResponse(System.Net.HttpListenerContext,Kingdee.BOS.Install.Core.CommonHttpResponse)">
+            <summary>
+            根据CommonHttpResponse对象应答
+            </summary>
+            <param name="ctx"></param>
+            <param name="cr"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.CommonHostHander.InternalResponse(System.Net.HttpListenerContext,Kingdee.BOS.Install.Core.CommonHttpResponse)">
+            <summary>
+            根据CommonHttpResponse对象应答
+            </summary>
+            <param name="ctx"></param>
+            <param name="cr"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpService.WaitForRequest">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpService.AcceptRequest(System.Net.HttpListenerContext)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpService.GetHandler``1">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpService.AcceptRequestCallback(System.IAsyncResult)">
+            <summary>
+            
+            </summary>
+            <param name="ar"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.HttpClientHelper">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.DecryptByCer(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="cerNumber"></param>
+            <param name="context"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.InvokeMethod(System.String,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            
+            </summary>
+            <param name="methodUrl"></param>
+            <param name="txtParams"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.SetRequestContent(System.IO.Stream,System.Collections.Generic.Dictionary{System.String,System.String},System.String)">
+            <summary>
+            
+            </summary>
+            <param name="reqStream"></param>
+            <param name="txtParams"></param>
+            <param name="boundary"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.CheckOnLine">
+            <summary>
+            Check On Line
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.CheckReportOnLine">
+            <summary>
+            Check On Line
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.CheckOnLine(System.String,System.Int32,System.String)">
+            <summary>
+            高效检测网络是否可连
+            </summary>
+            <param name="hostName"></param>
+            <param name="port"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.DoGet(System.String,Kingdee.BOS.Install.Core.HttpClientHelper.ParaDictionary)">
+            <summary>
+            Get方法
+            </summary>
+            <param name="url"></param>
+            <param name="txtParams"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.GetResponseAsString(System.Net.HttpWebResponse,System.Text.Encoding)">
+            <summary>
+            获取服务端返回字符串的值
+            </summary>
+            <param name="rsp"></param>
+            <param name="encoding"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.PostJson(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="url"></param>
+            <param name="json"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.GetInstallReportURL(System.String,System.String)">
+            <summary>
+            获取安装报告地址
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.GetInstallLogUploadURL(System.String)">
+            <summary>
+            根据安装ID获取安装报告地址
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.PreInstall(Kingdee.BOS.Install.Core.PreInstallArg)">
+            <summary>
+            
+            </summary>
+            <param name="topView"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.GetInstallReportByQuery(Kingdee.BOS.Install.Core.InstallLogQuery)">
+            <summary>
+            从CDP中获取报告
+            </summary>
+            <param name="key"></param>
+            <param name="installID"></param>
+            <param name="groupType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.UploadFullDCInfo(Kingdee.BOS.DataCenterInfo.UploadFullDCInfo)">
+            <summary>
+            上传完整的帐套信息
+            </summary>
+            <param name="fullDCInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.GetSignControlInfo(System.String)">
+            <summary>
+            获取服务器配置的签名控制参数信息
+            </summary>
+            <param name="macAddress"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.HttpClientHelper.BeginInstallOnLine(Kingdee.BOS.Install.Core.PkgTopview)">
+            <summary>
+            在线 创建安装任务
+            </summary>
+            <param name="batchNum"></param>
+            <param name="tv"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.HttpClientHelper.IK3CloudServiceUrl">
+            <summary>
+            
+            </summary>
+            <summary>
+            IK3Cloud Site Url
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.HttpClientHelper.ParaDictionary">
+            <summary>
+            参数字典
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.IInstallLog">
+            <summary>
+            安装日志接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IInstallLog.BeginLog">
+            <summary>
+             开始监听日志消息队列
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IInstallLog.ReportInstall(Kingdee.BOS.Install.Core.InstallLog)">
+            <summary>
+             接收安装日志消息队列
+            </summary>
+            <param name="log"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IInstallLog.EndLog">
+            <summary>
+            结束监听日志消息队列
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.IKDInstaller">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IKDInstaller.PreInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            安装前
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IKDInstaller.Install(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            安装时
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IKDInstaller.PostInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            卸载前
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IKDInstaller.PreUnInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            卸载前
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IKDInstaller.UnInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            卸载时
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IKDInstaller.PostUnInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            卸载后
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.IKDInstaller.Name">
+            <summary>
+            插件名称
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.AbstractKDInstaller">
+            <summary>
+            安装时插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.PreInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            安装
+            </summary>
+            <param name="s"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.OnPreInstall(System.Object,Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            安装前
+            </summary>
+            <param name="s"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.OnInstall(System.Object,Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            安装时
+            </summary>
+            <param name="s"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.OnPostInstall(System.Object,Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            安装后
+            </summary>
+            <param name="s"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.OnPreUnInstall(System.Object,Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            卸载前
+            </summary>
+            <param name="s"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.OnUnInstall(System.Object,Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            卸载时
+            </summary>
+            <param name="s"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.OnPostUnInstall(System.Object,Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            卸载后
+            </summary>
+            <param name="s"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.Install(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.PostInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.PreUnInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.UnInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractKDInstaller.PostUnInstall(Kingdee.BOS.Install.Core.AbstractKDInstaller)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractKDInstaller.Context">
+            <summary>
+            上下文件环境
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractKDInstaller.Name">
+            <summary>
+            插件名称
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallLogAdapter">
+            <summary>
+            安装日志适配器, 提供队列实现
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogAdapter.#ctor(System.String)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="mcUrl"></param>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallLogAdapter.logInstance">
+            <summary>
+            单例对象
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallLogAdapter.syncLock">
+            <summary>
+             创建单例对象时的锁控制
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallLogAdapter.logQueue">
+            <summary>
+            日志队列
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogAdapter.Log(Kingdee.BOS.Install.Core.ReportInstallerArg)">
+            <summary>
+            具体的本地日志实现方法
+            </summary>
+            <param name="arg"></param>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallLogAdapter.queueOutLock">
+            <summary>
+            出队时的锁控制
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallLogAdapter.queueRollLock">
+            <summary>
+            轮询队列时的锁控制
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallLogAdapter.logQueueEnable">
+            <summary>
+            是否处理日志队列
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogAdapter.ReportInstall(Kingdee.BOS.Install.Core.InstallLog)">
+            <summary>
+            有安装日志需求, 写入队列
+            </summary>
+            <param name="log"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogAdapter.BeginLog">
+            <summary>
+             开始记日志
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogAdapter.Do">
+            <summary>
+            开始监听日志队列, 有队列出队则进行操作
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogAdapter.EndLog">
+            <summary>
+            结束日志记录
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogAdapter.Dispose">
+            <summary>
+            释放方法
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogAdapter.Close">
+            <summary>
+            关闭队列
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogAdapter.LogLevel">
+            <summary>
+             日志等级
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogAdapter.LogPkgLength">
+            <summary>
+            日志包长度
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogAdapter.MCUrl">
+            <summary>
+            管理中心的地址
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogAdapter.IsFinishQueue">
+            <summary>
+            队列是否已经处理完
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallContext">
+            <summary>
+            安装/卸载上下文,主要提供给不同插件间交换信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallContext.WriteLogLine(Kingdee.BOS.Install.Core.MessageItem)">
+            <summary>
+            
+            </summary>
+            <param name="message"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallContext.WriteLogLine(System.String)">
+            <summary>
+            写日志
+            </summary>
+            <param name="message"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallContext.InternalWriteLogLine(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="message"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallContext.LogFile">
+            <summary>
+            日志文件
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallContext.Cancelled">
+            <summary>
+            赖个安装流程是否取消
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallEventArg">
+            <summary>
+            安装事件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallEventArg.#ctor(Kingdee.BOS.Context)">
+            <summary>
+            构造
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallEventArg.Cancelled">
+            <summary>
+            取消后继操作吗？
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallEventArg.Context">
+            <summary>
+            BOS运行时上下文(供账淘访问)
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallEventArg.Messages">
+            <summary>
+            删除列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallEventArg.InstallContext">
+            <summary>
+            安装上下文
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.DeployServiceLogHelper">
+            <summary>
+             助手类, 供Kingdee.BOS.DeployService模块调用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.DeployServiceLogHelper.LogMessage(Kingdee.BOS.Install.Core.InstallLog,System.String)">
+            <summary>
+            记录日志信息到文件, 采用同步机制
+            </summary>
+            <param name="log">日志</param>
+            <param name="dirPath">待写入日志的目录</param>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.MGSLogHelper">
+            <summary>
+            助手类, 供Kingdee.BOS.Management.ManagementService.Core模块调用
+            包含MCProxy和BizProxy
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MGSLogHelper.InternalReportInstall(Kingdee.BOS.Install.Core.InstallLogArg,System.String)">
+            <summary>
+            报告安装日志
+            </summary>
+            <param name="deployerProxy"></param>
+            <param name="ctx"></param>
+            <param name="arg"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MGSLogHelper.ReportInstall(Kingdee.BOS.Install.Core.InstallLogArg,System.String)">
+            <summary>
+            自定义Invoker
+            </summary>
+            <param name="log"></param>
+            <param name="mcUrl"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MGSLogHelper.ReportInstall(Kingdee.BOS.Install.Core.InstallLogArg,System.String,System.Boolean)">
+            <summary>
+             报告安装日志扩展1
+            </summary>
+            <param name="installArg"></param>
+            <param name="installID"></param>
+            <param name="msg"></param>
+            <param name="type"></param>
+            <param name="level"></param>
+            <param name="groupName"></param>
+            <param name="webSiteName"></param>
+            <param name="isMCProxy"></param>
+            <param name="deployerProxy"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.MCStubLogHelper">
+            <summary>
+            助手类, 供Kingdee.BOS.MC.ServiceFacade.ServicesStub模块调用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MCStubLogHelper.ReportInstall(Kingdee.BOS.Install.Core.InstallLog)">
+            <summary>
+            报告安装进度扩展,不需要传入Context
+            </summary>
+            <param name="deployerProxy"></param>
+            <param name="arg"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallLogUtil">
+            <summary>
+             安装日志工具类, 主要用于灵活读取配置文件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogUtil.GetLogType(Kingdee.BOS.Install.Core.MsgType)">
+            <summary>
+             获取日志类型
+            </summary>
+            <param name="msgType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogUtil.GetReportInstallerArg(System.String,System.String,System.String,System.String)">
+            <summary>
+            主要对长度超过255的msg进行切分处理
+            </summary>
+            <param name="InstallID"></param>
+            <param name="msg"></param>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.InstallLogUtil.GetReportInstallerArg(Kingdee.BOS.Install.Core.InstallLog)">
+            <summary>
+            主要对长度超过255的msg进行切分处理
+            </summary>
+            <param name="InstallID"></param>
+            <param name="msg"></param>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.LogLevel">
+            <summary>
+            安装日志等级
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.LogPkgLength">
+            <summary>
+            日志包组装条数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.IsUseQueue">
+            <summary>
+             是否开启队列
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.IsCalcRunTime">
+            <summary>
+             是否开启计时
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.IsShowPkgInfo">
+            <summary>
+             是否显示封包信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.IsReflectLog">
+            <summary>
+             是否开启反射写日志
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.IsWebAPILog">
+            <summary>
+             是否开启WebAPI日志
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.ProcessLogDelay">
+            <summary>
+            处理日志队列的时间间隔, 单位为ms
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.QueueRollTimeOut">
+            <summary>
+             队列轮询超时时间,  时间为min
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.RetryCount">
+            <summary>
+            安装日志记录失败时的尝试次数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogUtil.RetryInterval">
+            <summary>
+            安装日志记录失败时的尝试间隔, 单位为s
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.MCLogHelper">
+            <summary>
+            管理中心日志助手
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.MCLogHelper.globalDCIdCache">
+            <summary>
+            全局数据中心ID缓存
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.MCLogHelper.isReflectorLog">
+            <summary>
+            是否使用反射记录日志
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MCLogHelper.CreateInstance(System.String)">
+            <summary>
+            单例创建方法
+            </summary>
+            <param name="mcUrl"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MCLogHelper.BeforeLog(Kingdee.BOS.Install.Core.ReportInstallerArg)">
+            <summary>
+            写日志之前触发的事件
+            </summary>
+            <param name="arg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MCLogHelper.GetGlobalDCId(System.String)">
+            <summary>
+            获取全局数据中心ID
+            </summary>
+            <param name="dcId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MCLogHelper.Log(Kingdee.BOS.Install.Core.ReportInstallerArg)">
+            <summary>
+            具体写日志的方法, 采用反射
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.K3ManagerLogHelper">
+            <summary>
+             K3Manager日志助手
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.K3ManagerLogHelper.globalDCIdCache">
+            <summary>
+            全局数据中心ID缓存
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.K3ManagerLogHelper.failCount">
+            <summary>
+             失败次数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.K3ManagerLogHelper.unfinishQueueEnable">
+            <summary>
+            未完成队列启动条件
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.K3ManagerLogHelper.unfinishQueueRollLock">
+            <summary>
+            轮询未完成队列时的锁控制
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.K3ManagerLogHelper.unfinishBeginTime">
+            <summary>
+             第一个未完成的开始时间
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3ManagerLogHelper.CreateInstance(System.String)">
+            <summary>
+            单例
+            </summary>
+            <param name="mcUrl"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3ManagerLogHelper.Log(Kingdee.BOS.Install.Core.ReportInstallerArg)">
+            <summary>
+            具体写日志的方法, 采用WebAPI
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3ManagerLogHelper.BeforeLog(Kingdee.BOS.Install.Core.ReportInstallerArg)">
+            <summary>
+            写日志之前触发的事件
+            </summary>
+            <param name="arg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3ManagerLogHelper.GetGlobalDCId(System.String,System.String)">
+            <summary>
+            获取全局数据中心ID
+            </summary>
+            <param name="mcUrl"></param>
+            <param name="dcId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3ManagerLogHelper.BeginUnFinishTask">
+            <summary>
+             开始记日志
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3ManagerLogHelper.DoUnFinishTask">
+            <summary>
+             继续执行未完成的任务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3ManagerLogHelper.Dispose">
+            <summary>
+            释放方法
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IProxyObject.Invoke(System.String,System.String,System.Reflection.BindingFlags,System.Object[])">
+            <summary>
+            
+            </summary>
+            <param name="fullClassName"></param>
+            <param name="methodName"></param>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.MessageItem">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MessageItem.ToString">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.AppPoolIdentityType">
+            <summary>
+            应用程序池的预定义用户类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallerArgBase.Invoker">
+            <summary>
+            调用者
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallerArgBase.InstallID">
+            <summary>
+            安装ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallerArgBase.OccurTime">
+            <summary>
+            发生时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallerArgBase.MachineName">
+            <summary>
+            机器名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallerArgBase.Milestone">
+            <summary>
+            里程碑
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CompleteInstallArg.Succussfully">
+            <summary>
+            是否成功
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.DeployItem">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.DeployItem.GetDisplayVDName">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.DeployItem.GetDisplayPort">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.DeployItem.GetDisplayProtocol">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployItem.PhysicalPath">
+            <summary>
+            物理数径
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployItem.DisplayName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.HostInfo.Name">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.TaskID">
+            <summary>
+            任务ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.TaskName">
+            <summary>
+            任务名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.PKGUrl">
+            <summary>
+            安装路径
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.PKGPath">
+            <summary>
+            本地安装路径
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.PatchID">
+            <summary>
+            安装包ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.ResourceID">
+            <summary>
+            安装包资源ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.BatchNum">
+            <summary>
+            安装日志 Num
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.AdminUser">
+            <summary>
+            管理员账号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.AdminPsw">
+            <summary>
+            管理员密码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.ForeRestartIIS">
+            <summary>
+            强制重启IIS
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.NotRunMCPkg">
+            <summary>
+            不启动MC包
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.ImportSamePkg">
+            <summary>
+            导入相同版本包
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.RunSamePkg">
+            <summary>
+            执行相同版本包
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.CrossUpgrade">
+            <summary>
+            跨版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.IsDynmicInit">
+            <summary>
+            动态更新
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.AllUpdate">
+            <summary>
+            全局更新，包括所有站点，所有数据中心
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.AllSitesUpdate">
+            <summary>
+            全站点更新
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.AllCenterUpdate">
+            <summary>
+            全数据中心更新
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.CrossInstallItem">
+            <summary>
+            业务中心 / 业务站点安装异常是否接着运行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.Sites">
+            <summary>
+            更新站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.DataCenters">
+            <summary>
+            更新站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployInstallArg.RequairPackageStates">
+            <summary>
+            自定义加载时，获取当前的组件列表
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallLog">
+            <summary>
+            安装日志
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.InstallID">
+            <summary>
+            安装ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.OccurTime">
+            <summary>
+            发生时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.Invoker">
+            <summary>
+            调用模块
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.PostTime">
+            <summary>
+            推送时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.LogType">
+            <summary>
+            日志类型: INFO OR ERROR
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.Level">
+            <summary>
+            日志等级
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.Title">
+            <summary>
+            标题, 泛指消息发生的模块
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.Message">
+            <summary>
+            日志消息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.MachineName">
+            <summary>
+            机器名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.DeployItem">
+            <summary>
+            部署单元
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.DCItem">
+            <summary>
+            数据中心名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.DCId">
+            <summary>
+            数据中心标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.GlobalDCId">
+            <summary>
+            全局数据中心标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.Milestone">
+            <summary>
+            里程碑
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.SourceNo">
+            <summary>
+            当前信息编号，用于标示每一条信息的 实际用途
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.SourceStartType">
+            <summary>
+            标记每条是 开始或者结束
+            0开始 1 结束，这个功能会导致信息膨胀一倍，最好用于关键节点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.IsPost">
+            <summary>
+            是否已经发送到云端
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.PostError">
+            <summary>
+            发送错误信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.IsBeginInstall">
+            <summary>
+            是否是开始安装信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLog.IsCompleteInstall">
+            <summary>
+            是否是完成安装信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.TaskID">
+            <summary>
+            安装任务ID，与CDP进行关联
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.IsStart">
+            <summary>
+            是否正式启动安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.IsComplete">
+            <summary>
+            安装是否完成
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.IsSuccess">
+            <summary>
+            安装是否成功[如果有致命异常，则为不成功]
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.IsValidSuccess">
+            <summary>
+            校验异常
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.TempPkgUri">
+            <summary>
+            重启 K3CloudManager，直接使用该目录进行安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.BatchNum">
+            <summary>
+            安装日志 Num
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.NeedRestart">
+            <summary>
+            重启K3CloudManger 并 重启安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.TempArgModel">
+            <summary>
+            临时Josn
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.InstallStartTime">
+            <summary>
+            安装开始时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.InstallEndTime">
+            <summary>
+            安装结束时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.Error">
+            <summary>
+            错误信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTaskResult.InstallStatus">
+            <summary>
+             A未启动  B运行中暂无结果 C重启等待运行 D 成功 E 失败 F启动出现异常 G成功启动 H 重启后运行中
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallNum">
+            <summary>
+            安装Num
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.TaskName">
+            <summary>
+            安装名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallPatchId">
+            <summary>
+            安装补丁
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.CreateTime">
+            <summary>
+            生成时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallDateTime">
+            <summary>
+            安装时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.ActInstallDateTime">
+            <summary>
+            实际安装时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallCompeletTime">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallClient">
+            <summary>
+            安装客户端
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallType">
+            <summary>
+            安装类型 类型 A 标准补丁主MC安装 B 标准补丁备用MC安装 C升级MC dock安装 D正常补丁安装 E 客户自加载安装 F客户无组件自定义安装 G 账套升级 H 客户端 Http 安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.IntallResult">
+            <summary>
+            安装整体结果
+            A未启动  B运行中暂无结果 C重启等待运行 D 成功 E 失败 F启动出现异常 G成功启动 H 客户端自行安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.HaveError">
+            <summary>
+            有错误
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.HaveWanning">
+            <summary>
+            有警告
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.IsAllInstall">
+            <summary>
+            整体安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.IsAllSites">
+            <summary>
+            安装的站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.IsAllDataCenter">
+            <summary>
+            所有站点安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallModel">
+            <summary>
+            安装模型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.TempInstallModel">
+            <summary>
+            restart安装模型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.ErrorInfo">
+            <summary>
+            错误信息，主要是在启动过程中出现的异常信息，这个会导致工作不运行，出现严重异常
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.Administrator">
+            <summary>
+            管理员用户
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.AdminPsw">
+            <summary>
+            管理员密码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.ReRun">
+            <summary>
+            重复执行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.RequestToken">
+            <summary>
+            Socket 请求的token
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallSites">
+            <summary>
+            安装的站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallTask.InstallDataCenters">
+            <summary>
+            安装的Datacenter
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallSitesTask.SiteId">
+            <summary>
+            站点ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallSitesTask.SiteName">
+            <summary>
+            站点名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallSitesTask.InstallStartTime">
+            <summary>
+            安装开始时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallSitesTask.InstallCompeletTime">
+            <summary>
+            安装完成时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallSitesTask.IntallResult">
+            <summary>
+            安装整体结果
+            A无结果 B 成功 C 失败
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallSitesTask.HaveError">
+            <summary>
+            有错误
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallSitesTask.HaveWanning">
+            <summary>
+            有警告
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallDataCenterTask.DataCenterId">
+            <summary>
+            站点ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallDataCenterTask.DataCenterName">
+            <summary>
+            数据中心名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallDataCenterTask.InstallStartTime">
+            <summary>
+            安装开始时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallDataCenterTask.InstallCompeletTime">
+            <summary>
+            安装完成时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallDataCenterTask.IntallResult">
+            <summary>
+            安装整体结果
+            A无结果 B 成功 C 失败
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallDataCenterTask.HaveError">
+            <summary>
+            有错误
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallDataCenterTask.HaveWanning">
+            <summary>
+            有警告
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.DeploySites">
+            <summary>
+            安装站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.DeployCenters">
+            <summary>
+            安装的数据中心
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.MacInfos">
+            <summary>
+            macs
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.ClientIP">
+            <summary>
+            IP
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.IsMc">
+            <summary>
+            是否管理中心
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.ClientID">
+            <summary>
+            客户端唯一码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.MachineName">
+            <summary>
+            机器名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.McInfos">
+            <summary>
+            MC
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.SocServiceID">
+            <summary>
+            部署中心 服务器标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudClientInfo.ClientVersion">
+            <summary>
+            客户端版本
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.AbstractInstallationArg">
+            <summary>
+            安装参数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractInstallationArg._result_AddedMsg(System.Object,Kingdee.BOS.Install.Core.AddedMsgArg)">
+            <summary>
+            
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractInstallationArg.CopyBaseTo``1">
+            <summary>
+            
+            </summary>
+            <typeparam name="T"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.IgnoreWarning">
+            <summary>
+             忽略警告
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.ImportSameVer">
+            <summary>
+             同一版本是否再导入
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.RunSameVer">
+            <summary>
+             同一版本是否再run
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.BatchNum">
+            <summary>
+            执行批号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.CrossUpgrade">
+            <summary>
+             跨版本升级
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.CrossInstallItem">
+            <summary>
+            如果 安装 业务中心/业务出现异常，直接终端，如果为true 则接着往下执行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.Invoker">
+            <summary>
+            调用模块
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.Milestone">
+            <summary>
+            里程碑
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationArg.Result">
+            <summary>
+            结果
+            </summary>
+        </member>
+        <member name="E:Kingdee.BOS.Install.Core.AbstractInstallationArg.AddedMsg">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallationArg.User">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallationArg.Pwd">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallationArg.ForeRestartIIS">
+            <summary>
+            默认值为True
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallationArg.RunMCPkg">
+            <summary>
+            默认看为True
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.ImportArg">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ImportArg.PkgUri">
+            <summary>
+            包路径
+            1.D:\xxx.kdpkg
+            2.\\192.168.0.1\xxx.kdpkg
+            3.http://192.168.0.1/xxx.kdpkg
+            4.ftp://192.168.0.1/xxx.kdpkg
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ImportArg.NeedImportPkgs">
+            <summary>
+            实际需要导入的包
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.StartArg">
+            <summary>
+            启用包参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.IsUpgrade">
+            <summary>
+            是否为升级模式
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.NeedSignature">
+            <summary>
+            是否需要签名发布
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.UnHiddenPkg">
+            <summary>
+            若包属于Hidden状态，则将其设置为可见
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.PkgIds">
+            <summary>
+            拟启用的包Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.NeedStartPkgs">
+            <summary>
+            实际需要启用的包
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.InstallItem">
+            <summary>
+            安装项
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.CPDepType">
+            <summary>
+            组合包部署类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.CPMasterId">
+            <summary>
+            组合包MasterId
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.IsDynmicInit">
+            <summary>
+            组件动态加载
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartArg.NotReExeSql">
+            <summary>
+            组件动态加载
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.AddedMsgArg">
+            <summary>
+            往日志列表表中添加了日志信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.AddedMsgEventHandler">
+            <summary>
+            
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItem.DataCenterIds">
+            <summary>
+            数据中心列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItem.DeployItems">
+            <summary>
+            部署单元
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItem.DCRelSites">
+            <summary>
+            站点与XX的关系
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCInfo.Id">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCRelSite.DCId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCRelSite.Site">
+            <summary>
+            站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCRelSite.DC">
+            <summary>
+            数据中心
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItemResult.ItemType">
+            <summary>
+            A业务中心  B站点 
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItemResult.DeployItem">
+            <summary>
+            安装 Item
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItemResult.DeployName">
+            <summary>
+            安装Item名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItemResult.IsSuccess">
+            <summary>
+            是否成功，这里指是否安装成功，是否存在异常中断
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItemResult.StartTime">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItemResult.EndTime">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallItemResult.ErrorInfo">
+            <summary>
+            记录各层错误信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractInstallationResult.AddInfor(System.String,System.String,System.String,System.Int32,System.String)">
+            <summary>
+            添加信息
+            </summary>
+            <param name="text"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractInstallationResult.AddError(System.String,System.String,System.Nullable{System.Boolean},System.String,System.Int32,System.String)">
+            <summary>
+            添加错误信息
+            </summary>
+            <param name="text"></param>
+            <param name="effectedByWarningFlag">是否受警告标识影响</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractInstallationResult.AddWarning(System.String,System.String,System.String,System.Int32,System.String)">
+            <summary>
+            添加警告信息
+            </summary>
+            <param name="text"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractInstallationResult.AddMsgLine(Kingdee.BOS.Install.Core.MsgType,System.String,System.String,System.String,System.Int32,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="type"></param>
+            <param name="text"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.AbstractInstallationResult.GetMsg(Kingdee.BOS.Install.Core.MsgType)">
+            <summary>
+            获取所有消息信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationResult.TaskId">
+            <summary>
+            任务ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationResult.RequireRestart">
+            <summary>
+            请求重启环境
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationResult.Completed">
+            <summary>
+            是否执行完毕了
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationResult.Progress">
+            <summary>
+            进度
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationResult.ValidateResult">
+            <summary>
+            结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationResult.Result">
+            <summary>
+            结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.AbstractInstallationResult.ResultMsgs">
+            <summary>
+            结果信息
+            </summary>
+        </member>
+        <member name="E:Kingdee.BOS.Install.Core.AbstractInstallationResult.AddedMsg">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.OpeResult.Successfull">
+            <summary>
+            成功
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.OpeResult.Fail">
+            <summary>
+            失败
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.OpeResult.Complete">
+            <summary>
+            完成(表示有错误）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.MsgLine">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MsgLine.ToString">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MsgLine.Type">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MsgLine.CreateTime">
+            <summary>
+            写入时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MsgLine.Text">
+            <summary>
+            内容
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MsgLine.Group">
+            <summary>
+            分组
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MsgLine.SourceNo">
+            <summary>
+            来源Number 无需序列化
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MsgLine.ProcessFlag">
+            <summary>
+            0 进行中 1 开始 2 结束
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MsgLine.MillStone">
+            <summary>
+            运行里程碑
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallationResult">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.ImportResult">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.StartResult">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartResult.InstalledItem">
+            <summary>
+            成功的安装项
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallMsg">
+            <summary>
+            安装消息
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallMsg.MSG_TYPE_INFO">
+            <summary>
+            提示信息
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallMsg.MSG_TYPE_CONFIRM">
+            <summary>
+            确认信息
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallMsg.MSG_TYPE_ERROR">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallMsg.MSG_TYPE_WARNING">
+            <summary>
+             警告信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.Title">
+            <summary>
+            标题
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.Message">
+            <summary>
+            消息内容
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.Type">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.Reply">
+            <summary>
+            回复
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.OccurTime">
+            <summary>
+            发生时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.MachineName">
+            <summary>
+            机器名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.Milestone">
+            <summary>
+            里程碑
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.DeployItem">
+            <summary>
+            站点部署单元
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.DCItem">
+            <summary>
+            数据中心标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.DCId">
+            <summary>
+            数据中心标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.GlobalDCId">
+            <summary>
+            全局数据中心标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.Invoker">
+            <summary>
+             调用模块
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.SourceNo">
+            <summary>
+            当前信息编号，用于标示每一条信息的 实际用途
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.SourceStartType">
+            <summary>
+            标记每条是 开始或者结束
+            0开始 1 结束，这个功能会导致信息膨胀一倍，最好用于关键节点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.IsPost">
+            <summary>
+            是否已经发送到云端
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallMsg.PostError">
+            <summary>
+            发送错误信息
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallMsgReply.REPLY_OK">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallMsgReply.REPLY_YES">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.InstallMsgReply.REPLY_NO">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.Group">
+            <summary>
+             里程碑
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.Title">
+            <summary>
+            里程碑状态, Begin, Do, End
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.InstallID">
+            <summary>
+            安装ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.Invoker">
+            <summary>
+            调用模块
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.Msg">
+            <summary>
+            消息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.OccurTime">
+            <summary>
+            发生时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.PostTime">
+            <summary>
+             Post时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.Type">
+            <summary>
+            记录类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.MachineName">
+            <summary>
+            机器名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.DeployItem">
+            <summary>
+            部署单元
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogInfo.DCItem">
+            <summary>
+            数据中心标识
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallLogInfoColletion">
+            <summary>
+            安装日志集合
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.CollectionBase`1.Add(`0)">
+            <summary>
+            
+            </summary>
+            <param name="item"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CollectionBase`1.TotalRecords">
+            <summary>
+            总记录数
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.InstallLogQuery">
+            <summary>
+            安装日志查询类
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogQuery.InstallID">
+            <summary>
+             安装ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogQuery.Group">
+            <summary>
+            里程碑
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogQuery.LogType">
+            <summary>
+             日志类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallLogQuery.CustomQuery">
+            <summary>
+            自定义查询
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.DCID">
+            <summary>
+            全局唯一账套ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.DataCenterID">
+            <summary>
+            存储在管理中心库的帐套ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.AttributeCode">
+            <summary>
+            管理中心特征码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.BOSVersion">
+            <summary>
+            产品版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.Number">
+            <summary>
+            帐套名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.PTNo">
+            <summary>
+            补丁号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.DBServer">
+            <summary>
+            服务器地址
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.DBName">
+            <summary>
+            服务器实例
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.CreateDate">
+            <summary>
+            建库时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DCNewInfo.UploadDate">
+            <summary>
+            上传时间
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.MCInfo.LICTYPE_PD">
+            <summary>
+            正式许可证
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.MCInfo.LICTYPE_DEMO">
+            <summary>
+            试用许可证(Demo)
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.MCInfo.LICTYPE_TEM">
+            <summary>
+            限时许可证
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MCInfo.ProductID">
+            <summary>
+            序列号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MCInfo.RegNo">
+            <summary>
+            CDKey
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MCInfo.BOSDllVersion">
+            <summary>
+            BOS Dll vertion
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MCInfo.IsCloudPublic">
+            <summary>
+            是否公有云MC   肖光杰 补丁安装改造，账套添加租户ID
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.PkgTopview">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.Description">
+            <summary>
+            对应包描述
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.DisplayDescription">
+            <summary>
+            对应包描述-用以显示
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.ISV">
+            <summary>
+            开发商Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.ISVCode">
+            <summary>
+            开发商代码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.ISVName">
+            <summary>
+            开发商名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.PkgId">
+            <summary>
+            包ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.PkgName">
+            <summary>
+            包名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.PkgVersion">
+            <summary>
+            版本号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.PublishDate">
+            <summary>
+            发布日期
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.ToolVersion">
+            <summary>
+            安装工具Version
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.DeployEdition">
+            <summary>
+            安装包版本 企业版/标准版
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.PatchType">
+            <summary>
+            安装包类型 公有云/私有云
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.EnvmentEdition">
+            <summary>
+            环境版本 企业版本/标准版
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.InstallType">
+            <summary>
+            安装类型 A PackageTool 安装 B DeployCenter 安装 C 多语言启动 D 业务中心在管理中心进行升级 E 业务中心建库 F 业务中心模板建库 G 业务中心Sql建库 H管理中心建库 I管理中心模板建库 J管理中心Sql建库
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.Signature">
+            <summary>
+            签名信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.SignVerifyContent">
+            <summary>
+            签名校验信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.PkgInfo">
+            <summary>
+            包信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.Manifest">
+            <summary>
+            清单
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.UpgradeSelfItems">
+            <summary>
+            自更新包
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.PreInstallMsg">
+            <summary>
+            安装前的提示
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.AfterInstallMsg">
+            <summary>
+            安装完全后的提示
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PkgTopview.MCInfo">
+            <summary>
+            MC信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallStartInfo.AutoRun">
+            <summary>
+            是否自动安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallStartInfo.NotRunMCPkg">
+            <summary>
+            是否安装 MC
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallStartInfo.ForeRestartIIS">
+            <summary>
+            是否强制重启IIS
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallStartInfo.ImportSamePkg">
+            <summary>
+            是否重复导入包
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallStartInfo.RunSamePkg">
+            <summary>
+            是否重复执行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallStartInfo.DeploySites">
+            <summary>
+            安装站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.InstallStartInfo.DeployCenters">
+            <summary>
+            安装的数据中心
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployCenter.Id">
+            <summary>
+            唯一标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployCenter.Number">
+            <summary>
+            编码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployCenter.Name">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployCenter.AcctType">
+            <summary>
+            账套类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployCenter.DBType">
+            <summary>
+            数据库类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployCenter.TenantId">
+            <summary>
+            租户信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeployCenter.GDCID">
+            <summary>
+            全局数据库
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeploySiteInfo.Id">
+            <summary>
+            唯一标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeploySiteInfo.Type">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeploySiteInfo.InstallPath">
+            <summary>
+            安装路径
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeploySiteInfo.HostName">
+            <summary>
+            服务器名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeploySiteInfo.RemoteHostName">
+            <summary>
+            远程计算机名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DeploySiteInfo.SiteUrl">
+            <summary>
+            服务地址
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PreInstallRet.Msges">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ReportInstallerArg.DeployItem">
+            <summary>
+            站点部署单元
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ReportInstallerArg.DCItem">
+            <summary>
+            数据中心名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ReportInstallerArg.DCId">
+            <summary>
+            数据中心标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ReportInstallerArg.GlobalDCId">
+            <summary>
+            全局数据中心标识
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.RequairComponent">
+            <summary>
+            需要的组件清单
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.Id">
+            <summary>
+            需要的组件ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.Deploy">
+            <summary>
+            Deploy
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.OutputPath">
+            <summary>
+            输出位置
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.HashCode">
+            <summary>
+            HashCode
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.LastWriteTime">
+            <summary>
+            最后更新时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.ActionType">
+            <summary>
+            ActionType
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.ResourceType">
+            <summary>
+            ResourceType DLL
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.DownLoadPath">
+            <summary>
+            下载地址
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.ResourceId">
+            <summary>
+            资源ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.Name">
+            <summary>
+            资源名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.LocalPath">
+            <summary>
+            预下载到本地的地址
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.IsCopyed">
+            <summary>
+            是否已经本地的地址
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairComponent.BakPath">
+            <summary>
+            组件备份地址
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.RequairPackage">
+            <summary>
+            需要的PackageList
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.Id">
+            <summary>
+            主键
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.PkgId">
+             <summary>
+            包ID
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.Version">
+            <summary>
+            包版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.PatchId">
+            <summary>
+            补丁ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.ResouceId">
+            <summary>
+            资源ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.Name">
+             <summary>
+            包名称
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.InstallTime">
+            <summary>
+            安装时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.ISV">
+            <summary>
+            dev
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackage.DownLoadPath">
+            <summary>
+            下载路径
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.RequairPackageState">
+            <summary>
+            当前业务中心的组件包 Init状态
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.ID">
+            <summary>
+            主键
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.LastInstallTime">
+            <summary>
+            最后一次安装二次开发包时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.Version">
+            <summary>
+            PkgasgeStatus自定义版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.PackageInitDateTime">
+            <summary>
+            更新PkgasgeStatus时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.ComVersion">
+            <summary>
+            Coms更新自定义版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.ComInitDateTime">
+            <summary>
+            ComsStaus更新版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.DataCenterId">
+            <summary>
+            当前业务中心
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.DataCenterName">
+            <summary>
+            数据中心名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.InstallID">
+            <summary>
+            安装的ID，通过这个报告
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.TenateId">
+            <summary>
+            租户ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.IsInited">
+            <summary>
+            是否需要重新初始化
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.IsGetDllComfig">
+            <summary>
+            是否已经获取需要的组件
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.IsValidSuccess">
+            <summary>
+            是否校验通过，校验组件下载方案，校验
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.RequairPackageList">
+            <summary>
+            需要包列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.RequairComponentList">
+            <summary>
+            需要组件列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequairPackageState.IsGetComponents">
+            <summary>
+            是否已经获取了环境组件
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.DynInitParams">
+            <summary>
+            动态加载参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitParams.IsAllDataCenter">
+            <summary>
+            全业务中心
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitParams.IsAllSites">
+            <summary>
+            全站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitParams.DataCenters">
+            <summary>
+            需要初始化的datacenter
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitParams.Sites">
+            <summary>
+            需要初始化的site
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitParams.ReInit">
+            <summary>
+            强制重置当前的组件信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitParams.InitResult">
+            <summary>
+            自定义加载组件结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitParams.OnlyCheck">
+            <summary>
+            只进行校验
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitParams.NeedComponentList">
+            <summary>
+            实际需要组件列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitResult.IsSuccess">
+            <summary>
+            成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitResult.Code">
+            <summary>
+            编号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitResult.ErrorMessage">
+            <summary>
+            错误信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitResult.DynSubResult">
+            <summary>
+            子结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitSubResult.ErrorType">
+            <summary>
+            错误类型 A 发现未发布的补丁
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitSubResult.IsSuccess">
+            <summary>
+            是否成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitSubResult.DataCenterId">
+            <summary>
+            业务中心ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitSubResult.DataCenterName">
+            <summary>
+            业务中心 名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitSubResult.SiteId">
+            <summary>
+            站点ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitSubResult.SiteName">
+            <summary>
+            站点名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitSubResult.Message">
+            <summary>
+            错误信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.DynInitSubResult.OccurTime">
+            <summary>
+            发生时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.EnvVersion.VersionType">
+            <summary>
+            0 MCDB 1 MC Site 2 BizDB 3 BizSite
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.EnvVersion.Key">
+            <summary>
+            标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.EnvVersion.Version">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.EnvVersion.IsGetVersion">
+            <summary>
+            是否成功获取版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.EnvVersion.Message">
+            <summary>
+            错误原因
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.Model.Signature">
+            <summary>
+            签名信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.Signature.Content">
+            <summary>
+            内容
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.Signature.SignatureType">
+            <summary>
+            签名类型
+            1.CDPCER(默认) RAS
+            2.SNKey,DES
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.Signature.CERNumber">
+            <summary>
+            证书号，仅当类型为 CDPCER时有意义
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.Signature.ContentHash">
+            <summary>
+            签名内容
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.Model.SignatureObject">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.SignatureObject.ISV">
+            <summary>
+            开发商ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.SignatureObject.ISVCode">
+            <summary>
+            开发商代码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.SignatureObject.Subject">
+            <summary>
+            摘要信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.SignatureObject.ManchineKey">
+            <summary>
+            目标机器(默认为空，表示不限目标对象）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Model.SignatureObject.ManifestHash">
+            <summary>
+            原始清单Hash
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SignControlInfo">
+            <summary>
+            签名控制参数信息(CDP)
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SignControlInfo.Level">
+            <summary>
+            签名控制等级：0-不控制，1-警示，2-控制
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SignControlInfo.CHSMessage">
+            <summary>
+            中文简体警示语
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SignControlInfo.CHTMessage">
+            <summary>
+            中文繁体警示语
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SignControlInfo.ENMessage">
+            <summary>
+            英文警示语
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SignControlInfo.Url">
+            <summary>
+            认证链接
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SiteMode">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SiteKind">
+            <summary>
+            种类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SitePort">
+            <summary>
+            默认端口号
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SitePort.None">
+            <summary>
+            默认值，支持xml持久化处理，默认为0时的强制转换(使用时没有初始化）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.PETypeEnum">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.PETypeEnum.None">
+            <summary>
+            默认值，支持xml持久化处理，默认为0时的强制转换(使用时没有初始化）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SiteInfo">
+            <summary>
+            站点信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SiteInfo.GetDeployItems">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.Id">
+            <summary>
+            唯一标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.Owner">
+            <summary>
+            所有者
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.IsCreated">
+            <summary>
+            是否已创建站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.Type">
+            <summary>
+            类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.InstalledPkgs">
+            <summary>
+            所安装的包
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.InstallPath">
+            <summary>
+            安装目录
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.DeploySite">
+            <summary>
+            Site
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.GuardSite">
+            <summary>
+            GuardSite
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.ClickOnceDeploy">
+            <summary>
+            Click Once 部署点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.ComputingService">
+             <summary>
+            计算服务
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.Services">
+            <summary>
+            win Service
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.MasterKeys">
+            <summary>
+            Master Keys
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.BelongToSite">
+            <summary>
+            主站
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteInfo.RemoteHostName">
+            <summary>
+            HostName
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SiteInfoType">
+            <summary>
+            站点类型
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SiteInfoType.BizSite">
+            <summary>
+            业务站点
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SiteInfoType.MCSite">
+            <summary>
+            管理站点
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SiteInfoType.Client">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SiteInfoType.FileServer">
+            <summary>
+            文件服务器
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SiteInfoType.WebService">
+            <summary>
+            接口服务
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SiteInfoType.CustomSite">
+            <summary>
+            自定义
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SiteInfoType.TomcatSite">
+            <summary>
+            apeach-tomcat site 用于java站点发布
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.MCSiteInfo">
+            <summary>
+            管理站点信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.MCSiteInfo.GetDeployItems">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.MCSiteInfo.FileServer">
+            <summary>
+            文件服务
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.BizSiteInfo">
+            <summary>
+            业务站点信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.BizSiteInfo.WorkFlowExeFile">
+            <summary>
+            工作流服务对应的路径
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.BizSiteInfo.WorkFlowServiceName">
+            <summary>
+            工作流服务名称
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WinService">
+            <summary>
+            Win Service
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WinService.ExeableFile">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SiteModel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SiteModel.Parse(System.String[])">
+            <summary>
+            构造对象
+            </summary>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SiteModel.GetFirstIP">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SiteModel.GetIPList">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.IsPreload">
+            <summary>
+            是否需要预加载
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.HttpsPort">
+            <summary>
+            Https端口
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.PublishMode">
+            <summary>
+            可能的值为：ByIP、ByDns
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.PublishChannel">
+            <summary>
+            发布通道,IP或域名(为空时表示所有）
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.RunUser">
+            <summary>
+            运行用户
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.RunUserPwd">
+            <summary>
+            运行用户密码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.PEType">
+            <summary>
+            程序集类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.Kind">
+            <summary>
+            种类 Business:业务站点；ManagerCenter:管理中心站点;Tools:工具发布站点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.Quiet">
+            <summary>
+            是否静默执行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.Address">
+            <summary>
+            本地IP或域名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.AppPoolIdentityType">
+            <summary>
+            应用程序池预定义用户类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteModel.Remove">
+            <summary>
+            是否为删除
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.StartPkgInfo">
+            <summary>
+            启用的包信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.PkgId">
+            <summary>
+            包Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.PkgName">
+            <summary>
+            包名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.Version">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.Uri">
+            <summary>
+            包的Uri
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.RunSeq">
+            <summary>
+            执行顺序
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.DepType">
+            <summary>
+            部署类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.MasterId">
+            <summary>
+            MasterId
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.LessThenVersion">
+            <summary>
+            LessThenVersion
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.Parent">
+            <summary>
+            父包ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.StartPkgInfo.PkgType">
+            <summary>
+            包类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ParentPkgInfo.PkgId">
+            <summary>
+            包Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ParentPkgInfo.Version">
+            <summary>
+            版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ParentPkgInfo.DepType">
+            <summary>
+            部署类型
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.DepType.Business">
+            <summary>
+            业务站点
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.DepType.Management">
+            <summary>
+            管理站点
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.DepType.BizAndMgt">
+            <summary>
+            业务站点及管理站点
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.DepType.ClickOnce">
+            <summary>
+            ClickOnce
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.DepType.K3Cloud">
+            <summary>
+            以安装目录为基准目录的部署
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.DepType.Client">
+            <summary>
+            桌面程序(备用)
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.DepType.FileServer">
+            <summary>
+            文件服务器 
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.DepType.LogCenter">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ValidateInstallResult.Warns">
+            <summary>
+            警告信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ValidateInstallParam.ValidateRule">
+            <summary>
+            较验规则
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ValidateInstallParam.CustomRule">
+            <summary>
+            较验规则内容
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ValidateInstallParam.DataCenterIds">
+            <summary>
+            数据中心Ids
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ValidateInstallParam.ServerHostNames">
+            <summary>
+            选择主机名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.ValidateInstallParam.WebSiteItems">
+            <summary>
+            选择站点信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebSiteItem">
+            <summary>
+            安装选择Web站点信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebSiteItem.ID">
+            <summary>
+            全局唯一ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebSiteItem.HostName">
+            <summary>
+            主机名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebSiteItem.SiteId">
+            <summary>
+            站点ID
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebSiteInfo.CopyPrimitiveTo">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.VirtualDirectoryInfo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.VirtualDirectoryInfo.CopyPrimitiveTo">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteBindingInfor.Protocol">
+            <summary>
+            Ftp/Http/https
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteBindingInfor.Port">
+            <summary>
+            端口号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteBindingInfor.Channnel">
+            <summary>
+            绑定的IP/主机名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SiteBindingInfor.HostName">
+            <summary>
+            描述(主机名）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.VDType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.VDType.None">
+            <summary>
+            其它类站点（不可部署名产品)
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.VDType.Business">
+            <summary>
+            业务站点
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.VDType.Management">
+            <summary>
+            管理中心
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.VDType.ClickOnce">
+            <summary>
+            ClickOnce
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PlaintTextHelper.DecryptPlaintText(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PlaintTextHelper.DecryptPlaintText(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="input"></param>
+            <param name="privateKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PlaintTextHelper.EncryptPlaintText(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PlaintTextHelper.EncryptPlaintText(System.String,System.String)">
+            <summary>
+            使用公Key加密内容
+            </summary>
+            <param name="input"></param>
+            <param name="publicKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ProxyObject.Invoke(System.String,System.String,System.Reflection.BindingFlags,System.Object[])">
+            <summary>
+            
+            </summary>
+            <param name="fullClassName"></param>
+            <param name="methodName"></param>
+            <param name="args"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RemoteInvokeResult.Status">
+            <summary>
+            0:Suc
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RemoteInvokeResult.Result">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ResourcesBaseHelperInStall.GetCHSResourceManager">
+            <summary>
+            中文简体资源
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ResourcesBaseHelperInStall.GetCHTResourceManager">
+            <summary>
+            中文繁体资源
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ResourcesBaseHelperInStall.GetENResourceManager">
+            <summary>
+            英文件资源
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ResourcesBaseHelperInStall.GetResourceManager">
+            <summary>
+            获取资源管理
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ResourcesBaseHelperInStall.ReadRes(System.String)">
+            <summary>
+            请取资源
+            </summary>
+            <param name="resKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ResourcesHelperInstall.GetInstance">
+            <summary>
+            
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.Resources.Resource_en_US">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_CheckServer">
+            <summary>
+              Looks up a localized string similar to The patch is only allowed to be installed on the manage server.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_FreeDirSpaceConfirm">
+            <summary>
+              Looks up a localized string similar to {1}M byte free space is requried in drive {0},recommend releasing some space for installing!.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_preVMsg1">
+            <summary>
+              Looks up a localized string similar to The patch is base on V{0}.{1},don&apos;t allow install for V{2}!.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_preVMsg2">
+            <summary>
+              Looks up a localized string similar to The patch (V{0}.{1}) don&apos;t allow install for V{2}.{3}!.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_EnterpriseVerify">
+            <summary>
+              Looks up a localized string similar to Unable to install  Enterprise Edition patch.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_GYControl">
+            <summary>
+              Looks up a localized string similar to Current upgrade patch is not compatible with Kingdee Guanyi docking that you are using, to void error, you need to enter the specified key before the upgrade operation. To acquire the key, please contact: 17612187152!.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_LSControl">
+            <summary>
+              Looks up a localized string similar to Current upgrade patch is not compatible with product docking of retail partner that you are using, to void error, you need to enter the specified key before the upgrade operation. To acquire the key, please contact: 13823722960!.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_PasswordVerify">
+             <summary>
+               Looks up a localized string similar to Prompt of weak password: your current login password in Management Center is weak, which has potential security risks.To ensure system security, please reset your password (it should contain 8-20 characters includng numbers, letters and special characters).   
+            Please change your password in Management Center first and update your patch again. Operation guideline: 
+            login Management Center by administrator, find the profile picture of current user in the upper right corner, click [Edit Password] in the drop [rest of string was truncated]&quot;;.
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_PrivateVerify">
+            <summary>
+              Looks up a localized string similar to Unable to install  Public patch.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_PublicVerify">
+            <summary>
+              Looks up a localized string similar to Unable to install  Private patch.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_SignEmpty">
+            <summary>
+              Looks up a localized string similar to This installation package is not signed by Kingdee Cloud Collaborative Development Platform. For the sake of system security, please sign and authenticate this package first!.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_SignVerifyFailed">
+            <summary>
+              Looks up a localized string similar to This installation package is illegally signed and the system refuses to install it!.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_StandardVerify">
+            <summary>
+              Looks up a localized string similar to Unable to install  Standard Edition patch.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_Verify">
+            <summary>
+              Looks up a localized string similar to It is detected that functions used in current environment may not be compatible with this patch, we suggest you wait for subsequent compatible patch for installation. If you need to install it now, please try to contact Kingdee to acquire confirmation code of mandatory installation!                       .
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_VerifyModule">
+            <summary>
+              Looks up a localized string similar to Current upgrade patch is not compatible with docking of Kingdee related models that you are using, to void error, you need to enter the specified key before the upgrade operation. To acquire the key, please contact: 17612187152!.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_en_US.MainWindow_Tip_VerifyModule_x">
+            <summary>
+              Looks up a localized string similar to Unable to confirm whether current environment is compatible with this patch,to void error, you need to enter the specified key before the upgrade operation. To acquire the key, please contact: 17612187152!.
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_CheckServer">
+            <summary>
+              Looks up a localized string similar to 補丁只允許在管理中心服務器進行安裝.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_FreeDirSpaceConfirm">
+            <summary>
+              Looks up a localized string similar to 安裝過程要求{0}盤具有{1}M左右的活動空間，您的{0}盤活動空間不足，請先釋放部分空間，再安裝！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_preVMsg1">
+            <summary>
+              Looks up a localized string similar to 該補丁為 V{0}.{1} 的補丁，不適用於當前環境 V{2}，請下載正確的補丁！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_preVMsg2">
+            <summary>
+              Looks up a localized string similar to 該補丁(V{0}.{1})的版本較低，不適用於當前環境V{2}.{3}，請下載正確的補丁！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_EnterpriseVerify">
+            <summary>
+              Looks up a localized string similar to 當前產品無法安裝企業版補丁.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_GYControl">
+            <summary>
+              Looks up a localized string similar to 當前升級補丁不相容貴司正在使用的金蝶管易對接功能，為避免出錯，需錄入指定金鑰後才可操作陞級。獲取金鑰可電聯：17612187152！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_LSControl">
+            <summary>
+              Looks up a localized string similar to 當前升級補丁不相容貴司正在使用的零售夥伴產品對接功能，為避免出錯，需錄入指定金鑰後才可操作陞級。獲取金鑰可電聯：13823722960！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_PasswordVerify">
+             <summary>
+               Looks up a localized string similar to 您目前管理中心的登錄密碼強度較弱，存在安全隱患，為了保障系統安全，需設置為強密碼（8-20位，含數字、字母、特殊字符的密碼）。
+            請先到管理中心修改密碼後再次執行補丁升級，操作指引：
+            Administrator登錄管理中心，找到右上角的當前用戶頭像，點擊下拉菜單中的【修改密碼】即可打開修改密碼界面進行密碼重置。.
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_PrivateVerify">
+            <summary>
+              Looks up a localized string similar to 當前產品無法安裝公有雲補丁.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_PublicVerify">
+            <summary>
+              Looks up a localized string similar to 當前產品無法安裝私有雲補丁.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_SignEmpty">
+            <summary>
+              Looks up a localized string similar to 此安裝包未經金蝶雲協同開發平台簽名，爲了系統安全，請先對此包進行簽名認證！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_SignVerifyFailed">
+            <summary>
+              Looks up a localized string similar to 此安裝包使用了非法簽名，系統拒絕安裝！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_StandardVerify">
+            <summary>
+              Looks up a localized string similar to 當前產品無法安裝標準版補丁.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_Verify">
+            <summary>
+              Looks up a localized string similar to 檢測到當前環境已使用的功能與本補丁可能存在相容風險，建議等到後續相容補丁出來再安裝。如確有必要安裝，可以嘗試聯系金蝶獲取強制安裝確認碼！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_VerifyModule">
+            <summary>
+              Looks up a localized string similar to 當前升級補丁不相容貴司正在使用的金蝶相關模型對接功能，為避免出錯，需錄入指定金鑰後才可操作陞級。獲取金鑰可電聯：17612187152！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource_zh_TW.MainWindow_Tip_VerifyModule_x">
+            <summary>
+              Looks up a localized string similar to 無法確定當前環境是否相容本補丁，為避免出錯，需錄入指定金鑰後才可操作陞級。獲取金鑰可電聯：17612187152！.
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.Resources.Resource">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_CheckServer">
+            <summary>
+              Looks up a localized string similar to 补丁只允许在管理中心服务器进行安装.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_FreeDirSpaceConfirm">
+            <summary>
+              Looks up a localized string similar to 安装过程要求{0}盘具有{1}M左右的活动空间，您的{0}盘活动空间不足，请先释放部分空间，再安装。.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_preVMsg1">
+            <summary>
+              Looks up a localized string similar to 该补丁为 V{0}.{1} 的补丁，不适用于当前环境 V{2}，请下载正确的补丁！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_preVMsg2">
+            <summary>
+              Looks up a localized string similar to 该补丁(V{0}.{1})的版本较低，不适用于当前环境V{2}.{3}，请下载正确的补丁！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_EnterpriseVerify">
+            <summary>
+              Looks up a localized string similar to 当前产品无法安装企业版补丁.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_GYControl">
+            <summary>
+              Looks up a localized string similar to 当前升级补丁不兼容贵司正在使用的金蝶管易对接功能，为避免出错，需录入指定密钥后才可操作升级。获取密钥可电联：17612187152！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_LSControl">
+            <summary>
+              Looks up a localized string similar to 当前升级补丁不兼容贵司正在使用的零售伙伴产品对接功能，为避免出错，需录入指定密钥后才可操作升级。获取密钥可电联：13823722960！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_PasswordVerify">
+             <summary>
+               Looks up a localized string similar to 您目前管理中心的登录密码强度较弱，存在安全隐患，为了保障系统安全，需设置为强密码（8-20位，含数字、字母、特殊字符的密码）。
+            请先到管理中心修改密码后再次执行补丁升级，操作指引：
+            Administrator登录管理中心，找到右上角的当前用户头像，点击下拉菜单中的【修改密码】即可打开修改密码界面进行密码重置。.
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_PrivateVerify">
+            <summary>
+              Looks up a localized string similar to 当前产品无法安装公有云补丁.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_PublicVerify">
+            <summary>
+              Looks up a localized string similar to 当前产品无法安装私有云补丁.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_SignEmpty">
+            <summary>
+              Looks up a localized string similar to 此安装包未经金蝶云协同开发平台签名，为了系统安全，请先对此包进行签名认证！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_SignVerifyFailed">
+            <summary>
+              Looks up a localized string similar to 此安装包使用了非法签名，系统拒绝安装！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_StandardVerify">
+            <summary>
+              Looks up a localized string similar to 当前产品无法安装标准版补丁.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_Verify">
+             <summary>
+               Looks up a localized string similar to 检测到当前环境已使用的功能与本补丁可能存在兼容风险，建议等到后续兼容补丁出来再安装。
+            如确有必要安装，可以尝试联系金蝶获取强制安装确认码！.
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_VerifyModule">
+            <summary>
+              Looks up a localized string similar to 当前升级补丁不兼容贵司正在使用的金蝶相关模型对接功能，为避免出错，需录入指定密钥后才可操作升级。获取密钥可电联：17612187152！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.Resources.Resource.MainWindow_Tip_VerifyModule_x">
+            <summary>
+              Looks up a localized string similar to 无法确定当前环境是否兼容本补丁，为避免出错，需录入指定密钥后才可操作升级。获取密钥可电联：17612187152！.
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketTask.RequestToken">
+            <summary>
+            请求唯一号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketTask.IsRequest">
+            <summary>
+            是否是请求
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketTask.IsSend">
+            <summary>
+            是否已发送
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketTask.RequestOper">
+            <summary>
+            请求操作类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketTask.Source">
+            <summary>
+            请求来源，这里记录客户端信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketTask.Msg">
+            <summary>
+            请求内容
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketTask.CreateTime">
+            <summary>
+            请求生成时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketRequest.IsComplete">
+            <summary>
+            是否完成 根据是否找到返回消息，确认
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketRequest.SuccessState">
+            <summary>
+            0未返回结果 1 已返回成功， -1 返回失败
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketRequest.RetMsg">
+            <summary>
+            返回结果，通过返回消息，获取结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketRequest.ResponseCreateTime">
+            <summary>
+            回应消息生成时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketRequest.ResponseTime">
+            <summary>
+            回应处理时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketResponse.IsSuccess">
+            <summary>
+            是否成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.CloudSocketResponse.ErrorMessage">
+            <summary>
+            错误信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SocketMessageHandler_2">
+            <summary>
+            Version 1 版本 message处理方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ISocketMessageHandler.ReciveHandler(Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs)">
+            <summary>
+            处理消息
+            </summary>
+            <param name="reciveHandler"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ISocketMessageHandler.FormateHeatBit(System.Boolean,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            生成 心跳线信息
+            </summary>
+            <param name="InInstallTask"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ISocketMessageHandler.FormateMsg(System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            生成消息信息
+            </summary>
+            <param name="msg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketMessageHandler_2.ReciveHandler(Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs)">
+            <summary>
+            接收数据处理方案
+            </summary>
+            <param name="reciveHandler"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketMessageHandler_2.FormateMsg(System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            发送消息
+            </summary>
+            <param name="msg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IResponseTaskService.ResponseHander(System.String,Kingdee.BOS.Install.Core.CloudSocketResponse)">
+            <summary>
+            获取传入的信息，进行业务处理，返回处理成功失败以及处理结果信息
+            </summary>
+            <param name="RequestMsg"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.ReturnEvent">
+            <summary>
+            数据传输 接收异步处理
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.HeartBitEvent">
+            <summary>
+            心跳线处理方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.ReciveCore(System.Byte[])">
+            <summary>
+            处理一次接收
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.Guid">
+            <summary>
+            当前连接对应标识，可以通过这个标识去找对应的 SendArg
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.ServerVersion">
+            <summary>
+            服务端版本，通过这个可以确认当前Socket服务版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.ClientVersion">
+            <summary>
+            客户端版本 可以根据这个来 确认 发送信息版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.ClientId">
+            <summary>
+            当前链接 K3CloudManager 标识
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.EndIp">
+            <summary>
+            终端IP
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.LastActive">
+            <summary>
+            活跃时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.ConnectTime">
+            <summary>
+            链接时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.HeadLength">
+            <summary>
+            包头长度
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.IsGetSign">
+            <summary>
+            是否获取到标志位
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.Version">
+            <summary>
+            数据版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.ReciveSocketHeader">
+            <summary>
+            包头具体信息，然后根据包头
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs.ReciveData">
+            <summary>
+            当次传输结果
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.Send(System.String,System.Int32,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            发送消息核心类
+            </summary>
+            <param name="msg"></param>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.ServerVersion">
+            <summary>
+            服务端版本，通过这个可以确认当前Socket服务版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.ClientVersion">
+            <summary>
+            客户端版本 可以根据这个来 确认 发送信息版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.Guid">
+            <summary>
+            与接收Arg一致的发送Arg
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.ClientId">
+            <summary>
+            客户端的ClientId
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.LastActive">
+            <summary>
+            最后信息发送时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.CreateTime">
+            <summary>
+            创建时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.EndIp">
+            <summary>
+            终端IP
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSendSocketArgs.IsUse">
+            <summary>
+            是否在使用中
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSocketHeader.DZ">
+            <summary>
+            正文长度
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSocketHeader.HA">
+            <summary>
+            对象Hash
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSocketHeader.HB">
+            <summary>
+            是否心跳数据，心跳数据不用做处理
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSocketHeader.WK">
+            <summary>
+            当前是否在进行安装
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.K3CloudSocketHeader.SG">
+            <summary>
+            签名
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketClientManager.sendEventArgs">
+            <summary>
+            专用于发送的 SocketEventArgs
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketClientManager.receiveEventArgs">
+            <summary>
+            专用于接收信息的  SocketEventArgs
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketClientManager.OperHander">
+            <summary>
+            接收消息处理事件
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketClientManager.connected">
+            <summary>
+            SocketManager 内部使用链接状态标识
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.#ctor(System.String,System.Int32)">
+            <summary>
+            初始化客户端socket
+            </summary>
+            <param name="ip"></param>
+            <param name="port"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.Connect">
+            <summary>
+            连接到主机
+            </summary>
+            <returns>0.连接成功, 其他值失败,参考SocketError的值列表</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.OnConnect(System.Object,System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            socket 链接 然后初始化 监听 SocketEventArgs,通过监听 SocketEventArgs处理事件
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.ProcessReceive(System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            数据接收事件，这里只负责数据的接收并异步发起数据处理方案
+            不马上回应
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.ReciveHand(System.String,System.String,System.Int32)">
+            <summary>
+            收到消息的处理方案，这里是异步的
+            </summary>
+            <param name="guid"></param>
+            <param name="retMsg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.ProcessSend(System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            发送完成事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.IO_Completed(System.Object,System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            Socket一次接收/发送完成事件
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.OnSendCompleted(System.Object,System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            当Socket上的发送或接收请求被完成时，调用此函数
+            </summary>
+            <param name="sender">激发事件的对象</param>
+            <param name="e">与发送或接收完成操作相关联的SocketAsyncEventArg对象</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketClientManager.Disconnect">
+            <summary>
+            主动断开与服务器链接
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SocketClientManager.Connected">
+            <summary>
+            当前连接状态
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SocketMessageHandler_1">
+            <summary>
+            Version 1 版本 message处理方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketMessageHandler_1.ReciveHandler(Kingdee.BOS.Install.Core.K3CloudReciveSocketArgs)">
+            <summary>
+            接收数据处理方案
+            </summary>
+            <param name="reciveHandler"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketMessageHandler_1.FormateMsg(System.String,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            发送消息
+            </summary>
+            <param name="msg"></param>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager._maxClient">
+            <summary>
+            服务器程序允许的最大客户端连接数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager._serverSock">
+            <summary>
+            监听Socket，用于接受客户端的连接请求
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager._clientCount">
+            <summary>
+            当前的连接的客户端数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager._bufferSize">
+            <summary>
+            用于每个I/O Socket操作的缓冲区大小
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager._maxAcceptedClients">
+            <summary>
+            信号量
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager.ListClient">
+            <summary>
+            接收客户端 socket
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager.ListSendArgs">
+            <summary>
+            发送客户端 socket
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager.OperHander">
+            <summary>
+            接收消息处理事件
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager.HeartBitOperHander">
+            <summary>
+            回应心跳线处理
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SocketServiceManager.CloseSocketEvent">
+            <summary>
+            关闭Socket连接事件
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.#ctor(System.Int32,System.Int32)">
+            <summary>
+            异步IOCP SOCKET服务器
+            </summary>
+            <param name="listenPort">监听的端口</param>
+            <param name="maxClient">最大的客户端数量</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.#ctor(System.Net.IPEndPoint,System.Int32)">
+            <summary>
+            异步Socket TCP服务器
+            </summary>
+            <param name="localEP">监听的终结点</param>
+            <param name="maxClient">最大客户端数量</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.#ctor(System.Net.IPAddress,System.Int32,System.Int32)">
+            <summary>
+            异步Socket TCP服务器
+            </summary>
+            <param name="localIPAddress">监听的IP地址</param>
+            <param name="listenPort">监听的端口</param>
+            <param name="maxClient">最大客户端数量</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.Start">
+            <summary>
+            启动
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.Stop">
+            <summary>
+            停止服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.StartAccept(System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            从客户端开始接受一个连接操作
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.OnAcceptCompleted(System.Object,System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            accept 操作完成时回调函数
+            </summary>
+            <param name="sender">Object who raised the event.</param>
+            <param name="e">SocketAsyncEventArg associated with the completed accept operation.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.ProcessAccept(System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            监听Socket接受处理
+            </summary>
+            <param name="e">SocketAsyncEventArg associated with the completed accept operation.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.ReciveHand(System.String,System.String,System.Int32)">
+            <summary>
+            收到消息的处理方案，这里是异步的
+            </summary>
+            <param name="guid"></param>
+            <param name="retMsg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.ProcessSend(System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            发送完成时处理函数
+            </summary>
+            <param name="e">与发送完成操作相关联的SocketAsyncEventArg对象</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.ProcessReceive(System.Net.Sockets.SocketAsyncEventArgs)">
+             <summary>
+            接收完成时处理函数
+             </summary>
+             <param name="e">与接收完成操作相关联的SocketAsyncEventArg对象</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.OnIOCompleted(System.Object,System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            当Socket上的发送或接收请求被完成时，调用此函数
+            </summary>
+            <param name="sender">激发事件的对象</param>
+            <param name="e">与发送或接收完成操作相关联的SocketAsyncEventArg对象</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.OnSendCompleted(System.Object,System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            当Socket上的发送或接收请求被完成时，调用此函数
+            </summary>
+            <param name="sender">激发事件的对象</param>
+            <param name="e">与发送或接收完成操作相关联的SocketAsyncEventArg对象</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.CloseClientSocket(System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            关闭socket连接
+            </summary>
+            <param name="e">SocketAsyncEventArg associated with the completed send/receive operation.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.CloseClientSocket(System.Net.Sockets.Socket,System.Net.Sockets.SocketAsyncEventArgs)">
+            <summary>
+            关闭socket连接
+            </summary>
+            <param name="s"></param>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.Dispose">
+            <summary>
+            Performs application-defined tasks associated with freeing, 
+            releasing, or resetting unmanaged resources.
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SocketServiceManager.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources
+            </summary>
+            <param name="disposing"><c>true</c> to release 
+            both managed and unmanaged resources; <c>false</c> 
+            to release only unmanaged resources.</param>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SocketServiceManager.IsRunning">
+            <summary>
+            服务器是否正在运行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SocketServiceManager.Address">
+            <summary>
+            监听的IP地址
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.SocketServiceManager.Port">
+            <summary>
+            监听的端口
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.IRequestTaskService.RequestHander(System.String,Kingdee.BOS.Install.Core.CloudSocketRequest)">
+            <summary>
+            获取传入的信息，进行业务处理，返回处理成功失败以及处理结果信息
+            </summary>
+            <param name="RequestMsg"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.RequestSocketResult">
+            <summary>
+            请求处理返回结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequestSocketResult.IsSuccess">
+            <summary>
+            是否成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequestSocketResult.ResponseObject">
+            <summary>
+            返回结果，进行回传
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.RequestSocketResult.ErrorMsg">
+            <summary>
+            错误信息，进行回传
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.DCSyncCompact">
+            <summary>
+            封装DataCenterInfo和SyncRecord，与CDP通信传输JSON
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.ISyncRecord">
+            <summary>
+            同步记录接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ISyncRecord.BeginUpload">
+            <summary>
+            开始上传
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ISyncRecord.UploadFullDCInfo(Kingdee.BOS.DataCenterInfo.UploadFullDCInfo)">
+            <summary>
+            上传完整的帐套信息
+            <param name="fullDCInfo"></param>
+            </summary>
+            <returns>true：上传成功；false：上传失败</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ISyncRecord.ChangeUploadDate(System.String,System.Nullable{System.DateTime})">
+            <summary>
+            上传后更新上传时间
+            </summary>
+            <param name="datacenterId"></param>
+            <param name="uploadDate"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ISyncRecord.EndUpload">
+            <summary>
+            结束上传
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.ISyncRecord.SyncFullDCInfo(System.String,System.String,System.String)">
+            <summary>
+            同步完整帐套信息
+            </summary>
+            <param name="mcUrl"></param>
+            <param name="dataCenterId"></param>
+            <param name="ptNo"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.OpenBaseResponse">
+            <summary>
+            与CDP通讯，返回结果Model
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SyncRecordAdapter">
+            <summary>
+            安装日志适配器, 提供队列实现
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SyncRecordAdapter.syncInstance">
+            <summary>
+            单例对象
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SyncRecordAdapter.syncLock">
+            <summary>
+             创建单例对象时的锁控制
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SyncRecordAdapter.syncQueue">
+            <summary>
+            同步队列
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordAdapter.ChangeUploadDate(System.String,System.Nullable{System.DateTime})">
+            <summary>
+            上传后更新上传时间的具体方法
+            </summary>
+            <param name="dataCenterId"></param>
+            <param name="uploadDate"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordAdapter.SyncFullDCInfo(System.String,System.String,System.String)">
+            <summary>
+            同步完整帐套信息的具体方法
+            </summary>
+            <param name="mcUrl"></param>
+            <param name="dataCenterId"></param>
+            <param name="ptNo"></param>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SyncRecordAdapter.queueOutLock">
+            <summary>
+            出队时的锁控制
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SyncRecordAdapter.queueRollLock">
+            <summary>
+            轮询队列时的锁控制
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.SyncRecordAdapter.syncQueueEnable">
+            <summary>
+            是否处理同步队列
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordAdapter.UploadFullDCInfo(Kingdee.BOS.DataCenterInfo.UploadFullDCInfo)">
+            <summary>
+            上传完整的帐套信息
+            </summary>
+            <param name="dcInfo"></param>
+            <param name="syncRecords"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordAdapter.BeginUpload">
+            <summary>
+             开始记日志
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordAdapter.Do">
+            <summary>
+            开始监听日志队列, 有队列出队则进行操作
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordAdapter.EndUpload">
+            <summary>
+            结束日志记录
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordAdapter.Dispose">
+            <summary>
+            释放方法
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordAdapter.Close">
+            <summary>
+            关闭队列
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SyncRecordHelper">
+            <summary>
+            对外提供调用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordHelper.UploadFullDCInfo(Kingdee.BOS.DataCenterInfo.UploadFullDCInfo)">
+            <summary>
+            上传完整的帐套信息
+            </summary>
+            <param name="fullDCInfo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordHelper.SyncFullDCInfo(System.String,System.String,System.String)">
+            <summary>
+            同步完整帐套信息的具体实现
+            </summary>
+            <param name="mcUrl"></param>
+            <param name="dataCenterId"></param>
+            <param name="ptNo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordImpl.CreateInstance">
+            <summary>
+            单例创建方法
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordImpl.ChangeUploadDate(System.String,System.Nullable{System.DateTime})">
+            <summary>
+            上传后更新上传时间的具体实现
+            </summary>
+            <param name="dataCenterId"></param>
+            <param name="uploadDate"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SyncRecordImpl.SyncFullDCInfo(System.String,System.String,System.String)">
+            <summary>
+            同步完整帐套信息的具体实现
+            </summary>
+            <param name="mcUrl">管理中心地址</param>
+            <param name="dataCenterId"></param>
+            <param name="ptNo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.DeployCenterHelper.LoadPkgDef(System.String)">
+            <summary>
+            装载包定义信息
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="file"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.DeployCenterHelper.LoadFromOldPkgDef(Kingdee.BOS.Package.ProductModel.CompositePackage,System.Xml.XmlNode)">
+            <summary>
+            从旧的包定义中读取数据
+            </summary>
+            <param name="cp"></param>
+            <param name="node"></param>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.PreInstallValidateHelper.NUMBERSPATTERN">
+            <summary>
+            数字正则表达式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.PreInstallValidateHelper.CHARACTERSPATTERN">
+            <summary>
+            字母正则表达式
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.PreInstallValidateHelper.SPECIALCHARSPATTERN">
+            <summary>
+            特殊字符正则表达式
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PreInstallValidateHelper.VerifySignature(Kingdee.BOS.Package.ProductModel.SignVerifyContent,Kingdee.BOS.Package.ProductModel.Signature)">
+            <summary>
+            安装前校验安装包签名
+            </summary>
+            <param name="verfiySign"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PreInstallValidateHelper.VerifyGYCustoms(Kingdee.BOS.Install.Core.MCInfo)">
+            <summary>
+            管易用户检查
+            </summary>
+            <param name="mcInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PreInstallValidateHelper.VerifyModules(System.String)">
+            <summary>
+            许可中是否判断购买相关模块
+            </summary>
+            <param name="mcInfo"></param>
+            <returns></returns>
+            
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PreInstallValidateHelper.CopyFile(System.String,System.String,System.String[],Kingdee.BOS.Install.Core.ValidateInstallResult)">
+            <summary>
+            从源目录拷贝文件到指定目录
+            </summary>
+            <param name="sourceDir"></param>
+            <param name="desDir"></param>
+            <param name="files"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PreInstallValidateHelper.UnKingdeePreInstallValidate(Kingdee.BOS.Install.Core.MCInfo,Kingdee.BOS.Install.Core.PkgTopview)">
+            <summary>
+            非金蝶 安装包 校验
+            </summary>
+            <param name="pkgTopView"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PreInstallValidateHelper.OnLineValidateUpgrade(Kingdee.BOS.Install.Core.ValidateInstallResult,Kingdee.BOS.Install.Core.PkgTopview)">
+            <summary>
+            在线较验
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PreInstallValidateHelper.OffLineValidateUpgrade(Kingdee.BOS.Install.Core.ValidateInstallResult)">
+            <summary>
+            离线校验
+            </summary>
+            <param name="ret"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.PreInstallValidateHelper.VerifyProduct(Kingdee.BOS.Install.Core.PkgTopview,Kingdee.BOS.Install.Core.MCInfo)">
+            <summary>
+            判断安装包与补丁包是否匹配
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PreInstallValidateHelper.InstallPathForLS">
+            <summary>
+            安装目录
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.PreInstallValidateHelper.InstallPath">
+            <summary>
+            安装目录
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.RegistryConst">
+            <summary>
+            注册表访问帮助器
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.RegistryConst.K3CloudRegKey32">
+            <summary>
+            产品注册表目录
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.RegistryConst.K3CloudRegKeyWebSite">
+            <summary>
+            WebSite注册目录
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SiteInfoAnalyzer">
+            <summary>
+             站点分析器
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SiteInfoAnalyzer.GetSiteDisplayName(Kingdee.BOS.Install.Core.SiteInfo)">
+            <summary>
+            获取站点名称, 仅适用于ManageService模块调用
+            </summary>
+            <param name="site"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SiteInfoAnalyzer.GetBaseSiteName(Kingdee.BOS.Install.Core.SiteInfo)">
+            <summary>
+             获取基本站点名称
+            </summary>
+            <param name="site"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.SiteInfoLoader">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SiteInfoLoader.Load(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="file"></param>
+            <param name="k3CloudInstallPath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.SiteInfoLoader.ReadXmlToObject``1(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="type"></param>
+            <param name="xmlfile"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebApi.ApiClient">
+            <summary>
+            WebApi客户端
+            需要支持Https协议则需要生成两个客户端
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.#ctor(System.String)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="serverUrl">服务器地址</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.CreateInstance(System.String)">
+            <summary>
+            创建单例
+            </summary>
+            <param name="serverUrl"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.#ctor(System.String,Kingdee.BOS.Install.Core.WebApi.FailCallbackHandler)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="serverUrl">服务器地址</param>
+            <param name="defaultfailcallback">缺省异常处理回调函数</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.CreateAsyncRequest(System.String,System.Object[])">
+            <summary>
+            创建异步RPC请求
+            </summary>
+            <param name="servicename">服务名称</param>
+            <param name="parameters">参数</param>
+            <returns>请求</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.CreateRequest(System.String,System.Object[])">
+            <summary>
+            创建同步RPC请求
+            </summary>
+            <param name="servicename">服务名称</param>
+            <param name="parameters">参数</param>
+            <returns>请求</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.CreateProgressQuery(System.String)">
+            <summary>
+            创建进度查询请求
+            </summary>
+            <param name="reqId">请求Id</param>
+            <returns>请求</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.Logout">
+            <summary>
+            注销
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.Login(System.String,System.String,System.String,System.Int32)">
+            <summary>
+            登陆验证
+            </summary>
+            <param name="dbId"></param>
+            <param name="userName"></param>
+            <param name="password"></param>
+            <param name="lcid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.ValidateLogin(System.String,System.String,System.String,System.Int32)">
+            <summary>
+            登陆验证
+            </summary>
+            <param name="dbId"></param>
+            <param name="userName"></param>
+            <param name="password"></param>
+            <param name="lcid"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.Execute``1(System.String,System.Object[])">
+            <summary>
+            执行RPC
+            </summary>
+            <typeparam name="T">返回类型</typeparam>
+            <param name="servicename">服务名称</param>
+            <param name="parameters">服务入口参数</param>
+            <returns>执行结果</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.Execute``1(System.String,System.Object[],Kingdee.BOS.Install.Core.WebApi.FailCallbackHandler,System.Int32)">
+            <summary>
+            执行RPC
+            </summary>
+            <typeparam name="T">返回类型</typeparam>
+            <param name="servicename">服务名称</param>
+            <param name="parameters">服务入口参数</param>
+            <param name="failcallback">请求失败或异常回调函数</param>
+            <param name="timeout">请求超时设置，单位：秒</param>
+            <returns>执行结果</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.Call(Kingdee.BOS.Install.Core.WebApi.ApiRequest,Kingdee.BOS.Install.Core.WebApi.FailCallbackHandler)">
+            <summary>
+            执行请求
+            </summary>
+            <param name="request">请求</param>
+            <param name="failcallback">请求失败或异常回调函数</param>
+            <returns>请求相应Json文本</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.Call``1(Kingdee.BOS.Install.Core.WebApi.ApiRequest,Kingdee.BOS.Install.Core.WebApi.FailCallbackHandler)">
+            <summary>
+            执行请求
+            </summary>
+            <typeparam name="T">返回类型</typeparam>
+            <param name="request">请求</param>
+            <param name="failcallback">请求失败或异常回调函数</param>
+            <returns>执行结果</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.ReportInstallLog(Kingdee.BOS.Install.Core.ReportInstallerArg)">
+            <summary>
+            直接报告给MC
+            </summary>
+            <param name="MCServiceUrl"></param>
+            <param name="arg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.CompleteInstall(Kingdee.BOS.Install.Core.CompleteInstallArg)">
+            <summary>
+            异常中断,安装结束
+            </summary>
+            <param name="arg"></param>
+            <param name="completeArg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.GetGlobalDCId(System.String)">
+            <summary>
+            获取全局数据中心ID
+            </summary>
+            <param name="dcId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiClient.SyncFullDCInfo(System.String,System.String)">
+            <summary>
+            同步完整帐套信息
+            </summary>
+            <param name="dataCenterId"></param>
+            <param name="ptNo"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebApi.FailCallbackHandler">
+            <summary>
+            异常委托
+            </summary>
+            <param name="ex"></param>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebApi.ApiRequest">
+            <summary>
+            WebApi请求
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebApi.JsonObject">
+            <summary>
+            Json对象
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonObject.#ctor">
+            <summary>
+            构造
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonObject.Parse(System.String)">
+            <summary>
+            解析Json串为JsonObject
+            </summary>
+            <param name="json">Json字符串</param>
+            <returns>JsonObject对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonObject.Deserialize``1(System.String)">
+            <summary>
+            反序列化
+            规范：String、Enum、Byte、Int、Long、Decimal、DateTime,Bool不反序列化，其余类型才进行反序列化
+            </summary>
+            <typeparam name="T">目标对象类型</typeparam>
+            <param name="json">Json字符串</param>
+            <returns>目标对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonObject.SetValue(System.String,System.Object)">
+            <summary>
+            设置属性值
+            </summary>
+            <param name="prop">属性名称</param>
+            <param name="v">属性值</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonObject.GetValue``1(System.String)">
+            <summary>
+            获取属性值
+            </summary>
+            <typeparam name="T">类型</typeparam>
+            <param name="prop">属性名</param>
+            <returns>属性值</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonObject.GetEnumerator">
+            <summary>
+            获取迭代器
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonObject.ToString">
+            <summary>
+            转换为Json字符串
+            </summary>
+            <returns>Json串</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiRequest.#ctor(System.String,System.Boolean,System.Text.Encoding,System.Net.CookieContainer)">
+            <summary>
+            构造
+            </summary>
+            <param name="serverUrl">服务器地址</param>
+            <param name="async">是否异步</param>
+            <param name="encoder">编码</param>
+            <param name="cookies">Cookie容器</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiRequest.ToJsonString">
+            <summary>
+            转换为Json串
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ApiRequest.Abort">
+            <summary>
+            终止请求
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ApiRequest.IsAsync">
+            <summary>
+            是否为异步请求
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ApiRequest.CookiesContainer">
+            <summary>
+            Cookie容器
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ApiRequest.Encoder">
+            <summary>
+            编码方式
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ApiRequest.ServerUrl">
+            <summary>
+            服务器地址
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ApiRequest.ServiceUri">
+            <summary>
+            服务URL
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ApiRequest.RequestId">
+            <summary>
+            请求Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ApiRequest.AutoGetLastProgress">
+            <summary>
+            当请求完成时，是否自动回去最后的进度信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebApi.ApiRequest.SecurityProtocolTypeEnum">
+            <summary>
+            Custom SecurityProtocolType
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ApiRequest.SecurityProtocolTypeEnum.Ssl3">
+            <summary>
+            SSL3
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ApiRequest.SecurityProtocolTypeEnum.Tls">
+            <summary>
+            TLS 1.0
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ApiRequest.SecurityProtocolTypeEnum.Tls11">
+            <summary>
+            TLS 1.1
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ApiRequest.SecurityProtocolTypeEnum.Tls12">
+            <summary>
+            TLS 1.2
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebApi.AsyncResult`1">
+            <summary>
+            异步执行结果
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.AsyncResult`1.Successful">
+            <summary>
+            是否执行成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.AsyncResult`1.ReturnValue">
+            <summary>
+            返回值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.AsyncResult`1.Exception">
+            <summary>
+            RPC服务调用异常信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper">
+            <summary>
+            服务端异常信息封装
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.#ctor">
+            <summary>
+            构造
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.WrapEx(System.Exception)">
+            <summary>
+            将Exception转换为ExceptionWrapper对象
+            </summary>
+            <param name="ex">源对象</param>
+            <returns>目标对象</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.IsEmpty">
+            <summary>
+            是否为空
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.Data">
+            <summary>
+            数据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.HelpLink">
+            <summary>
+            帮助链接
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.Message">
+            <summary>
+            消息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.Source">
+            <summary>
+            产生异常的对象或应用名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.StackTrace">
+            <summary>
+            异常堆栈
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.TargetSite">
+            <summary>
+            抛出异常的方法
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Install.CoreWebApi.ExceptionWrapper.ExceptionType">
+            <summary>
+            异常类型
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebApi.JsonArray">
+            <summary>
+            Json对象数组
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.JsonArray.jarray">
+            <summary>
+            The jarray
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonArray.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Kingdee.BOS.Install.Core.WebApi.JsonArray"/> class.
+            </summary>
+            <param name="json">The json.</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonArray.#ctor">
+            <summary>
+            构造
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonArray.Parse(System.String)">
+            <summary>
+            将字符串解析为JsonArray
+            </summary>
+            <param name="json">Json字符串</param>
+            <returns>JsonArray对象</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonArray.ConvertTo``1">
+            <summary>
+            元素类型转换
+            </summary>
+            <typeparam name="T">目标类型</typeparam>
+            <returns>转换结果</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonArray.GetEnumerator">
+            <summary>
+            获取迭代器
+            </summary>
+            <returns>A <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonArray.System#Collections#IEnumerable#GetEnumerator">
+            <summary>
+            Returns an enumerator that iterates through a collection.
+            </summary>
+            <returns>An <see cref="T:System.Collections.IEnumerator"/> object that can be used to iterate through the collection.</returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonArray.ToString">
+            <summary>
+            将JsonArray对象转换为Json字符串
+            </summary>
+            <returns>A <see cref="T:System.String"/> that represents this instance.</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.JsonConvert.SerializeObject(System.Object)">
+            <summary>
+            
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Install.Core.WebApi.ServiceException">
+            <summary>
+            服务调用异常
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ServiceException.apiClientErrorCode">
+            <summary>
+            客户端或通讯异常编号
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ServiceException.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ServiceException.#ctor(System.Int32,System.String,System.Exception)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="code">异常编码</param>
+            <param name="message">异常提示信息</param>
+            <param name="ex">内部异常</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ServiceException.#ctor(System.String)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="message">异常提示信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ServiceException.#ctor(System.Int32,System.String)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="code">异常编码</param>
+            <param name="message">异常提示信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ServiceException.#ctor(System.Exception)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="ex">内部异常</param>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ServiceException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Kingdee.BOS.Install.Core.WebApi.ServiceException"/> class with serialized data.
+            </summary>
+            <param name="info">The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown.</param>
+            <param name="context">The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that holds the contextual information about the source or destination.</param>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ServiceException.errorCode">
+            <summary>
+            The error code
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ServiceException.message">
+            <summary>
+            The message
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ServiceException.stackTrace">
+            <summary>
+            The stack trace
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ServiceException.data">
+            <summary>
+            The data
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Install.Core.WebApi.ServiceException._httpCode">
+            <summary>
+            The _HTTP code
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ServiceException.GetHttpCode">
+            <summary>
+            Http状态码
+            </summary>
+            <returns>A non-zero HTTP code representing the exception or the <see cref="P:System.Exception.InnerException" /> code; otherwise, HTTP response status code 500.</returns>
+        </member>
+        <member name="M:Kingdee.BOS.Install.Core.WebApi.ServiceException.GetLastInnerEx">
+            <summary>
+            获取服务端最后一个异常信息
+            </summary>
+            <returns>ExceptionWrapper.</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.ClassName">
+            <summary>
+            类名
+            </summary>
+            <value>The name of the class.</value>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.ExceptionMethod">
+            <summary>
+            异常产生的方法
+            </summary>
+            <value>The exception method.</value>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.ErrorCode">
+            <summary>
+            异常信息，-1为WepApi客户端异常或通讯异常
+            </summary>
+            <value>The error code.</value>
+            <returns>The HRESULT of the error.</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.HelpLink">
+            <summary>
+            帮助链接
+            </summary>
+            <value>The help link.</value>
+            <returns>The Uniform Resource Name (URN) or Uniform Resource Locator (URL).</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.Message">
+            <summary>
+            x提示信息
+            </summary>
+            <value>The message.</value>
+            <returns>The error message that explains the reason for the exception, or an empty string("").</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.Source">
+            <summary>
+            产生异常的对象或应用名
+            </summary>
+            <value>The source.</value>
+            <returns>The name of the application or the object that causes the error.</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.StackTrace">
+            <summary>
+            异常堆栈
+            </summary>
+            <value>The stack trace.</value>
+            <returns>A string that describes the immediate frames of the call stack.</returns>
+            <PermissionSet>
+              <IPermission class="System.Security.Permissions.FileIOPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" version="1" PathDiscovery="*AllFiles*" />
+            </PermissionSet>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.Data">
+            <summary>
+            数据
+            </summary>
+            <value>The data.</value>
+            <returns>An object that implements the <see cref="T:System.Collections.IDictionary" /> interface and contains a collection of user-defined key/value pairs. The default is an empty collection.</returns>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.Handled">
+            <summary>
+            异常是否处理，如果不希望异常再次抛出，需要在处理程序中将该值设置为True
+            </summary>
+            <value><c>true</c> if handled; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:Kingdee.BOS.Install.Core.WebApi.ServiceException.InnerExWrapper">
+            <summary>
+            服务端执行时内部异常
+            </summary>
+            <value>The inner ex wrapper.</value>
+        </member>
+    </members>
+</doc>

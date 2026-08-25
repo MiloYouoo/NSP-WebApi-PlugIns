@@ -92,13 +92,15 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory
                     entryWarehouseCode = warehouseCode;
                 }
 
+                string entryId = ReadString(row, "EntryId");
                 string produceDate = string.Empty;
                 string expiryDate = string.Empty;
-                LoadInboundDates(ctx, entryTable, billId, ReadString(row, "EntryId"), out produceDate, out expiryDate);
+                LoadInboundDates(ctx, entryTable, billId, entryId, out produceDate, out expiryDate);
+                string stockStatusName = LoadStockStatusName(ctx, entryTable, billId, entryId, localeId);
 
                 entries.Add(new MesInventoryEntryDbRow
                 {
-                    EntryId = ReadString(row, "EntryId"),
+                    EntryId = entryId,
                     LineNo = ReadString(row, "LineNo"),
                     MaterialCode = LoadMaterialNumber(ctx, materialId),
                     UnitName = LoadUnitName(ctx, unitId, localeId),
@@ -106,6 +108,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory
                     BatchNo = LoadLotNumber(ctx, lotId),
                     ProduceDate = produceDate,
                     ExpiryDate = expiryDate,
+                    StockStatusName = stockStatusName,
                     Remark = string.Empty
                 });
             }
@@ -174,6 +177,68 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Inventory
             {
                 // 部分环境无生产日期/有效期字段，忽略即可
             }
+        }
+
+        /// <summary>读取明细库存状态中文名称（FSTOCKSTATUSID → T_BD_STOCKSTATUS_L.FNAME）。</summary>
+        private static string LoadStockStatusName(
+            Context ctx,
+            string entryTable,
+            string billId,
+            string entryId,
+            int localeId)
+        {
+            if (string.IsNullOrWhiteSpace(entryId))
+            {
+                return string.Empty;
+            }
+
+            string statusId = string.Empty;
+            try
+            {
+                string sql = string.Format(
+                    "SELECT FSTOCKSTATUSID AS StockStatusId FROM {0} WHERE FID = {1} AND FENTRYID = {2}",
+                    entryTable,
+                    billId,
+                    entryId);
+                DynamicObjectCollection rows = DBUtils.ExecuteDynamicObject(ctx, sql);
+                if (rows != null && rows.Count > 0)
+                {
+                    statusId = ReadString(rows[0], "StockStatusId");
+                }
+            }
+            catch
+            {
+                return string.Empty;
+            }
+
+            return ResolveStockStatusName(ctx, statusId, localeId);
+        }
+
+        private static string ResolveStockStatusName(Context ctx, string statusId, int localeId)
+        {
+            if (string.IsNullOrWhiteSpace(statusId))
+            {
+                return string.Empty;
+            }
+
+            try
+            {
+                string nameSql = string.Format(
+                    "SELECT FNAME AS Result FROM T_BD_STOCKSTATUS_L WHERE FSTOCKSTATUSID = {0} AND FLOCALEID = {1}",
+                    statusId,
+                    localeId);
+                string name = QuerySingleResult(ctx, nameSql);
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    return name;
+                }
+            }
+            catch
+            {
+                // 多语言表不可用时不再回退编码，MES 需要中文名称
+            }
+
+            return string.Empty;
         }
 
         private static string LoadMaterialNumber(Context ctx, string materialId)

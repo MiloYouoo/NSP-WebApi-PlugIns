@@ -1,0 +1,634 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.Guard.Entity</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.BOS.Guard.Entity.CallInstruction">
+            <summary>
+            检测指令
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CallInstruction.Ope">
+            <summary>
+            操作名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CallInstruction.Paras">
+            <summary>
+            参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CallInstruction.IsAsyn">
+            <summary>
+            是否异步执行bool型
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.AsyncWrokerStartResult">
+            <summary>
+            异步任务启动结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWrokerStartResult.Handle">
+            <summary>
+            任务句柄
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWrokerStartResult.Code">
+            <summary>
+            启动失败编码
+            用户未登录:0
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWrokerStartResult.Message">
+            <summary>
+            消息内容
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWrokerStartResult.IsSuccessed">
+            <summary>
+            是否启动成功
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.AsyncWorkerResult">
+            <summary>
+            异步任务结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWorkerResult.Handle">
+            <summary>
+            任务句柄
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWorkerResult.DetectionResultId">
+            <summary>
+            检测结果ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWorkerResult.IsCompleted">
+            <summary>
+            任务是否结束
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWorkerResult.IsSuccessed">
+            <summary>
+            调用是否成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWorkerResult.Message">
+            <summary>
+            消息内容
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AsyncWorkerResult.Code">
+            <summary>
+            编码
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.CheckItemVerInfo">
+            <summary>
+            检查项信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemVerInfo.TotalVerNo">
+            <summary>
+            检测项总版本信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemVerInfo.checkItemVerNos">
+            <summary>
+            每个检测项版本信息
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.CallResultCodeConst">
+            <summary>
+            指令调用结果编码
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.CallResultCodeConst.AUTHUSER_ERROR_CODE">
+            <summary>
+            用户身份验证失败
+            用户未登录
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.CallResultCodeConst.FUN_PER_ERROR_CODE">
+            <summary>
+            功能权限验证失败
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.CallResultCodeConst.CALL_MAX_COUNT_OUT_CODE">
+            <summary>
+            指令调用最大次数超出
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.CallResultCodeConst.CALL_GUARD_SITE_CON_ERROR_CODE">
+            <summary>
+            星空卫士站点连接失败
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.CallResultCodeConst.CALL_UPGRADE_CSCON_ERROR_CODE">
+            <summary>
+            指令调用更新，云服务连接失败错误编码
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.AbstactItemResult">
+            <summary>
+            检测项结果
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.Entity.AbstactItemResult.#ctor">
+            <summary>
+            构造函数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AbstactItemResult.Id">
+            <summary>
+            检测项ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AbstactItemResult.IsSuccessed">
+            <summary>
+            是否检测成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AbstactItemResult.Message">
+            <summary>
+            检测结果信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AbstactItemResult.ErrorMessage">
+            <summary>
+            异常信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AbstactItemResult.Code">
+            <summary>
+            检测结果编码
+            0:正常
+            1:检测项检测异常
+            2:检测项对象创建失败
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AbstactItemResult.ElapsedMS">
+            <summary>
+            耗时(毫秒)
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AbstactItemResult.BeginTime">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.AbstactItemResult.EndTime">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult">
+            <summary>
+            检测日志
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult.Id">
+            <summary>
+            内码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult.DetectTime">
+            <summary>
+            检测时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult.DetectTypeName">
+            <summary>
+            检测类别
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult.ExecuteType">
+            <summary>
+            执行方式 0-自动执行 1-手动执行
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult.Result">
+            <summary>
+            检测结果 0-无异常 1-有异常 
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult.DetailLog">
+            <summary>
+            详情日志
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult.WorkId">
+            <summary>
+            执行句柄
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectResult.DetectDetail">
+            <summary>
+            检测明细
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail">
+            <summary>
+            检测日志详情
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.Id">
+            <summary>
+            内码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.ResultId">
+            <summary>
+            检测日志内码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.DetectName">
+            <summary>
+            检测项名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.DetectNumber">
+            <summary>
+            检测项编码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.ItemId">
+            <summary>
+            检测项ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.DetectTypeName">
+            <summary>
+            检测项类别
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.DetailResult">
+            <summary>
+            结果状态：
+            通过：1
+            失败：-1
+            未知：2
+            无需修复：0
+            </summary>
+        </member>
+        <!-- 对于成员“P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.RepairSuggest”忽略有格式错误的 XML 注释 -->
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.RepairLink">
+            <summary>
+            修复链接
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.DetectDsc">
+            <summary>
+            检测详情日志
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.BeginTime">
+            <summary>
+            开始时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.EndTime">
+            <summary>
+            结束时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.Message">
+            <summary>
+            检测项执行的返回结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.Result.GuardDetectDetail.ErrorMessage">
+            <summary>
+            检测错误消息
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDInitThreadArgs.ThreadAction">
+            <summary>
+            线程方法体
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDInitThreadArgs.ErrorCallBack">
+            <summary>
+            线程异常回调函数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDInitThreadArgs.PackageId">
+            <summary>
+            线程分组ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDInitThreadArgs.Id">
+            <summary>
+            线程ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDInitThreadArgs.TimeOut">
+            <summary>
+            线程超时时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadCallBackArgs.Id">
+            <summary>
+            线程Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadCallBackArgs.PackageId">
+            <summary>
+            线程包Id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadCallBackArgs.Message">
+            <summary>
+            线程结束回调说明
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadCallBackArgs.IsSuccessed">
+            <summary>
+            线程是否成功执行完成
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadStateArgs.ErrorCallBack">
+            <summary>
+            线程异常回调函数
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadStateArgs.KDThreadParaItem">
+            <summary>
+            线程初始化参数对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadStateArgs.PackageId">
+            <summary>
+            线程分组ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadStateArgs.Id">
+            <summary>
+            线程ID
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadStateArgs.Thread">
+            <summary>
+            线程实体对象
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadStateArgs.StartTime">
+            <summary>
+            线程开始时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.KDThreadEntity.KDThreadStateArgs.TimeOut">
+            <summary>
+            线程超时时间
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.MapUtils">
+            <summary>
+            map utils
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.Guard.Entity.MapUtils.Convert(Kingdee.BOS.Guard.Entity.CheckItemResult)">
+            <summary>
+            检测项信息转换
+            </summary>
+            <param name="checkItemResult"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.DetectionCallResult">
+            <summary>
+            检测调用结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.DetectionCallResult.IsPartSuccessed">
+            <summary>
+            是否部分检测成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.DetectionCallResult.IsSuccessed">
+            <summary>
+            是否检测成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.DetectionCallResult.Message">
+            <summary>
+            信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.DetectionCallResult.ItemResults">
+            <summary>
+            项目结果列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.DetectionCallResult.Code">
+            <summary>
+            消息识别码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.DetectionCallResult.ElapsedMS">
+            <summary>
+            耗时(毫秒)
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.BuildVersionResult.id">
+            <summary>
+            内码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.BuildVersionResult.buildNo">
+            <summary>
+            构建版本号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.BuildVersionResult.descNo">
+            <summary>
+            描述号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.BuildVersionResult.status">
+            <summary>
+            状态
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.BuildVersionResult.autoGetTime">
+            <summary>
+            获取时间
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.id">
+            <summary>
+            id
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.number">
+            <summary>
+            编码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.name">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.checkDetails">
+            <summary>
+            检测详情
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.offLineCheck">
+            <summary>
+            是否脱机检测
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.infoSecurity">
+            <summary>
+            信息安全
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.checkItemVersionNo">
+            <summary>
+            检测项版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.usePublicCloud">
+            <summary>
+            是否适合公有云版
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.checkPoint">
+            <summary>
+            检测项检测点
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.symptomDesc">
+            <summary>
+            症状描述
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.isAutoFix">
+            <summary>
+            自动修复
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.fixStep">
+            <summary>
+            修复步骤
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.CheckItemResult.schemeDetail">
+            <summary>
+            方案详情
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.ComponentInfoResult.fileMd5Value">
+            <summary>
+            校验信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.GuardianTokenResult.token">
+            <summary>
+            GuardianToken
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.RepairCallResult">
+            <summary>
+            检测结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.RepairCallResult.IsPartSuccessed">
+            <summary>
+            是否部分修复成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.RepairCallResult.IsSuccessed">
+            <summary>
+            是否成功
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.RepairCallResult.Message">
+            <summary>
+            信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.RepairCallResult.ItemResults">
+            <summary>
+            项目修复结果列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.RepairCallResult.Code">
+            <summary>
+            消息识别码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.RepairCallResult.ElapsedMS">
+            <summary>
+            耗时(毫秒)
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.GuardOperation">
+            <summary>
+            星空卫士操作指令
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.GuardOperation.Detect">
+            <summary>
+            检测
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.GuardOperation.Repair">
+            <summary>
+            修复
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.GuardOperation.StartUpdate">
+            <summary>
+            启动更新
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.Guard.Entity.GuardOperation.Stop">
+            <summary>
+            停止操作
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.ItemRepairResult">
+            <summary>
+            检测项修复结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.ItemRepairResult.Status">
+            <summary>
+            结果状态：
+            通过：1
+            失败：-1
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.Guard.Entity.ItemDetectionResult">
+            <summary>
+            检测项检测结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.ItemDetectionResult.Status">
+            <summary>
+            结果状态：
+            通过：1
+            失败：-1
+            未知：2
+            无需修复：0
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.ItemDetectionResult.RepairStatus">
+            <summary>
+            修复状态
+            不允许修复：0
+            自动修复：1
+            手工修复：2
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.Guard.Entity.ItemDetectionResult.IsDetail">
+            <summary>
+            是否显示明细详情
+            </summary>
+        </member>
+    </members>
+</doc>

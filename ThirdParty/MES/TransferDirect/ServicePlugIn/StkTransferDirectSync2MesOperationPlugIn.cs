@@ -10,7 +10,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect.ServicePlugIn
 {
     /// <summary>
     /// 直接调拨单（STK_TransferDirect）：
-    /// Save 同步批次；调出仓库为 ERP、调入仓库为 MES_ERP 时 Submit / F_NSP_2Mes 同步 MES 入库单。
+    /// Save 同步批次、Submit / F_NSP_2Mes 同步 MES 入库单；
+    /// 均要求调出仓库为 ERP、调入仓库为 MES_ERP，否则静默跳过。
     /// </summary>
     [HotUpdate]
     [Description("服务插件：直接调拨单同步MES（Save批次 / Submit / F_NSP_2Mes）")]
@@ -61,6 +62,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect.ServicePlugIn
             e.FieldKeys.Add(entryProperty + ".DestProduceDate");
             e.FieldKeys.Add(entryProperty + ".DestExpiryDate");
             e.FieldKeys.Add(entryProperty + ".EntryNote");
+            e.FieldKeys.Add(entryProperty + ".DestStockStatusId");
+            e.FieldKeys.Add(entryProperty + ".DestStockStatusId.Name");
         }
 
         public override void EndOperationTransaction(EndOperationTransactionArgs e)

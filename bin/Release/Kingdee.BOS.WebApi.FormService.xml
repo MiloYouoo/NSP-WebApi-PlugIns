@@ -1,0 +1,3605 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.BOS.WebApi.FormService</name>
+    </assembly>
+    <members>
+        <member name="P:Kingdee.BOS.WebApi.FormService.FieldCosmic.LookUpObjectID">
+            <summary>
+            基础资料检索对象编码,(辅助资料类型)
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.FlexFieldCosmic">
+            <summary>
+            弹性域字段信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.FlexFieldCosmic.FlexFields">
+            <summary>
+            各个维度字段信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LinkEntityCosmic.SrcBillTypeKey">
+            <summary>
+            对应单据类型字段
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LinkEntityCosmic.SrcBillNoKey">
+            <summary>
+            单据编号字段
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LinkEntityCosmic.Key">
+            <summary>
+            Key值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LinkEntityCosmic.TableName">
+            <summary>
+            关联表名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LinkEntityCosmic.WriteBackFieldKeys">
+            <summary>
+            发生关联时的关键字段列表；如基本单位数量，需记录合并前的源单携带量，以便按实际携带量反写
+            </summary>
+            <remarks>
+            支持1到n个
+            </remarks>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBusinessInfoService.#ctor(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBusinessInfoService.IsSupportOpr(Kingdee.BOS.Core.Metadata.FormElement.FormOperation)">
+            <summary>
+            是否支持的操作
+            </summary>
+            <param name="opr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBusinessInfoService.GetFlexItems(Kingdee.BOS.Core.Metadata.FieldElement.RelatedFlexGroupField)">
+            <summary>
+            获取维度关联字段信息
+            </summary>
+            <param name="flexGroupField"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.FieldJson.Extends">
+            <summary>
+            扩展JSON信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.FieldJson.Visible">
+            <summary>
+            是否显示
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.RelationJson.Link">
+            <summary>
+            " INNER JOIN "," LEFT JOIN "," RIGHT JOIN "," FULL JOIN "
+            </summary>
+        </member>
+        <!-- 对于成员“P:Kingdee.BOS.WebApi.FormService.RelationJson.Equal”忽略有格式错误的 XML 注释 -->
+        <member name="T:Kingdee.BOS.WebApi.FormService.LightAnalysisService">
+            <summary>
+            通用数据服务接口
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.LightAnalysisService.ConstFIdenttityId">
+            <summary>
+            临时表格，数据主键，按顺序存放
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.LightAnalysisService.ConstStopWatch">
+            <summary>
+            是否开启性能监控
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.LightAnalysisService.ConstTempTableName">
+            <summary>
+            临时表名
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.LightAnalysisService.ConstDataAccessModel">
+            <summary>
+            取数模式
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetTreeViewData">
+            <summary>
+            获取实体目录树
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.BuildSubSystemTree(Kingdee.BOS.Context,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            按子系统，构造分组树
+            </summary>
+            <param name="ctx"></param>
+            <param name="displayBos"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.AddTopSystemNodes(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.TreeNode@,System.Boolean)">
+            <summary>
+            构建子系统分组节点
+            </summary>
+            <param name="ctx"></param>
+            <param name="rootNode"></param>
+            <param name="displayBos"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFormMetaData(System.String)">
+            <summary>
+            获取实体结构
+            </summary>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetEntryData(System.String)">
+            <summary>
+            获取实体数据
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetEntryData(System.Int32,System.String)">
+            <summary>
+            获取实体数据
+            </summary>
+            <param name="entryType">入口类型:1.轻分析;2.数据智能服务</param>
+            <param name="data">传参</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetEntryDataCore(System.Boolean,System.String)">
+            <summary>
+            取数
+            </summary>
+            <param name="needOrder">是否需要排序</param>
+            <param name="data">传参</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetQueryBuilderParemeter(System.String)">
+            <summary>
+            返回查询参数、取数模式、临时表名、是否启用性能监控、错误提示
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetResultForContextIsNull">
+            <summary>
+            ContextIsNull的返回结果
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetResultForSuccess(System.Object,Kingdee.BOS.WebApi.FormService.LightAnalysisService.DataAccessModel,System.String,System.String,System.Int64)">
+            <summary>
+            执行成功的返回结果
+            </summary>
+            <param name="result"></param>
+            <param name="formId"></param>
+            <param name="tempTableName"></param>
+            <param name="timeSpan"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetResultForException(System.Int32,System.Exception)">
+            <summary>
+            出异常的返回结果
+            </summary>
+            <param name="ex"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetSchedule(System.String)">
+            <summary>
+            新增后台服务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.InsertSchedule(System.String)">
+            <summary>
+            新增后台服务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.DeleteSchedule(System.String)">
+            <summary>
+            删除指定后台服务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetSchedulProgress(System.String)">
+            <summary>
+            得到服务进度
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetUserList">
+            <summary>
+            获取所有用户列表(FUserId,FName)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetRoleList">
+            <summary>
+            获取所有角色列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetUserRole(System.Boolean)">
+            <summary>
+            获取当前用户角色
+            </summary>
+            <param name="bOnlyInCurrOrg"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetMainSystemMenu">
+            <summary>
+            获取主菜单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetUserOrganization">
+            <summary>
+            获取当前用户组织
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.WriteLog(System.String)">
+            <summary>
+            上机操作日志
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.PermissionAuthForQing">
+            <summary>
+            获取轻分析权限
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.PermissionAuthForQing(System.String)">
+            <summary>
+            获取轻分析权限
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetQingMailUrls(System.String)">
+            <summary>
+            获取轻分析邮件Url
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetAllowFuncList(System.String)">
+            <summary>
+            验证权限
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFormFilterScheme(System.String,System.String)">
+            <summary>
+            获取过滤方案
+            </summary>
+            <param name="formId"></param>
+            <param name="filterSchemeId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFormMetaDataForEmbedded(System.String,System.String,System.String)">
+            <summary>
+            获取嵌入式轻分析实体结构
+            </summary>
+            <param name="formId"></param>
+            <param name="controlId"></param>
+            <param name="filter">已废弃</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetEntryDataForEmbedded(System.String,System.String,System.String)">
+            <summary>
+            获取嵌入式轻分析数据
+            </summary>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFilterClauseByListView(Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter,Kingdee.BOS.Core.CommonFilter.FilterParameter)">
+            <summary>
+            获取列表过滤条件
+            </summary>
+            <param name="queryParemeter"></param>
+            <param name="filterParameter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.CreateListView(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            创建对应formId的列表视图
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="schemeId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.CreateListView(Kingdee.BOS.Core.DynamicForm.DynamicFormOpenParameter)">
+            <summary>
+            获取视图
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetListModel(Kingdee.BOS.Core.DynamicForm.DynamicFormOpenParameter)">
+            <summary>
+            获取视图模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetListFilterModel">
+            <summary>
+            创建过滤条件模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFilterStrByFilterId(System.String)">
+            <summary>
+            根据filterId获取过滤方案
+            </summary>
+            <param name="filterId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetLightAnalysisControl(Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            获取轻分析控件
+            </summary>
+            <param name="formMetadata"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFilterParameter(System.String)">
+            <summary>
+            获取过滤方案
+            </summary>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetSelectEntitySetting(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.CommonFilter.SchemeEntity)">
+            <summary>
+            获取过滤方案中选择的实体
+            </summary>
+            <param name="formMetadata"></param>
+            <param name="schemeEntity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetSchemeEntityColumns(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Core.CommonFilter.SchemeEntity,System.Collections.Generic.List{System.String})">
+            <summary>
+            获取过滤方案中选中的字段
+            </summary>
+            <param name="formMetadata"></param>
+            <param name="schemeEntity"></param>
+            <param name="selectedEntities"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetSelectFields(Kingdee.BOS.Core.Metadata.WNReport.DS.WNDataSource)">
+            <summary>
+            获取预制模型中选中的字段
+            </summary>
+            <param name="lightAnalysisModel"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFilterSqlString(Kingdee.BOS.Core.Metadata.FormMetadata,System.String,Kingdee.BOS.Core.CommonFilter.FilterParameter@)">
+            <summary>
+            获取过滤方案中的过滤条件
+            </summary>
+            <param name="formMetadata"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.BuildFilterObject(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            构建过滤条件对象
+            </summary>
+            <param name="ctx"></param>
+            <param name="formMetadata"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetTemporaryTable(Kingdee.BOS.Context,System.String,System.Boolean,Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter)">
+            <summary>
+            创建临时表并插入数据
+            </summary>
+            <param name="ctx">Context</param>
+            <param name="tempTableName">临时表名</param>
+            <param name="needOrder">是否需要排序</param>
+            <param name="queryParameter">取数参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetTemporaryTableConstraint(Kingdee.BOS.Context,System.String,System.Boolean,System.String)">
+            <summary>
+            创建临时表主键及索引
+            </summary>
+            <param name="ctx">Context</param>
+            <param name="tempTableName">临时表名</param>
+            <param name="needOrder">是否需要排序</param>
+            <param name="pkFieldName">业务对象主键字段名</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.ExecuteBillQuery(Kingdee.BOS.Context,System.String,Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter)">
+            <summary>
+            通过临时表取数
+            </summary>
+            <param name="tempTableName"></param>
+            <param name="queryParameter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFormMetaDataForReport(System.String,System.String)">
+            <summary>
+            获取账表轻分析实体结构
+            </summary>
+            <param name="formId"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetEntryDataForReport(System.String,System.String,System.String)">
+            <summary>
+            获取账表轻分析数据
+            </summary>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetEntryDataForVirtualBill(System.String)">
+            <summary>
+            虚拟单据取数
+            </summary>
+            <param name="formId"></param>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFormMetaDataForReportVirtualBill(System.String,System.Collections.Generic.List{Kingdee.BOS.WebApi.FormService.FormMetaDataJson},System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field},System.Collections.Generic.List{Kingdee.BOS.Core.Report.RptFieldRalation},Kingdee.BOS.Core.Metadata.WNReport.DS.WNDataSource)">
+            <summary>
+            创建虚拟单据元数据
+            </summary>
+            <param name="rptFormId"></param>
+            <param name="result"></param>
+            <param name="rptFields"></param>
+            <param name="rptFieldRalations"></param>
+            <param name="lightAnalysisModel"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.CreateVirtualBill(System.String,Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Collections.Generic.List{Kingdee.BOS.Core.Report.RptFieldRalation},System.Collections.Generic.List{System.Collections.Generic.KeyValuePair{System.String,Kingdee.BOS.Core.Metadata.FieldElement.Field}})">
+            <summary>
+            创建多数据源虚拟单据元数据
+            </summary>
+            <param name="rptFormId"></param>
+            <param name="rptField"></param>
+            <param name="rptFieldRalations"></param>
+            <param name="listFields"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetVirtualBillFormId(System.String,System.String)">
+            <summary>
+            虚拟单据FormId=QingVirtualBill+rptFormId+rptFieldKey
+            </summary>
+            <param name="rptFormId"></param>
+            <param name="rptFieldKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetFieldByKey(Kingdee.BOS.Core.Metadata.FormMetadata,System.String)">
+            <summary>
+            获取字段信息。主键FID/FEntryId做特殊处理
+            </summary>
+            <param name="formMetadata"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetDefaultVisibleColumns(Kingdee.BOS.Core.Metadata.FormMetadata,System.String[])">
+            <summary>
+            获取默认显示列
+            </summary>
+            <param name="formMetadata"></param>
+            <param name="selectedEntities"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetSelectFields(System.String,Kingdee.BOS.Core.Metadata.WNReport.DS.WNDataSource)">
+            <summary>
+            获取预制模型中选中的字段和别名
+            </summary>
+            <param name="lightAnalysisModel"></param>
+            <returns>返回字段Key和别名</returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetRptDataTableName(System.String,Kingdee.BOS.Core.Report.IRptParams)">
+            <summary>
+            获取报表临时表
+            </summary>
+            <param name="formId"></param>
+            <param name="schemeEntity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetRptParams(System.String,System.String)">
+            <summary>
+            获取过滤方案
+            </summary>
+            <param name="formId"></param>
+            <param name="filterSchemeId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.SetNotViewPermFields(Kingdee.BOS.Core.SqlBuilder.QueryBuilderParemeter,System.String)">
+            <summary>
+            没有字段
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetNotAllowFields(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormElement.Form,Kingdee.BOS.Core.Permission.FieldInv)">
+            <summary>
+            获得无权限字段
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.LightAnalysisService.GetBillFieldsForVisualIdentity(System.String)">
+            <summary>
+            获取字段列表
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.QueryParemeterInfo.QueryBuilderParemeter">
+            <summary>
+            查询参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.QueryParemeterInfo.DataAccessModel">
+            <summary>
+            取数模式
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.QueryParemeterInfo.TempTableName">
+            <summary>
+            临时表名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.QueryParemeterInfo.StopWatch">
+            <summary>
+            是否启用性能监控
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.QueryParemeterInfo.Message">
+            <summary>
+            返回出错信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.QueryParemeterInfo.PkFieldName">
+            <summary>
+            业务对象主键字段名
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.VirtualBillCache.VirtualBillId">
+            <summary>
+            虚拟单据FormId
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.VirtualBillCache.RptFormId">
+            <summary>
+            对应的报表FormId
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.VirtualBillCache.RptFieldRalations">
+            <summary>
+            关联关系
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.VirtualBillCache.RptFieldKey">
+            <summary>
+            对应的报表字段
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.VirtualBillCache.BillFormIds">
+            <summary>
+            关联的单据
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LightAnalysisService.VirtualBillCache.BillFields">
+            <summary>
+            关联的单据字段FormId,Alias,Field
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LoginResultJson.IsStandardEdition">
+            <summary>
+            是否标准版
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LoginResultJson.IsDeployAsPublicCloud">
+            <summary>
+            是否公有云
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LoginResultJson.K3CloudVersion">
+            <summary>
+            K3Cloud组件版本
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LoginResultJson.CurrentOrganizationInfo">
+             <summary>
+            当前组织
+             </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LoginResultJson.DataAccessModel">
+            <summary>
+            取数方式
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LoginResultJson.IsWriteLog">
+            <summary>
+            开启日志
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LoginResultJson.CustomParams">
+            <summary>
+            自定义参数
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.LoginResultJson.QBoardClientType">
+            <summary>
+            看板类型
+            </summary>
+            <remarks>
+            0默认值 1大屏看板
+            </remarks>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.ResolveParamHelper">
+            <summary>
+            请求参数解析帮助类，现已解析了需要结果返回的定制字段。
+            </summary>
+        </member>
+        <!-- 对于成员“M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.ReLoadData(System.Collections.Generic.List{System.Object},Kingdee.BOS.JSON.JSONObject@)”忽略有格式错误的 XML 注释 -->
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.ResolveNeedReturnFields">
+            <summary>
+            解析需要返回的字段，并返回结果
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.CheckParam">
+            <summary>
+            检查参数的合法性
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.InitData(Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            初始化数据，包括全局变量的清理和单据头Id
+            </summary>
+            <param name="root"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.ResolveCombileKey(System.String,Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            解析结合的key,结合key有实体加字段关键字，比如：headEntityKey.entryEntityKey.fieldKey; entryEntityKey.fieldKey;
+            </summary>
+            <param name="key"></param>
+            <param name="rootJson"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.ResolveEntity(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Core.Metadata.EntityElement.Entity)">
+            <summary>
+            解析单据实体
+            </summary>
+            <param name="result"></param>
+            <param name="entity"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.ResolveField(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Core.Metadata.FieldElement.Field)">
+            <summary>
+            解析字段
+            </summary>
+            <param name="parentJson"></param>
+            <param name="field"></param>
+            <param name="headKey"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.HandleFieldValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Object,Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            处理字段的值
+            </summary>
+            <param name="field"></param>
+            <param name="fValue"></param>
+            <param name="parentJson"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.HandleComplexFiledValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            处理复杂字段值
+            </summary>
+            <param name="field"></param>
+            <param name="dObject"></param>
+            <param name="parentJson"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.AddEntryEntity(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Core.Metadata.EntityElement.EntryEntity)">
+            <summary>
+            增加单据体
+            </summary>
+            <param name="parentJson"></param>
+            <param name="entry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.AddSubEntryEntity(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Core.Metadata.EntityElement.SubEntryEntity,System.Int32)">
+            <summary>
+            增加子单据体
+            </summary>
+            <param name="rootJson"></param>
+            <param name="subEntry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.SetSubEntryEntityValue(Kingdee.BOS.Core.Metadata.EntityElement.EntryEntity,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,Kingdee.BOS.JSON.JSONArray,Kingdee.BOS.Core.Metadata.EntityElement.SubEntryEntity)">
+            <summary>
+            设置子分录的值
+            </summary>
+            <param name="parentEntry"></param>
+            <param name="parentObjectColl"></param>
+            <param name="parentJson"></param>
+            <param name="subEntry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.AddSubHeadEntity(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Core.Metadata.EntityElement.SubHeadEntity)">
+            <summary>
+            增加子单据头
+            </summary>
+            <param name="parentJson"></param>
+            <param name="subEntry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.AddHeadEntity(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Core.Metadata.EntityElement.HeadEntity)">
+            <summary>
+            增加单据头
+            </summary>
+            <param name="parentJson"></param>
+            <param name="subEntry"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.IsNContinue(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Core.Metadata.EntityElement.Entity)">
+            <summary>
+            
+            </summary>
+            <param name="parentJson"></param>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.IsExist(Kingdee.BOS.JSON.JSONObject,System.String)">
+            <summary>
+            是否存在
+            </summary>
+            <param name="json"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResolveParamHelper.FormatEncryptionField(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Object)">
+            <summary>
+            格式化加密数据
+            </summary>
+            <param name="field"></param>
+            <param name="fValue"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.CancelAllocate">
+            <summary>
+            取消分配
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.CancelAllocate.Resolve">
+            <summary>
+            解析参数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.CancelAssign.FindProcInsts(Kingdee.BOS.Context,System.String[])">
+            <summary>
+            寻找流程实例
+            </summary>
+            <param name="ctx"></param>
+            <param name="ids"></param>
+            <returns>普通审批/工作流</returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.CancelAssign.DoAuthPermissionNormal(System.String[],Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            对普通审批验权
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._isDeleteEntry">
+            <summary>
+            是否删除分录
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._needReturnFields">
+            <summary>
+            需要返回的结果字段
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._isVerifyBaseDataField">
+            <summary>
+            是否验证单据体关键字段，默认不验证
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._isEntryBatchFill">
+            <summary>
+            是否批量填充分录
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._sbVerifyResult">
+            <summary>
+            验证结果
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._noEditPermissionFields">
+            <summary>
+            没有编辑权限的字段集合，则不能对此字段进行保存和修改
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._isEnableWebApiLog">
+            <summary>
+            是否启用webapi日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._isEnableWebApiDebugLog">
+            <summary>
+            是否启用webapi调试日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._isVerifyFlexValueParam">
+            <summary>
+            参数设置中,是否勾选了"WebAPI接口校验辅助属性有效性"
+            只有勾选了此参数并且IsVerifyBaseDataField=true时才校验辅助属性有效性,如物料的辅助属性是否开启、弹性域维度值是否存在
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapPropertyService._mapFlexFieldHelper">
+            <summary>
+            维度关联字段赋值帮助类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.MapCollectionProperty(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.Collections.Generic.IList{System.Collections.Generic.Dictionary{System.String,System.Object}},Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.HashSet{System.String},System.String)">
+            <summary>
+            单据体
+            </summary>
+            <param name="enity">单据体控件</param>
+            <param name="sourceRows">源数据值</param>
+            <param name="targetRows">目标行</param>
+            <param name="NeedUpDateFields"></param>
+            <param name="specialReferenceTable"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.ReSortSeqField(Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            重新排序序号字段
+            </summary>
+            <param name="collection"></param>
+            <param name="row"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.GetElement(System.String)">
+            <summary>
+            取得Element
+            </summary>
+            <param name="elementName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.MapComplexProperty(System.String,System.Collections.Generic.Dictionary{System.String,System.Object},Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Int32,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            单据
+            </summary>
+            <param name="pkProperty">主键名</param>
+            <param name="sourceObj">Json数据</param>
+            <param name="targetObj">实体对象</param>
+            <param name="rowIndex">行索引</param>
+            <param name="NeedUpDateFields">需更新字段</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetMultiLangTextField(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置多语言字段，有待优化
+            </summary>
+            <param name="field"></param>
+            <param name="targetObj"></param>
+            <param name="value"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetMulField(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置多选基础、多选辅助值
+            </summary>
+            <param name="field">字段元数据(更加Json数据中Model数据Key值获取得到)</param>
+            <param name="targetObj">实体对象</param>
+            <param name="value">对应的Model数据Key值的value值</param>
+            <param name="rowIndex">行索引</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetRelatedField(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置辅助属性，有待优化
+            目前处理是按辅助属性的名称自动映射对应的辅助属性，
+            如：{\"颜色\":{\"FNumber\":\"red\",\"FValue\":[{\"Key\":2052,\"Value\":\"红色\"}]},\"尺码\":{\"FNumber\":\"dama\",\"FValue\":[{\"Key\":2052,\"Value\":\"大码\"}]}}
+            </summary>
+            <param name="field"></param>
+            <param name="targetObject"></param>
+            <param name="value"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetStockLockField(Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object)">
+            <summary>
+            设置仓位值
+            </summary>
+            <param name="targetAuxObj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetBaseDataField(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置基础资料的值
+            </summary>
+            <param name="field">字段元数据(更加Json数据中Model数据Key值获取得到)</param>
+            <param name="targetObject">实体对象</param>
+            <param name="value">对应的Model数据Key值的value值</param>
+            <param name="rowIndex">行索引</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetSimpleProperty(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置简单字段值
+            </summary>
+            <param name="prop">数据Key值</param>
+            <param name="source">Json数据</param>
+            <param name="target">实体对象</param>
+            <param name="rowIndex">行索引</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.ValidatePrecision(System.Object,System.Int32)">
+            <summary>
+            验证精度
+            </summary>
+            <param name="value"></param>
+            <param name="precision"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.FormatFieldValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Object)">
+            <summary>
+            对传入的值进行一些格式化处理
+            </summary>
+            <param name="field"></param>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetLargeTextField(Kingdee.BOS.Core.Metadata.FieldElement.LargeTextField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.KeyValuePair{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.Object},System.Int32)">
+            <summary>
+            大文本字段赋值处理
+            </summary>
+            <param name="field"></param>
+            <param name="targetObj"></param>
+            <param name="obj"></param>
+            <param name="sourceObj"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.GetPKProperty(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            取得PKProperty
+            </summary>
+            <param name="business"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.GetDicValue(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+            <summary>
+            取得字典中的值
+            </summary>
+            <param name="dic"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.ResolveNeedReturnFields">
+            <summary>
+            解析需要返回的字段
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetLotAndBaseDataTextField(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置批次字段和基础资料文本字段
+            </summary>
+            <param name="field"></param>
+            <param name="targetObject"></param>
+            <param name="value"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.VerifyBaseDataField(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.Dictionary{System.String,System.Object},System.Int32)">
+            <summary>
+            基础资料验证
+            </summary>
+            <param name="field"></param>
+            <param name="targetObject"></param>
+            <param name="dicValues"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.VerifyBillTypeField(Kingdee.BOS.Core.Metadata.FieldElement.BillTypeField,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            检查传入的单据类型是否正确
+            防止A单据,传入B单据的单据类型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.WriteDebugLog(System.String)">
+            <summary>
+            写调试日志
+            </summary>
+            <param name="debug">日志信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.SetSeqField(Kingdee.BOS.Core.Metadata.EntityElement.Entity,System.Collections.Generic.Dictionary{System.String,System.Object},Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            设置序号字段值
+            </summary>
+            <param name="entry"></param>
+            <param name="sourceObj"></param>
+            <param name="targetObj"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.UpdateHeadEntityNonMainOrgFields(Kingdee.BOS.Core.Metadata.FieldElement.OrgField,System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            更新表头非主业务组织的组织字段
+            </summary>
+            <param name="orgField"></param>
+            <param name="sourceObj"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.ValidateEntityLink(System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            校验关联表相关配置
+            </summary>
+            <param name="dataObject">传入数据包</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.ValidateLinkDataObject(System.Collections.Generic.Dictionary{System.String,System.Object},System.String,System.String)">
+            <summary>
+            校验关联表数据包
+            </summary>
+            <param name="dataObject">单据传入待保存的数据包</param>
+            <param name="parentEntityKey">关联表所在单据体标识</param>
+            <param name="linkEntityKey">关联表的标识</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.ValidateLinkParentValue(System.Collections.IEnumerable,System.String)">
+            <summary>
+            校验关联表所在单据体数据
+            </summary>
+            <param name="linkParentValues">关联实体的数据</param>
+            <param name="linkEntityKey">关联表的标识</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.ValidateLinkParameters(System.Collections.IEnumerable,System.String)">
+            <summary>
+            校验关联表相关参数
+            </summary>
+            <param name="linkEntityValues">关联表的数据包的值</param>
+            <param name="linkEntityKey">关联表的标识</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.UpdateMainOrgField(Kingdee.BOS.Core.Metadata.FieldElement.OrgField,System.Object)">
+            <summary>
+            主业务组织赋值
+            </summary>
+            <param name="mainOrgField"></param>
+            <param name="orgFieldValue"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.IsAddEntityId4Modify(System.String,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            是否修改时指定内码新增
+            </summary>
+            <param name="rowId"></param>
+            <param name="targetRows"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.UpdateModifyFieldInfo(System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            更新修改人和修改时间字段
+            </summary>
+            <param name="sourceObj"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.ExistModifyFieldValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Collections.Generic.Dictionary{System.String,System.Object},Kingdee.BOS.Core.Metadata.Element)">
+            <summary>
+            数据包中是否存在修改时间字段的值
+            </summary>
+            <param name="field"></param>
+            <param name="sourceObj"></param>
+            <param name="el"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.AutoAjustJsonFields(System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            重新排序json字段顺序,根据单据控件顺序排序
+            解决问题:对于一些有关联的单据字段如:必须先输入仓库再输仓位;若json顺序先输仓位会保存不成功
+            </summary>
+            <param name="dataObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.GetSorDataObject(System.Object,System.Collections.Generic.Dictionary{System.String,System.Int32})">
+            <summary>
+            对json重新排序
+            </summary>
+            <param name="obj"></param>
+            <param name="keyList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.GetNoLockFieldKeys">
+            <summary>
+            根据当前状态获取到未锁定的字段
+            </summary> 
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.CheckDistributeBaseData(System.Collections.Generic.Dictionary{System.String,System.Object})">
+            <summary>
+            分配型基础资料不允许修改编码、创建组织和使用组织
+            </summary>
+            <param name="sourceObj"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapPropertyService.CheckDisBdOrgData(Kingdee.BOS.Core.Metadata.FieldElement.OrgField,System.Object)">
+            <summary>
+            分配型基础资料-校验组织字段
+            </summary>
+            <param name="orgField"></param>
+            <param name="orgFieldValue"></param>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.IsSyncWholeEntity">
+            <summary>
+            修改时, 如果新增分录, 是否指定单据体内码新增
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.IsAdd">
+            <summary>
+            是否指定内码新增(针对新增)
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.IsControlPrecision">
+            <summary>
+            是否验证精度
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.IgnorePKValue">
+            <summary>
+            是否忽略主键
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.HasPKValue">
+            <summary>
+            是否有主键
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.IsEnableMapper">
+            <summary>
+            是否启用数据映射
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.IsNumberSearch">
+            <summary>
+            是否使用Number来搜索基础资料
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.IsPassValidate">
+            <summary>
+            是否通过验证
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.OperationEnum">
+            <summary>
+            操作类型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapPropertyService.IsReloadData">
+            <summary>
+            保存后是否重新加载返回的字段数据
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Save.Revole">
+            <summary>
+            解析
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Save.HandlerResult">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Save.CheckDraft(Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            检查暂存默认不允许修改单据
+            </summary>
+            <returns>返回是否通过检查</returns>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.Save._enableMapper">
+            <summary>
+            是否启用数据映射
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.Save._numberSearch">
+            <summary>
+            是否启用数据映射
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.Save._isDeleteEntry">
+            <summary>
+            是否删除分录,默认可以删除分录
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.Save.IgnorePKValue">
+            <summary>
+            赋值时是否忽略主键
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentDownLoadService">
+            <summary>
+            下载附件
+            </summary>
+            
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentDownLoadService._isEnableWebApiLog">
+            <summary>
+            是否启用webapi日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentDownLoadService._isEnableWebApiDebugLog">
+            <summary>
+            是否启用webapi调试日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentDownLoadService._debugMessage">
+            <summary>
+            调试信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentDownLoadService.WriteDebugLog(System.String)">
+            <summary>
+            写调试日志
+            </summary>
+            <param name="debug">日志信息</param>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentUploadService">
+            <summary>
+            上传附件(上传文件并绑定附件信息)
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentUploadService._isEnableWebApiLog">
+            <summary>
+            是否启用webapi日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentUploadService._isEnableWebApiDebugLog">
+            <summary>
+            是否启用webapi调试日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentUploadService._debugMessage">
+            <summary>
+            调试信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentUploadService.UpdateAttachmentCount(System.String,System.String,System.String,System.String)">
+            <summary>
+            更新附件数
+            </summary>
+            <param name="formId"></param>
+            <param name="interId"></param>
+            <param name="entryKey"></param>
+            <param name="entryInterId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentUploadService.CheckBillStatus(Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            已审核单据不允许上传文件
+            </summary>
+            <param name="businessInfo"></param>
+            <param name="billObject"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentUploadService.HandlerError(System.String)">
+            <summary>
+            返回错误信息
+            </summary>
+            <param name="errorMsg"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.AttachmentUploadService.WriteDebugLog(System.String)">
+            <summary>
+            写调试日志
+            </summary>
+            <param name="debug">日志信息</param>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.WebApiService.QueryBillListService">
+            <summary>
+            按列表查询接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.QueryBillListService.GetCompareTypeId(Kingdee.BOS.Core.CommonFilter.FilterField,System.String,System.Int32)">
+            <summary>
+             获取比较符
+            </summary>
+            <param name="filterField"></param>
+            <param name="compSymbol"></param>
+            <param name="row"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.QueryBillListService.AppendDebugString(System.String)">
+            <summary>
+            追加调试日志
+            </summary>
+            <param name="logString"></param>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.WebApiService.UploadFileService">
+            <summary>
+            上传文件
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.UploadFileService._isEnableWebApiLog">
+            <summary>
+            是否启用webapi日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.UploadFileService._isEnableWebApiDebugLog">
+            <summary>
+            是否启用webapi调试日志
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.UploadFileService._debugMessage">
+            <summary>
+            调试信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.UploadFileService.WriteDebugLog(System.String)">
+            <summary>
+            写调试日志
+            </summary>
+            <param name="debug">日志信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupDeleteService.OperationPassedInAuth">
+            <summary>
+            判断分组操作是否有权
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.WebApiService.SwitchOrgService">
+            <summary>
+            切换登录组织
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService._mapFlexFieldHelper">
+            <summary>
+            维度关联字段赋值帮助类
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.fModel">
+            <summary>
+            过滤方案model
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.#ctor(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.CreateReportParameter(Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            获取打开界面的参数
+            </summary>
+            <param name="status"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.GetReportServiceProvider(System.String)">
+            <summary>
+            获取报表服务提供者
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.GetFilterModel">
+            <summary>
+            创建过滤条件模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.GetReportModel">
+            <summary>
+            获取视图模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.SetBaseDataField(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置基础资料的值
+            </summary>
+            <param name="field">字段元数据(更加Json数据中Model数据Key值获取得到)</param>
+            <param name="targetObject">实体对象</param>
+            <param name="value">对应的Model数据Key值的value值</param>
+            <param name="rowIndex">行索引</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.SetSimpleProperty(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置简单字段值
+            </summary>
+            <param name="prop">数据Key值</param>
+            <param name="source">Json数据</param>
+            <param name="target">实体对象</param>
+            <param name="rowIndex">行索引</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.FormatFieldValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Object)">
+            <summary>
+            对传入的值进行一些格式化处理
+            </summary>
+            <param name="field"></param>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.SetLotAndBaseDataTextField(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置批次字段和基础资料文本字段
+            </summary>
+            <param name="field"></param>
+            <param name="targetObject"></param>
+            <param name="value"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.SetMulField(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置多选基础、多选辅助值
+            </summary>
+            <param name="field">字段元数据(更加Json数据中Model数据Key值获取得到)</param>
+            <param name="targetObj">实体对象</param>
+            <param name="value">对应的Model数据Key值的value值</param>
+            <param name="rowIndex">行索引</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.WriteDebugLog(System.String)">
+            <summary>
+            写调试日志
+            </summary>
+            <param name="debug">日志信息</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.VerifyRequired">
+            <summary>
+            必录检查
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.VerifyBaseDataField(Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.Dictionary{System.String,System.Object},System.Int32)">
+            <summary>
+            基础资料验证
+            </summary>
+            <param name="field"></param>
+            <param name="targetObject"></param>
+            <param name="dicValues"></param>
+            <param name="rowIndex"></param>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.WebApiService.SysReportService.filterBusinessInfo">
+            <summary>
+            过滤方案
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.CvpMskHelper.GetMskValue(Kingdee.BOS.Context,System.String,System.Object,System.String)">
+            <summary>
+            获取脱敏数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="inputData"></param>
+            <param name="mkType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.CvpMskHelper.GetWebApiMkFiels(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取脱敏方案配置
+            外部请勿使用
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.ResultHelper">
+            <summary>
+            新加一个内部结果类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.ExceptionResult(System.Exception,Kingdee.BOS.Context,Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            返回抛出异常结果 ,带会话验证
+            </summary>
+            <param name="ex"></param>
+            <param name="ctx"></param>
+            <param name="opResult"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.ExceptionResult(System.Exception,Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            返回抛出异常结果 
+            </summary>
+            <param name="ex"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.VerifyResult(Kingdee.BOS.Core.MsgCode,System.String)">
+             <summary>
+            返回验证结果
+             </summary>
+             <param name="msgCode"></param>
+             <param name="message"></param>
+             <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.OperationResult(Kingdee.BOS.Core.DynamicForm.IOperationResult,Kingdee.BOS.Core.MsgCode)">
+             <summary>
+            返回操作结果
+             </summary>
+             <param name="opResult"></param>
+             <param name="code"></param>
+             <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.BatchSaveResult(Kingdee.BOS.WebApi.FormService.ResultParam)">
+            <summary>
+            返回批量保存结果
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.SaveResult(Kingdee.BOS.WebApi.FormService.ResultParam)">
+            <summary>
+            返回保存接口结果
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.QueryInfoResult(Kingdee.BOS.WebApi.FormService.ResultParam,System.Object)">
+            <summary>
+            返回元数据接口结果
+            </summary>
+            <param name="param"></param>
+            <param name="res"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.QueryResult(System.Exception,Kingdee.BOS.Context)">
+            <summary>
+            返回查询接口结果,带会话验证
+            </summary>
+            <param name="ex"></param>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.QueryResult(System.Exception)">
+            <summary>
+             返回查询接口结果
+            </summary>
+            <param name="ex"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.ViewResult(System.Object,Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext)">
+            <summary>
+            返回查看接口结果
+            </summary>
+            <param name="param"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.CreateExceptionResult(System.Exception)">
+            <summary>
+            异常创建单个结果
+            </summary>
+            <param name="ex"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.BaseResult(Kingdee.BOS.WebApi.FormService.ResultParam)">
+            <summary>
+            返回webapi基础结果
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.CreateOPResult(Kingdee.BOS.WebApi.FormService.ResultParam)">
+            <summary>
+            创建操作结果
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.UploadAttachmentResult(Kingdee.BOS.WebApi.FormService.ResultParam)">
+            <summary>
+            上传附件接口结果
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.DownloadAttachmentResult(Kingdee.BOS.WebApi.FormService.ResultParam,Kingdee.BOS.FileServer.Core.Object.FileDownloadResult)">
+            <summary>
+            下载附件接口结果
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.GetMessageByMsgCode(Kingdee.BOS.Core.MsgCode,System.String)">
+            <summary>
+            得到返回结果消息
+            </summary>
+            <param name="code"></param>
+            <param name="message"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultHelper.GetMsgCodeByException(System.Exception)">
+            <summary>
+            根据异常类型生成错误代码
+            </summary>
+            <param name="ex"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultParam.SetIndexDict(System.Collections.Generic.Dictionary{System.Int32,System.Object})">
+            <summary>
+            用于设置索引对应的基础资料编码或单据编号,批量保存接口用
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultParam.SetIsShowWarningMsg(System.Boolean)">
+            <summary>
+            设置是否显示警告信息
+            </summary>
+            <param name="isShowWarningMsg"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.ResultParam.IndexDict">
+            <summary>
+            用于获取索引对应的基础资料编码或单据编号
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.ResultParam.IsShowWarningMsg">
+            <summary>
+            是否显示警告信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Allocate.Resolve">
+            <summary>
+            解析参数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Allocate.VertifyOrgIdsByPolicy(System.String[])">
+            <summary>
+            校验目标组织是否都在分配策略的目标组织中
+            </summary>
+            <param name="tOrgs">目标组织集合</param>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.Draft">
+            <summary>
+            暂存
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Draft.Execute">
+            <summary>
+            处理
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper">
+            <summary>
+            帮助类：帮助填写维度关联字段值
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.#ctor(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext,Kingdee.BOS.Core.DynamicForm.IDynamicFormModel,Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            构造函数
+            </summary>
+            <param name="serviceContext">上下文</param>
+            <param name="billBusinessInfo">单据元数据</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.SetFlexValue(Kingdee.BOS.Core.Metadata.FieldElement.RelatedFlexGroupField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32)">
+            <summary>
+            设置维度关联字段值
+            不校验辅助属性是否启用
+            </summary>
+            <param name="flexField">维度关联字段</param>
+            <param name="rowObj">单据体行数据包</param>
+            <param name="value">输入的字段参数</param>
+            <param name="rowIndex">单据体行索引</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.SetFlexValue(Kingdee.BOS.Core.Metadata.FieldElement.RelatedFlexGroupField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32,System.Boolean)">
+            <summary>
+            设置维度关联字段值
+            </summary>
+            <param name="flexField">维度关联字段</param>
+            <param name="rowObj">单据体行数据包</param>
+            <param name="value">输入的字段参数</param>
+            <param name="rowIndex">单据体行索引</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.SetFlexItemValue(Kingdee.BOS.Core.Metadata.FieldElement.RelatedFlexGroupField,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Object,System.Int32,System.Boolean)">
+            <summary>
+            设置维度关联字段的各明细维度值
+            </summary>
+            <param name="flexField">维度关联字段</param>
+            <param name="rowObj">单据体行数据包</param>
+            <param name="ctrlBaseObj">控制字段数据包</param>
+            <param name="value">输入参数值，类似于：{\"颜色\":{\"FNumber\":\"red\",\"FValue\":[{\"Key\":2052,\"Value\":\"红色\"}]},\"尺码\":{\"FNumber\":\"dama\",\"FValue\":[{\"Key\":2052,\"Value\":\"大码\"}]}}</param>
+            <param name="rowIndex">单据体行索引</param>
+            <param name="isVerifyFlex">是否校验弹性域字段:目前为true时会校验辅助属性是否启用,纬度值是否存在</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.SetFlexObjectId(Kingdee.BOS.Core.Metadata.FieldElement.RelatedFlexGroupField,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            根据设置的弹性域维度组合，加载、填写其组合内码
+            </summary>
+            <param name="flexField">维度关联字段</param>
+            <param name="rowObj">单据体行数据包</param>
+            <param name="bdObj">控制字段的数据包</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.GetDicValue(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+            <summary>
+            取得字典中的值
+            </summary>
+            <param name="dic"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.CheckFlexFieldIsNull(Kingdee.BOS.Core.Metadata.FieldElement.RelatedFlexGroupField,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            检查弹性域各维度的合理性：只要有一个维度的值不合理，则认为弹性域组合为空
+            </summary>
+            <param name="flexField">维度关联字段</param>
+            <param name="bdObj">控制字段的数据包（物料、仓库）</param>
+            <param name="ctx"></param>
+            <param name="info"></param>
+            <param name="flexObj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.GetInUseFlexItemInfo(Kingdee.BOS.Core.Metadata.FieldElement.RelatedFlexGroupField,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Int32@,System.Int32@)">
+            <summary>
+            加载维度关联字段启用的维度：与控制基础资料紧密相关
+            </summary>
+            <param name="flexField">维度关联字段</param>
+            <param name="bdObj">控制字段的数据包</param>
+            <param name="flexItemId"></param>
+            <param name="flexItemMasterId"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper._cacheUseFlexItemInfoList">
+            <summary>
+            缓存各弹性域字段的适用维度，避免重复到数据库加载
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.GetFlexValueErrorMsg(Kingdee.BOS.Core.Metadata.FieldElement.Field,System.Object,System.Int32)">
+            <summary>
+            返回提示信息
+            </summary>
+            <param name="field">赋值字段</param>
+            <param name="sourceValue">设置值</param>
+            <param name="rowIndex">所在行</param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.ServiceContext">
+            <summary>
+            上下文
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.Model">
+            <summary>
+            单据Model模型
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.BillBusinessInfo">
+            <summary>
+            单据元数据
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.UseFlexItemInfo">
+            <summary>
+            弹性域正在使用的维度
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.UseFlexItemInfo.IsThisFlexGroup(System.String,System.String)">
+            <summary>
+            是否为指定弹性域的缓存数据
+            </summary>
+            <param name="flexGroupFieldKey"></param>
+            <param name="controlBaseDataId"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.UseFlexItemInfo.FlexGroupFieldKey">
+            <summary>
+            检索输入：弹性域字段Key：如仓位
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.UseFlexItemInfo.ControlBaseDataId">
+            <summary>
+            检索输入：弹性域字段的控制基础资料内码：如某一个具体的仓库内码
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.UseFlexItemInfo.FlexList">
+            <summary>
+            检索输出：维度集合
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.UseFlexItemInfo.FlexItemId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.MapFlexFieldHelper.UseFlexItemInfo.FlexItemMasterId">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.Execute">
+            <summary>
+            自动下推
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.HanderResult">
+            <summary>
+            处理结果
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.DraftData(Kingdee.BOS.Core.DynamicForm.IOperationResult,Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Orm.DataEntity.DynamicObject[],Kingdee.BOS.Orm.OperateOption)">
+            <summary>
+            暂存数据,并把保存的结果和暂存的结果合并
+            </summary>
+            <param name="saveResult"></param>
+            <param name="targetBusinessInfo"></param>
+            <param name="lstTargetDataEntitys"></param>
+            <param name="option"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.HandlerError">
+            <summary>
+            处理异常
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.BuildPushArgs">
+            <summary>
+            构成下推参数
+            </summary>
+            <param name="dataEntity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.GetTargetOrgId(Kingdee.BOS.Core.Metadata.ConvertElement.ConvertRuleElement,System.Collections.Generic.List{Kingdee.BOS.Core.List.ListSelectedRow},Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            得到目标组织 Id
+            </summary>
+            <param name="rule"></param>
+            <param name="selectedRows"></param>
+            <param name="targetInfo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.Check">
+            <summary>
+            数据正确性检查
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.CheckPermission">
+            <summary>
+            检查权限
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.ChechData">
+            <summary>
+            检查数据
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.CheckPushCondition(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            检查下推启动条件
+            </summary>
+            <param name="dObj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.CheckParams">
+            <summary>
+            检查参数
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.LoadBusinessInfo(System.String)">
+            <summary>
+            加载元数据
+            </summary>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.GetTargetBillTypeId(Kingdee.BOS.Core.Metadata.ConvertElement.ConvertRuleElement,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.FieldElement.BillTypeField)">
+            <summary>
+            根据选择的选单规则，确定下游单据类型
+            </summary>
+            <param name="rule">转换规则</param>
+            <param name="dataEntity">源单数据包</param>
+            <param name="targetBillTypeField">目标单据类型字段</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.GetBillTypeEnumListWithOutPolicy(Kingdee.BOS.Core.Metadata.FieldElement.BillTypeField,System.Collections.Generic.List{System.String})">
+            <summary>
+            从目标单据的全部单据类型中，获取第一个可用的单据类型
+            </summary>
+            <param name="billTypeField">单据类型字段，提供全部可选的单据类型</param>
+            <param name="cannotSelectedTypes">明确禁止选择的单据类型</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.GetBillTypeEnumListWithPolicy(Kingdee.BOS.Core.Metadata.ConvertElement.ConvertRuleElement,Kingdee.BOS.Core.Metadata.FieldElement.BillTypeField,Kingdee.BOS.Core.Metadata.ConvertElement.BillTypeMapPolicyElement,System.String)">
+            <summary>
+            根据转换规则的单据类型策略，获取下游单据第一个可用的单据类型
+            </summary>
+            <param name="rule"></param>
+            <param name="defaultBillTypeId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.GetSrcBillTypeId(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            返回源单的单据类型；如果有多张源单，仅返回第一张源单的单据类型
+            </summary>
+            <param name="dataEntity">源单数据包</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.CheckBillType(Kingdee.BOS.Core.Metadata.FieldElement.BillTypeField,System.String)">
+            <summary>
+            检查下推单据类型是否正确选择
+            </summary>
+            <param name="targetFormId"></param>
+            <param name="billTypeId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Push.GetTagertSBillIds(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            获取目标单数据包中的源单内码
+            </summary>
+            <param name="targetBillObjs"></param>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.WebApiResult">
+            <summary>
+            webapi结果类
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiResult.#ctor">
+            <summary>
+            默认构造函数
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiResult.AddOpResult(System.Boolean,System.String)">
+            <summary>
+            增加操作结果
+            </summary>
+            <param name="isSucc"></param>
+            <param name="msg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiResult.AddOpResult(Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            增加操作结果
+            </summary>
+            <param name="isSucc"></param>
+            <param name="msg"></param>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.WebApiResult.OpResult">
+            <summary>
+            操作结果
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.WebApiResult.ResponseResult">
+            <summary>
+            返回给客户结果
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.MsgCode">
+            <summary>
+            主要使用webapi输出结果
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.MsgCode.None">
+            <summary>
+            默认值，支持xml持久化处理，默认为0时的强制转换(使用时没有初始化）
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.BatchSaveService">
+            <summary>
+            批量保存单据
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.BatchSaveService.indexDictionary">
+            <summary>
+            进行操作的数据包的对应数据字段
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BatchSaveService.SaveBills(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BatchSaveService.GetDetailDebugLog">
+            <summary>
+            获取调试细节信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BatchSaveService.RepeatFnumberHandle(Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            处理重复编码的情况
+            </summary>
+            <param name="result"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BatchSaveService.GetOperationResultString(Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            将操作结果转成字符串
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BatchSaveService.GetFuncPermssion(Kingdee.BOS.Core.Metadata.FormElement.Form)">
+            <summary>
+            获取新增和修改的功能权限
+            </summary>
+            <param name="form"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BatchSaveService.GetOperationResultString(System.Collections.Generic.List{Kingdee.BOS.Core.DynamicForm.IOperationResult})">
+            <summary>
+            将操作结果转成字符串.业务日志
+            </summary>
+            <param name="results"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BatchSaveService.AppendDebugString(System.String,System.Text.StringBuilder)">
+            <summary>
+            追加调试日志
+            </summary>
+            <param name="logString"></param>
+            <param name="strB"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BatchSaveService.InitIndexDictionary(System.Collections.Generic.List{System.Object})">
+            <summary>
+            初始化数据包索引-基础资料编码/单据编号字典
+            </summary>
+            <param name="dataObjects"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BillOperationService.ExecuteOperation(Kingdee.BOS.Core.Metadata.FormElement.FormOperation,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="metadata"></param>
+            <param name="op"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BillOperationService.GetOperationResultString(Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            将操作结果转成字符串
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.BillOperationService.AppendDebugString(System.String)">
+            <summary>
+            追加调试日志
+            </summary>
+            <param name="logString"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.OperationUtil.GetPkByNumbers(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.IEnumerable,System.String,System.Int32)">
+            <summary>
+            通过编码获取内码
+            </summary>
+            <param name="ctx"></param>
+            <param name="info"></param>
+            <param name="numbers"></param>
+            <param name="baseFilterString">基础条件</param>
+            <param name="createOrgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.OperationUtil.GetIdsAndNumberByIds(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Object[])">
+            <summary>
+            根据内码查询单据内码与编码对应关系集合
+            </summary>
+            <param name="serviceContext"></param>
+            <param name="info"></param>
+            <param name="ids"></param>
+            <returns>key：内码 value：编码</returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.OperationUtil.GetPKValues(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext,Kingdee.BOS.Core.DynamicForm.IDynamicFormModel,System.String[]@,System.Boolean)">
+            <summary>
+            获取内码
+            </summary>
+            <param name="serviceContext"></param>
+            <param name="model"></param>
+            <param name="noExistNumbers">返回不存在的编码</param>
+            <param name="isVerify"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.OperationUtil.GetIdsAndNumberByNumbers(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Int32,System.Int32,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            根据编码查询单据内码与编码对应关系集合
+            </summary>
+            <param name="ctx"></param>
+            <param name="info"></param>
+            <param name="createOrgId"></param>
+            <param name="useOrgId"></param>
+            <param name="hs">编码列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.OperationUtil.GetIdValues(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,System.String[],System.Int32,System.Int32)">
+            <summary>
+            通过内码查询
+            </summary>
+            <param name="ctx"></param>
+            <param name="info"></param>
+            <param name="lstPk"></param>
+            <param name="createOrgId"></param>
+            <param name="useOrgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.OperationUtil.GetPkByNumbersBySort(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.List{System.String},System.String,System.Int32)">
+            <summary>
+            根据编码找内码(按用户输入内码顺序返回)
+            </summary>
+            <param name="ctx"></param>
+            <param name="info"></param>
+            <param name="numbers"></param>
+            <param name="baseFilterString"></param>
+            <param name="createOrgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultConvertor.QueryResult(System.Exception)">
+            <summary>
+             返回查询接口异常后结果
+            </summary>
+            <param name="ex"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultConvertor.ExceptionResult(Kingdee.BOS.Context,System.Exception)">
+            <summary>
+            返回标准接口异常后结果
+            </summary>
+            <param name="ex"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultConvertor.ResultConvert(Kingdee.BOS.Core.DynamicForm.IOperationResult,System.Collections.Generic.Dictionary{System.Int32,System.Object})">
+            <summary>
+            
+            </summary>
+            <param name="result"></param>
+            <param name="indexDic">用于返回对应的传入的单据编号或基础资料编码字段</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultConvertor.ResultConvert(Kingdee.BOS.Core.DynamicForm.IOperationResult,System.Collections.Generic.Dictionary{System.Int32,System.Object},System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="result"></param>
+            <param name="indexDic">用于返回对应的传入的单据编号或基础资料编码字段</param>
+            <param name="isShowWarningMsg">是否返回警告信息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultConvertor.DisplayInputBillNoFieldInErrMsg(System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.Int32,System.Object},System.Int32)">
+            <summary>
+            在错误的操作结果中显示用户传入的单据编号或基础资料编码字段
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultConvertor.ResultConvert(Kingdee.BOS.Core.Metadata.FormMetadata,Kingdee.BOS.Context)">
+            <summary>
+            转换成JSON。
+            去掉实体：关联关系表。
+            去掉字段：代理字段、单选辅助资料、多选辅助资料列表、图像、二进制、大文本、加密字段。
+            </summary>
+            <param name="metaData"></param>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultConvertor.GetRefProperties(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField,Kingdee.BOS.Core.Metadata.FormMetadata,System.Boolean)">
+            <summary>
+            获取基础资料引用属性
+            </summary>
+            <param name="ctx"></param>
+            <param name="baseDataField"></param>
+            <param name="baseMetadata"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ResultConvertor.GetTakeFailMsg(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            得到单据转换携带失败信息
+            </summary>
+            <param name="headObj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Audit.ResetDataEntityIndex(System.Collections.Generic.List{System.Object},System.Int32,Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            矫正分批索引
+            </summary>
+            <param name="tmpIds"></param>
+            <param name="batchNum"></param>
+            <param name="subResult"></param>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.BuilderBillData._enableMapper">
+            <summary>
+            是否启用数据映射
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.BuilderBillData._numberSearch">
+            <summary>
+            是否启用数据映射
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.BuilderBillData._isDeleteEntry">
+            <summary>
+            是否删除分录,默认可以删除分录
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.BuilderBillData._noEditPermissionFields">
+            <summary>
+            没有编辑权限的字段集合，则不能对此字段进行保存和修改
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.BuilderBillData.IsUserModelInit">
+            <summary>
+            是否使用Model进行初始化
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.BuilderBillData.IsAutoAdjustField">
+            <summary>
+            是否自动调整json字段
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.BuilderBillData.IgnorePKValue">
+            <summary>
+            赋值时是否忽略主键
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.BuilderBillData.DicFuncPermssion">
+            <summary>
+            功能权限
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.DoNothing._hasPKValue">
+            <summary>
+            是否存主键
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.FlexSaveService.FlexSave(System.String)">
+            <summary>
+            执行接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.FlexSaveService.Save">
+            <summary>
+            解析数据
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.FlexSaveService.GenerateOprResult(System.String,System.Boolean,System.Object)">
+            <summary>
+            产生操作结果
+            </summary>
+            <param name="infoMsg"></param>
+            <param name="isSucc"></param>
+            <param name="pkValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.FlexSaveService.Verify(System.String)">
+            <summary>
+            数据验证
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.FlexSaveService.GetFormName">
+            <summary>
+            得到表单名称
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.FlexSaveService.GetOperationResultString(Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            将操作结果转成字符串
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.#ctor(Kingdee.BOS.Context,System.String)">
+            <summary>
+            默认构造函数
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.GroupSave(System.String)">
+            <summary>
+            保存分组信息
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.ChangeTableName(Kingdee.BOS.Orm.Metadata.DataEntity.DynamicObjectType)">
+            <summary>
+            修改表名
+            </summary>
+            <param name="groupType"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.VerifyParam(Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            验证关键参数分组字段
+            </summary>
+            <param name="sObj"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.RevoleParam(Kingdee.BOS.JSON.JSONObject,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            校验数据包参数
+            </summary>
+            <param name="sObj"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.IsFNumberExist(System.String)">
+            <summary>
+            parentId是否存在
+            </summary>
+            <param name="parentId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.IsParentIdExist(System.Int32)">
+            <summary>
+            parentId是否存在
+            </summary>
+            <param name="parentId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.CollectUpdateData(System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject}@,System.Collections.Generic.List{System.Int32},Kingdee.BOS.Core.Metadata.BusinessInfo,System.Int32)">
+            <summary>
+            
+            </summary>
+            <param name="lstObjs"></param>
+            <param name="lstIds"></param>
+            <param name="groupBusInfo"></param>
+            <param name="depth">当前递归的深度</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.GroupSaveService.UpdateFullPathData(System.Object)">
+            <summary>
+            更新分组全路径
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.#ctor(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.BillQuery(System.String)">
+            <summary>
+            根据条件返回查询结果
+            </summary>
+            <param name="data"></param>
+            <returns>返回json格式</returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.ExecuteBillQuery(System.String)">
+            <summary>
+            根据条件返回查询结果
+            </summary>
+            <param name="data"></param>
+            <returns>返回二维数组</returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.GetQueryData(System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.SelectorItemInfo}@)">
+            <summary>
+             根据传入条件查询数据
+            </summary>
+            <param name="data"></param>
+            <param name="querySelectItems">查询字段列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.GetColumnValue(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.SelectorItemInfo,System.Collections.Generic.List{System.String},System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.SelectorItemInfo},Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            获取返回的数据列内容
+            </summary>
+            <param name="dr">当前行数据包</param>
+            <param name="item">返回的当前列</param>
+            <param name="notViewPermFields">没有字段权限的字段列表</param>
+            <param name="querySelectItems">查询的字段列表</param>
+            <param name="mulObjs">多选基础资料数据包</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.IsComboxFieldBySelectKey(System.String,System.Collections.Generic.List{System.String}@,System.Collections.Generic.HashSet{System.String}@,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            传进来的字段key是否下拉/多选下拉 查询名称或值;支持格式:FCombox.FName或者FCombox.FValue
+            </summary>
+            <param name="fieldKey"></param>
+            <param name="enumFieldkeys"></param>
+            <param name="lstFieldKeys"></param>
+            <param name="meta"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.GetEnumItemCaptionValue(Kingdee.BOS.Core.Metadata.EnumObject,System.String,System.String)">
+            <summary>
+            获取枚举项标题或值
+            </summary>
+            <param name="enumObjs"></param>
+            <param name="columnValue"></param>
+            <param name="propertyName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.GetBillStatus(Kingdee.BOS.Core.Metadata.FieldElement.BillStatusField,System.String,System.String)">
+            <summary>
+            获取单据状态值
+            </summary>
+            <param name="field"></param>
+            <param name="value"></param>
+            <param name="fieldKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.IsMulFieldBySelectKey(System.String,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field}@,System.Collections.Generic.HashSet{System.String}@,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            传进来的字段key是否多选基础资料字段
+            </summary>
+            <param name="fieldKey"></param>
+            <param name="mulFieldList"></param>
+            <param name="lstFieldKeys"></param>
+            <param name="meta"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.GetMulFieldValue(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.String,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取多选基础资料字段的值
+            </summary>
+            <param name="field"></param>
+            <param name="billData"></param>
+            <param name="selectPropertyName"></param>
+            <param name="dr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.GetEntityPkValue(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.FieldElement.Field)">
+            <summary>
+            在查询结果里面查找单据体的PKValue
+            </summary>
+            <param name="obj"></param>
+            <param name="mulField">属于单据体或者子单据体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.GetSubEntityPkValue(Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.BOS.Core.Metadata.FieldElement.Field)">
+            <summary>
+            在查询结果里面查找子单据体的PKValue
+            </summary>
+            <param name="obj"></param>
+            <param name="mulField">属于子单据体</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.CheckFilterStr(System.String)">
+            <summary>
+            检查字符串是否有注入危险
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.BuildFilterArrayString(Kingdee.BOS.JSON.JSONArray,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            解析过滤条件.JSONArray格式
+            </summary>
+            <param name="filterClauseArray"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.HandleCompare(Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.CommonFilter.FilterField,System.String,System.Int32,System.String@,System.Object@)">
+            <summary>
+            处理比较符
+            </summary>
+            <param name="businessInfo"></param>
+            <param name="filterField"></param>
+            <param name="compSymbol"></param>
+            <param name="row"></param>
+            <param name="compareTypeId"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.CheckFieldLength(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.SelectorItemInfo})">
+            <summary>
+            检查Oracle下字段是否有超长
+            </summary>
+            <param name="querySelectItems"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.QueryBillService.AppendDebugString(System.String)">
+            <summary>
+            追加调试日志
+            </summary>
+            <param name="logString"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Submit.SetSelectedPostId(Kingdee.BOS.Business.Bill.Operation.Workflow.SubmitParameterInfo)">
+            <summary>
+            选择适合的发起员工岗位。
+            </summary>
+            <param name="subParamInfo"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Submit.GetNoUnCompleteProcInstIds(System.Object[],Kingdee.BOS.Core.DynamicForm.OperationResult@)">
+            <summary>
+            输出未关联工作流实例的单据内码；对于已经关联了实例的数据，产生一条校验不通过的警告信息放在操作结果中
+            </summary>
+            <param name="ids"></param>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.Submit.WriteDebugLog(System.String)">
+            <summary>
+            写调试日志
+            </summary>
+            <param name="debug">日志信息</param>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.View._isSortBySeq">
+            <summary>
+            是否按Seq排序
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.View.PermissionHandler">
+            <summary>
+            没有查看权限的字段隐藏处理
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.View.IsSort(Kingdee.BOS.Orm.Metadata.DataEntity.DynamicObjectType,System.String)">
+            <summary>
+            是否需要排序
+            </summary>
+            <param name="propertyType"></param>
+            <param name="proName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.View.CvpMskHandler(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            处理脱敏
+            </summary>
+            <param name="dynamicObject"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.UnitTest.WebAPIAuditTest">
+            <summary>
+            Web API审核测试类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.UnitTest.WebAPITest">
+            <summary>
+            Web API测试类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.UnitTest.WebAPIDeleteTest">
+            <summary>
+            Web API删除测试类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.UnitTest.WebAPISaveTest">
+            <summary>
+            Web API保存及修改测试类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.UnitTest.WebAPISubmitTest">
+            <summary>
+            Web API提交测试类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.UnitTest.WebAPITestPlugIn">
+            <summary>
+            WebAPI 单元测试抽象类
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.UnitTest.CustomWebAPITestPlugin">
+            <summary>
+            测试
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.UnitTest.WebAPIUnAuditTest">
+            <summary>
+            Web API反审核测试类
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiConst.WebAPi_IgnoreSingleError">
+            <summary>
+            批量保存是否忽略单条错误
+            </summary>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiConst.WebAPi_IsAutoAdjustField">
+            <summary>
+            是否自动调整录入字段顺序
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.WebApiServiceCall">
+            <summary>
+            WebService调用方法
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Draft(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            暂存服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Save(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            保存服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.BatchSave(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            批量保存,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.View(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            查看取数服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Audit(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            审核服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Delete(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            删除服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Submit(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            提交服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.UnAudit(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            反审核服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.StatusConvert(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            状态转换服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.CancelAssign(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            撤销服务接口
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.ExecuteBillQuery(Kingdee.BOS.Context,System.String)">
+            <summary>
+            单据查询
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.BillQuery(Kingdee.BOS.Context,System.String)">
+            <summary>
+            单据查询
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.ExecuteBillListQuery(Kingdee.BOS.Context,System.String)">
+            <summary>
+            按列表单据查询
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Execute(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            按操作代码服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="opNumber"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Allocate(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            分配服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.CancelAllocate(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            取消分配服务接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.FlexSave(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            弹性域保存
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.SendMsg(Kingdee.BOS.Context,System.String)">
+            <summary>
+            发送消息
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Push(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            单据下推
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GroupSave(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            分组保存
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.QueryBusinessInfo(Kingdee.BOS.Context,System.String)">
+            <summary>
+            查询元数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.QueryGroupInfo(Kingdee.BOS.Context,System.String)">
+            <summary>
+            查询分组信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.SwitchOrg(Kingdee.BOS.Context,System.String)">
+            <summary>
+            切换组织
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetSysReportData(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            查看简单账表数据接口,如果在插件中直接引用WebApiServiceCall调用该方法，请把ctx先克隆了传入，不要直接传入插件上下文的ctx。
+            因为接口中会修改ctx.ServiceType为WebService,这会影响站点的上下文，导致不可预知的错误
+            参考：Context ctx = ObjectUtils.CreateCopy(this.Context) as Context;
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.UploadFile(Kingdee.BOS.Context,System.String)">
+            <summary>
+            上传文件
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.AttachmentUpload(Kingdee.BOS.Context,System.String)">
+            <summary>
+            上传附件(绑定附件信息)
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.AttachmentDownLoad(Kingdee.BOS.Context,System.String)">
+            <summary>
+            下载附件
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.LoadSysParameter(Kingdee.BOS.Context,System.String)">
+            <summary>
+            读取系统参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetSysParameter(Kingdee.BOS.Context,System.Int64,System.Int64,System.String,System.String,System.Int64)">
+            <summary>
+            获取具体系统参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="acctBookId"></param>
+            <param name="parameterObjId"></param>
+            <param name="parameterName"></param>
+            <param name="acctpolicyID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.ASCUpdateImageState(Kingdee.BOS.Context,System.String)">
+            <summary>
+            更新影像扫描状态
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetEntryData(Kingdee.BOS.Context,System.Int32,System.String)">
+            <summary>
+            获取实体数据
+            </summary>
+            <param name="ctx">Context</param>
+            <param name="entryType">入口类型:1.轻分析;2.数据智能服务</param>
+            <param name="data">传参</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetSchedule(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取后台服务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.InsertSchedule(Kingdee.BOS.Context,System.String)">
+            <summary>
+            新增后台服务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.TestSchedule(Kingdee.BOS.Context,System.String)">
+            <summary>
+            测试后台服务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.DeleteSchedule(Kingdee.BOS.Context,System.String)">
+            <summary>
+            删除指定后台服务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetSchedulProgress(Kingdee.BOS.Context,System.String)">
+            <summary>
+            得到服务进度
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetUserList(Kingdee.BOS.Context)">
+            <summary>
+            获取所有用户列表(FUserId,FName)
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetRoleList(Kingdee.BOS.Context)">
+            <summary>
+            获取所有角色列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetUserRole(Kingdee.BOS.Context,System.Boolean)">
+            <summary>
+            获取当前用户角色
+            </summary>
+            <param name="bOnlyInCurrOrg"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetMainSystemMenu(Kingdee.BOS.Context)">
+            <summary>
+            获取主菜单
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetUserOrganization(Kingdee.BOS.Context)">
+            <summary>
+            获取当前用户组织
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.WriteLog(Kingdee.BOS.Context,System.String)">
+            <summary>
+            上机操作日志
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.PermissionAuthForQing(Kingdee.BOS.Context)">
+            <summary>
+            获取轻分析权限
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.PermissionAuthForQing(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取轻分析权限
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GetQingMailUrls(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取轻分析邮件Url
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.WorkFlowQuickAudit(Kingdee.BOS.Context,System.Int64,System.String[])">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="userId"></param>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.Disassembly(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            拆单接口
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiServiceCall.GroupDelete(Kingdee.BOS.Context,System.String)">
+            <summary>
+            分组删除
+            </summary>
+            <param name="ctx"></param>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.SendMsgService.Send">
+            <summary>
+            解析数据
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.SendMsgService.InitData(System.String)">
+            <summary>
+            数据初始化
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.SendMsgService.GenerateOprResult(System.String,System.Boolean,System.Object)">
+            <summary>
+            产生操作结果
+            </summary>
+            <param name="infoMsg"></param>
+            <param name="isSucc"></param>
+            <param name="pkValue"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.SendMsgService.GetOperationResultString(Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            将操作结果转成字符串
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.SendMsgService.OperationPassedInAuth(System.String)">
+            <summary>
+            判断操作是否有权
+            </summary>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.SysParameterService.#ctor(Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.SysParameterService.Load(System.String)">
+            <summary>
+            读取系统参数
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.SysParameterService.GetSysParameter(Kingdee.BOS.Context,System.Int64,System.Int64,System.String,System.String,System.Int64)">
+            <summary>
+            获取具体系统参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="acctBookId"></param>
+            <param name="parameterObjId"></param>
+            <param name="parameterName"></param>
+            <param name="acctpolicyID"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.WebApiService.ShareCenterService">
+            <summary>
+            共享服务
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.ShareCenterService.UpdateImageState(System.String)">
+            <summary>
+            更新金蝶云影像扫描状态
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiService.ShareCenterService.GetOperationResultString(Kingdee.BOS.Core.DynamicForm.IOperationResult)">
+            <summary>
+            将操作结果转成字符串
+            </summary>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="F:Kingdee.BOS.WebApi.FormService.WebApiUtil.unSafeString">
+            <summary>
+            过滤字符串
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsNetworkCtrl(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext)">
+            <summary>
+            是否网控
+            </summary>
+            <param name="serviceContext"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.BatchStartNetworkCtrl(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext,System.Object[])">
+            <summary>
+            批量开启网控
+            </summary>
+            <param name="serviceContext"></param>
+            <param name="ids">单据内码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetUnNetworkCtrlBills(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext,System.Collections.Generic.List{Kingdee.BOS.Core.NetworkCtrl.NetworkCtrlResult},System.Object[],Kingdee.BOS.Core.DynamicForm.OperationResult@)">
+            <summary>
+            去掉已被网控的单据内码
+            </summary>
+            <param name="networkCtrlResults"></param>
+            <param name="ids"></param>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetUnNetworkCtrlBills(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext,System.Collections.Generic.List{Kingdee.BOS.Core.NetworkCtrl.NetworkCtrlResult},System.Collections.Generic.List{System.Collections.Generic.KeyValuePair{System.Object,System.Object}}@,Kingdee.BOS.Core.DynamicForm.OperationResult@)">
+            <summary>
+            去掉已被网控的单据内码
+            </summary>
+            <param name="networkCtrlResults"></param>
+            <param name="pkEntryIds"></param>
+            <param name="result"></param>
+            <param name="ignoreSingleError"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetNetworkCtrlFailIds(System.Collections.Generic.List{Kingdee.BOS.Core.NetworkCtrl.NetworkCtrlResult},Kingdee.BOS.Core.DynamicForm.OperationResult@,System.Boolean)">
+            <summary>
+            获取已被占用网控的单据内码
+            </summary>
+            <param name="networkCtrlResults"></param>
+            <param name="result"></param>
+            <param name="ignoreSingleError"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.CreateView(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            创建单据视图
+            </summary>
+            <param name="ctx"></param>
+            <param name="metaData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.CreateOpenParameter(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata)">
+            <summary>
+            创建输入参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="metaData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetBillNoKeys(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            得到组成唯一性编码字段key集合
+            </summary>
+            <param name="businessInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetRepeatNumberInfos(Kingdee.BOS.Context,System.String,System.Collections.Generic.List{System.Object},System.Collections.Generic.List{System.String},System.Collections.Generic.HashSet{System.String}@)">
+            <summary>
+            得到跟运行中相同的编码，并删除重复的数据包
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="dataEntitys"></param>
+            <param name="billNoKeys"></param>
+            <param name="thisBatchRuningBillNos"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.RemoveRuningNumbers(Kingdee.BOS.Context,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            移除运行中的缓存
+            </summary>
+            <param name="ctx"></param>
+            <param name="lstSingleNumber"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetNumberInfo(System.Object,System.Collections.Generic.List{System.String})">
+            <summary>
+            得到数据包编码信息，包含key和value
+            </summary>
+            <param name="dataEntity"></param>
+            <param name="billNoKeys"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetDataEntityValue(System.Collections.Generic.Dictionary{System.String,System.Object},System.String)">
+            <summary>
+            得到数据包key对应的值
+            </summary>
+            <param name="dataEntity"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetDataEntityValue(System.Object,System.String)">
+            <summary>
+            得到数据包中key对应的值，如果为复杂字段，则取默认第一个值
+            <para>json数据包可能情况</para>
+            <para>一、key:value 直接返回</para>
+            <para>二、key:{}  返回null</para>
+            <para>三、key:{fkey1:value1,fkey2:value2} 返回value1可能为null,如 "fkey:{Fnumber:""/null}" </para>
+            </summary>
+            <param name="dataEntity"></param>
+            <param name="key"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.FireBeforeWebApiOperation(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext)">
+            <summary>
+            接口执行之前事件
+            </summary>
+            <param name="webContext"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.FireAfterWebApiOperation(Kingdee.BOS.Core.DynamicForm.OperationWebService.WebServiceContext)">
+            <summary>
+            操作完成后事件
+            </summary>
+            <param name="webContext"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.SetOperateOption(Kingdee.BOS.Orm.OperateOption,Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            设置一些通用的操作选项，包括忽略警告，不显示确认框，忽略交互标识等
+            </summary>
+            <param name="option"></param>
+            <param name="interationFlags"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsHasPermssion(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.Metadata.FormElement.FormOperation)">
+            <summary>
+            对操作是否有权限
+            </summary>
+            <param name="ctx"></param>
+            <param name="bInfo"></param>
+            <param name="formOp">表单操作</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsHasPermssion(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,System.String)">
+            <summary>
+            对操作是否有权限
+            </summary>
+            <param name="ctx"></param>
+            <param name="bInfo"></param>
+            <param name="permissionItemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsEnableWebApiPerssion(Kingdee.BOS.Context)">
+            <summary>
+            是否启用了WebApi控制权限
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetPermissionResult(Kingdee.BOS.Context,System.String,System.Int32,System.String)">
+            <summary>
+            得到功能权限结果
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="supportPermssionControl"></param>
+            <param name="permissionId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.ReleaseLicense(Kingdee.BOS.Context,Kingdee.BOS.Core.DynamicForm.DynamicFormOpenParameter)">
+            <summary>
+            释放许可
+            </summary>
+            <param name="ctx"></param>
+            <param name="openParameter"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetNotViewPermFields(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormElement.Form)">
+            <summary>
+            得到没有查看权限的字段集合
+            </summary>
+            <param name="cxt"></param>
+            <param name="form"></param>
+            <param name="subSystemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetNotEditPermFields(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormElement.Form)">
+            <summary>
+            得到没有编辑权限的字段集合
+            </summary>
+            <param name="cxt"></param>
+            <param name="form"></param>
+            <param name="subSystemId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetNotAllowFields(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormElement.Form,Kingdee.BOS.Core.Permission.FieldInv)">
+            <summary>
+            获得无权限字段
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsEnableWebApiFieldPermission(Kingdee.BOS.Context)">
+            <summary>
+            是否启用了字段权限
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsEnableWebApiDataPermission(Kingdee.BOS.Context)">
+            <summary>
+            是否启用了数据权限
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.VerifyFieldEditPermision(System.Collections.Generic.List{System.String},Kingdee.BOS.Core.Metadata.Element)">
+            <summary>
+            验证字段的编辑权限
+            </summary>
+            <param name="noEditPermissionFields"></param>
+            <param name="field"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsUserModelInit(Kingdee.BOS.JSON.JSONObject)">
+            <summary>
+            是否使用Model进行初始化
+            </summary>
+            <param name="srcObj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.InitModel(System.Object,Kingdee.BOS.Core.DynamicForm.IDynamicFormView,System.Boolean,System.Boolean@)">
+            <summary>
+            初始Model
+            </summary>
+            <param name="pkValue"></param>
+            <param name="view"></param>
+            <param name="isUserModelInit">为true时不启用网控</param>
+            <param name="hasPkValue"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.InitModel(System.Object,Kingdee.BOS.Core.DynamicForm.IDynamicFormView,System.Boolean,System.Boolean@,System.Boolean)">
+            <summary>
+            初始Model
+            </summary>
+            <param name="pkValue"></param>
+            <param name="view"></param>
+            <param name="isUserModelInit">为true时不启用网控</param>
+            <param name="hasPkValue"></param>
+            <param name="isAdd">是否指定内码新增</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetThreadCount(System.Int32)">
+            <summary>
+            防止可用线程防耗尽处理。
+            </summary>
+            <param name="threadCount"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetWebAPIContext(Kingdee.BOS.Context)">
+            <summary>
+            获取web api 上下文
+            </summary>
+            <param name="sourceContext">原始上下文</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetWebAPIContext(Kingdee.BOS.Context,System.Boolean)">
+            <summary>
+            获取web api 上下文
+            </summary>
+            <param name="sourceContext">原始上下文</param>
+            <param name="forceCopy">强制返回拷贝后的上下文</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsEnableWebApiLog(Kingdee.BOS.Context)">
+            <summary>
+            是否启用webapi日志
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsEnableWebApiBusinessLog(Kingdee.BOS.Context)">
+            <summary>
+            是否启用webapi业务日志
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsEnableWebApiDebugLog(Kingdee.BOS.Context)">
+            <summary>
+            是否启用webapi调试日志
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsEnableWebApiReqDataLog(Kingdee.BOS.Context)">
+            <summary>
+            是否启用webapi请求报文
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.WriteErrorLog(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,System.String,System.String,System.String,System.Exception,System.Boolean)">
+            <summary>
+            写入错误日志
+            </summary>
+            <param name="ctx"></param>
+            <param name="meta"></param>
+            <param name="trackCode"></param> 
+            <param name="operationName"></param>
+            <param name="operationDesc"></param>
+            <param name="operationDesc"></param>
+            <param name="isWriteLog">是否写错误日志文件</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.WriteDebugLog(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,System.String,System.DateTime,Kingdee.BOS.LogPlatform.RunResult,System.String,System.String,System.String)">
+            <summary>
+            写入调试日志
+            </summary>
+            <param name="ctx"></param>
+            <param name="trackCode"></param>
+            <param name="dtBegin"></param>
+            <param name="result"></param>
+            <param name="operationName"></param>
+            <param name="operationDesc"></param>
+            <param name="msg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.WriteBusinessLog(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,System.String,System.DateTime,Kingdee.BOS.LogPlatform.RunResult,System.String,System.String,System.String)">
+            <summary>
+            写入业务日志
+            </summary>
+            <param name="ctx"></param>
+            <param name="trackCode"></param>
+            <param name="dtBegin"></param>
+            <param name="result"></param>
+            <param name="operationName"></param>
+            <param name="operationDesc"></param>
+            <param name="msg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.WriteApiLog(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,System.String,System.DateTime,Kingdee.BOS.LogPlatform.WebApiLogType,Kingdee.BOS.LogPlatform.RunResult,System.String,System.String,System.String)">
+            <summary>
+            写webapi日志
+            </summary>
+            <param name="ctx"></param>
+            <param name="meta"></param>
+            <param name="trackCode"></param>
+            <param name="dtBegin"></param>
+            <param name="type"></param>
+            <param name="result"></param>
+            <param name="operationName"></param>
+            <param name="operationDesc"></param>
+            <param name="msg"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsSafeSqlString(System.String)">
+             <summary>
+            过滤SQL注入过滤关键字
+             </summary>
+             <param name="sqlStr">要过滤的字符串</param>
+             <returns>过滤关键词</returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.InitFieldList(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Core.CommonFilter.FilterObject,Kingdee.BOS.JSON.JSONArray)">
+            <summary>
+            初始化字段list
+            </summary>
+            <param name="ctx"></param>
+            <param name="billBusinessInfo"></param>
+            <param name="filterObject"></param>
+            <param name="filterClauseArray"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsArray(System.String)">
+            <summary>
+            传入的是否数组字符串
+            </summary>
+            <param name="inputStr"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetFlexPropAppearance(Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Context,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Core.Metadata.FormMetadata}@)">
+            <summary>
+            获取弹性域纬度实际指向的外观类；需要据此外观类构建值编辑器
+            </summary>
+            <param name="selectField">弹性域纬度描述，如辅助属性.颜色</param>
+            <param name="relateFlexField">弹性域关联字段，如单据上的辅助属性</param>
+            <param name="ctx">上下文</param>
+            <param name="dctFlexFormMetadata">缓存，缓存弹性域元数据，避免重复加载</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.AddFilterField(Kingdee.BOS.Core.CommonFilter.FilterObject,Kingdee.BOS.Core.Metadata.QueryElement.SelectField,Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Core.Metadata.FieldElement.Field)">
+            <summary>
+            添加字段到可选显示隐藏列集合
+            </summary>
+            <param name="selectField">待添加字段</param>
+            <param name="fieldappearance">字段对应的模版</param>
+            <param name="refFieldAppearance">弹性域字段纬度对应的实际模版</param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.AddEntityKey2UpdateFields(System.Collections.Generic.HashSet{System.String},Kingdee.BOS.Core.Metadata.BusinessInfo,System.String)">
+            <summary>
+            检查是否需要增加单据体key, 更新单据体字段时参数NeedUpDateFields在前端不需要传单据体key
+            </summary>
+            <param name="needUpDateFields"></param>
+            <param name="info"></param>
+            <param name="fieldKey"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.LicenseValidate(Kingdee.BOS.Context,System.String,Kingdee.BOS.Core.Metadata.BusinessInfo,System.String)">
+            <summary>
+            校验许可，优先使用传入的子系统，如果未传则使用单据所在子系统; 如果校验不通过则再使用发布的子系统再校验一次
+            </summary>
+            <param name="ctx"></param>
+            <param name="subSysId">传进来的子系统</param>
+            <param name="businessInfo"></param>
+            <param name="formId"></param>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsInBlackList(Kingdee.BOS.Context,System.String,System.Int64)">
+            <summary>
+            是否在黑名单中
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="operationId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.IsInBlackList(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            是否在黑名单中
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="opNumber">查询接口:ExecuteBillQuery;批量保存:BatchSave; 报表查询:GetSysReportData</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetOpBlackListFromCache(Kingdee.BOS.Context)">
+            <summary>
+            从缓存获取接口黑名单列表
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetOpBlackList(Kingdee.BOS.Context)">
+            <summary>
+            从数据库获取接口黑名单列表
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetBillStatus(Kingdee.BOS.Core.Metadata.BusinessInfo,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            获取单据状态值
+            </summary>
+            <param name="businessInfo"></param>
+            <param name="dynamicObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetNoLockKeys(Kingdee.BOS.Core.Metadata.StatusElement.StatusItem,System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field},System.String[],System.Collections.Generic.HashSet{System.String},System.Boolean)">
+            <summary>
+            不需要锁定字段集合 
+            </summary>
+            <param name="statusItem"></param>
+            <param name="allFieldKeys"></param>
+            <param name="fieldKeys"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetStatusItem(Kingdee.BOS.Core.Metadata.FieldElement.BillStatusField,System.String)">
+            <summary>
+            返回单据当前状态列表项
+            </summary>
+            <param name="statusField"></param>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.CreateListView(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.FormMetadata,System.String,System.String)">
+            <summary>
+             创建对应formId的列表视图
+            </summary>
+            <param name="ctx"></param>
+            <param name="metadata"></param>
+            <param name="formId"></param>
+            <param name="schemeId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetListView(Kingdee.BOS.Core.DynamicForm.DynamicFormOpenParameter)">
+            <summary>
+            获取视图
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetListModel(Kingdee.BOS.Core.DynamicForm.DynamicFormOpenParameter)">
+            <summary>
+            获取视图模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.WebApiUtil.GetListFilterModel">
+            <summary>
+            创建过滤条件模型
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.ParamInfo.GetValue``1">
+            <summary>
+            参数值
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.ParamInfo.IsExist">
+            <summary>
+            参数是否存在
+            </summary>
+        </member>
+        <member name="P:Kingdee.BOS.WebApi.FormService.ParamInfo.IsValueExist">
+            <summary>
+            值是否存在
+            </summary>
+        </member>
+        <member name="T:Kingdee.BOS.WebApi.FormService.VerifyHelper">
+            <summary>
+            webapi参数和字段格式验证帮助工具，不对外开放
+            </summary>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.VerifyHelper.ParseData(System.Object)">
+            <summary>
+            数据data包格式验证
+            </summary>
+            <param name="data"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.VerifyHelper.GetParamValue``1(Kingdee.BOS.JSON.JSONObject,``0,System.String,System.Boolean,System.String)">
+            <summary>
+            得到参数值
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="sourceObj"></param>
+            <param name="defaultValue"></param>
+            <param name="pKey"></param>
+            <param name="isMustInput"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.VerifyHelper.ParseParam``1(Kingdee.BOS.JSON.JSONObject,``0,System.String,System.Boolean,System.String)">
+            <summary>
+            解析参数，参数是否传了，值是否传了，值得格式是否正确，参数是否必填
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="sourceObj"></param>
+            <param name="defaultValue"></param>
+            <param name="pKey"></param>
+            <param name="isMustInput"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.VerifyHelper.GetFieldValue``1(Kingdee.BOS.Core.Metadata.Element,System.Object,System.Boolean)">
+            <summary>
+             model数据包中的字段验证
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="ele"></param>
+            <param name="eleValue"></param>
+            <param name="isThrow"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.VerifyHelper.GetConvertValue``1(System.Object,System.String)">
+            <summary>
+            得到转换值
+            </summary>
+            <param name="value"></param>
+            <param name="name"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.VerifyHelper.ZWTip``1">
+            <summary>
+            得到类型提示
+            </summary>
+            <param name="type"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.VerifyHelper.GetTypeTip``1">
+            <summary>
+            得到类型提示
+            </summary> 
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.BOS.WebApi.FormService.VerifyHelper.CheckTheFiedlRequired(Kingdee.BOS.Core.Metadata.FieldElement.Field,Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            必录字段检查
+            </summary>
+            <param name="field"></param>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

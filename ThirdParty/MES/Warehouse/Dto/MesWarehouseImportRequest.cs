@@ -2,7 +2,7 @@ using Newtonsoft.Json;
 
 namespace NSP.Robin.WebApi.ThirdParty.MES.Warehouse.Dto
 {
-    /// <summary>MES 仓库导入/修改请求体。</summary>
+    /// <summary>MES 仓库导入请求体。</summary>
     internal sealed class MesWarehouseImportRequest
     {
         [JsonProperty("bizType")]

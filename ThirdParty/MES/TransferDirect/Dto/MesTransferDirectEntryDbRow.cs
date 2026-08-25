@@ -10,6 +10,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect.Dto
         public string BatchNo { get; set; }
         public string ProduceDate { get; set; }
         public string ExpiryDate { get; set; }
+        /// <summary>调入库存状态中文名称（FDestStockStatusId / BD_StockStatus.Name）。</summary>
+        public string DestStockStatusName { get; set; }
         public string Remark { get; set; }
     }
 }

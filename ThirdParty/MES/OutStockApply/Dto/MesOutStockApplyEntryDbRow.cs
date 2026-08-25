@@ -10,6 +10,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.OutStockApply.Dto
         public string BatchNo { get; set; }
         public string ProduceDate { get; set; }
         public string ExpiryDate { get; set; }
+        /// <summary>库存状态中文名称（BD_StockStatus.Name）。</summary>
+        public string StockStatusName { get; set; }
         public string Remark { get; set; }
     }
 }

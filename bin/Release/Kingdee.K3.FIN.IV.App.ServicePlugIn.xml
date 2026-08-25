@@ -1,0 +1,1750 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.K3.FIN.IV.App.ServicePlugIn</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Archive.Operation.ArchiveSettingSave">
+            <summary>
+            归档系统设置保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Archive.Operation.ArchiveSettingSave.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Archive.Validator.ArchiveSettingSaveValidator">
+            <summary>
+            归档系统设置校验器
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Archive.Validator.ArchiveSettingSaveValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.InStockToIV">
+            <summary>
+            入库单到发票单据转换
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.InStockToIV.entryIdWithBillNo">
+            <summary>
+            EntryID和BillNo组成的字典
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.InStockToIV.OnGetSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetSourceDataEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.InStockToIV.OnAfterFieldMapping(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.AfterFieldMappingEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.InStockToIV.isExistPayable(System.Collections.Generic.Dictionary{System.Int64,System.String}.KeyCollection,System.Int64@)">
+            <summary>
+            采购入库单是否已经下推应付单
+            </summary>
+            <param name="srcFEntryIds"></param>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.IVToRecPayableConvert">
+            <summary>
+            发票下推应收，应付单公共插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert">
+            <summary>
+            判断源单是否能下推其他单据:
+            用于应付单是否可以下推发票
+            发票是否可以下推应收单
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.sSrcBillTypeID">
+            <summary>
+            源单单据类型
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.OnInitSrcBillTypeID">
+            <summary>
+            初始化源单类型
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.sErrorMessage">
+            <summary>
+            错误信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.OnInitErrorMessage">
+            <summary>
+            初始化错误信息
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.OnQueryBuilderParemeter(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.QueryBuilderParemeterEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.AddSelectItems(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.QueryBuilderParemeterEventArgs)">
+            <summary>
+            添加查询字段
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.OnGetSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetSourceDataEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.OnBeforeGetSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.BeforeGetSourceDataEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.OnInSelectedRow(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.InSelectedRowEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.CheckHaveSrcBill(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetSourceDataEventArgs)">
+            <summary>
+            检查发票是否有源单，有源单则不允许下推应付/应收单
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.AbstractSrcIsPushedByOtherBillConvert.CheckCanNotPush(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            判断源单是否不能下推
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring">
+            <summary>
+            正负财务应收（付）单据下推红字发票自动携带
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.OnInitVariable(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.InitVariableEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.IsRecPayToIV">
+            <summary>
+            是否应收（付）推发票
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.OnQueryBuilderParemeter(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.QueryBuilderParemeterEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.OnGetSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetSourceDataEventArgs)">
+            <summary>
+            下推时获取源单数据
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.AfterConvert(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.AfterConvertEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetPropNameByField(System.Collections.Generic.List{Kingdee.BOS.Core.Metadata.FieldElement.Field},System.String)">
+            <summary>
+            
+            </summary>
+            <param name="lstFld"></param>
+            <param name="sField"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.FieldIsMatch(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="fldName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetIVNumber(Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.Dictionary{System.Int64,System.Int64})">
+            <summary>
+            
+            </summary>
+            <param name="bus"></param>
+            <param name="dctIVRedFIN">//红票索引，负财务</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetBlueIVNumber(Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.Dictionary{System.Int64,System.Collections.Generic.List{System.Int64}})">
+            <summary>
+            
+            </summary>
+            <param name="bus"></param>
+            <param name="dctFFinLkZFin"></param>
+            <returns>正财务,下游蓝票发票号码</returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetSelectByField(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            
+            </summary>
+            <param name="bus"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetEntryTableName(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            获取明细表名
+            </summary>
+            <param name="busInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetIvTableName(Kingdee.BOS.Core.Metadata.BusinessInfo,System.String)">
+            <summary>
+            获取表名按KEY
+            </summary>
+            <param name="busInfo"></param>
+            <param name="tabKey"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetZFinByFFin(System.Collections.Generic.Dictionary{System.Int64,System.Int64})">
+            <summary>
+            根据负财务找正财务
+            </summary>
+            <param name="dctIVRedFIN"></param>
+            <returns>负财务，正财务</returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetIVLinkRedFin(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            获取红票和负财务关联信息
+            </summary>
+            <param name="headEntity"></param>
+            <param name="bus"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetRedFinID(Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            红字发票上游关联单据信息是否是负数财务
+            </summary>
+            <param name="lnk"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetEntryKey(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            获取明细表体KEY
+            </summary>
+            <param name="busInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.GetEntryLinkKey(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            获取LINK数据KEY
+            </summary>
+            <param name="busInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.TargetFormID">
+            <summary>
+            目标单据
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.SourceFormID">
+            <summary>
+            源单单据
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.IV_Pur_Forms">
+            <summary>
+            采购发票FORMIDS
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.IV_Sale_Forms">
+            <summary>
+            销售发票FORMIDS
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.SrcBillInfo">
+            <summary>
+            红字发票上游负财务单据信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableFinToIVBring.BringFields">
+            <summary>
+            发票号码字段KEY
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableToIVConvert">
+            <summary>
+            应收应付单下推发票插件
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableToIVConvert.FSourceType">
+            <summary>
+            源单类型
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableToIVConvert.OnInitSrcBillTypeID">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableToIVConvert.OnInitErrorMessage">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableToIVConvert.AddSelectItems(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.QueryBuilderParemeterEventArgs)">
+            <summary>
+            添加源单单据类型
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.RecPayableToIVConvert.CheckCanNotPush(Kingdee.BOS.Orm.DataEntity.DynamicObject)">
+            <summary>
+            判断源单不能下推
+            </summary>
+            <param name="srcObject"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.SaleOrderToIVConvert">
+            <summary>
+            单据转换插件：销售/采购订单下推发票插件
+            </summary>    
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.SaleOrderToIVConvert.targetFormID">
+            <summary>
+            目标单据
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.SaleOrderToIVConvert.sourceFormID">
+            <summary>
+            源单单据
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.SaleOrderToIVConvert.OnInitVariable(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.InitVariableEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.SaleOrderToIVConvert.OnGetSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetSourceDataEventArgs)">
+            <summary>
+            下推取源单数据
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.SaleOrderToIVConvert.OnGetDrawSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetDrawSourceDataEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.SaleOrderToIVConvert.CheckPermit(Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            检查订单下推发票，是否启用暂估模式
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.SaleOrderToIVConvert.OnBeforeGroupBy(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.BeforeGroupByEventArgs)">
+            <summary>
+            订单推发票不允许分录合并
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance">
+            <summary>
+            反写工序相关单据下推的发票的数量
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance._dctSourceObjs">
+            <summary>
+            需要更新分录行关联应付数量
+            </summary>
+            <remarks>
+            Dictionary(sourceBillId, sourceBillObj)
+            </remarks>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.BeforeWriteBack(Kingdee.BOS.Core.BusinessFlow.PlugIn.Args.BeforeWriteBackEventArgs)">
+            <summary>
+            每种反写规则执行前事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.AfterCustomReadFields(Kingdee.BOS.Core.BusinessFlow.PlugIn.Args.AfterCustomReadFieldsEventArgs)">
+            <summary>
+            取后面需要用到的源单的字段
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.AfterCommitAmount(Kingdee.BOS.Core.BusinessFlow.PlugIn.Args.AfterCommitAmountEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.BeforeSaveWriteBackData(Kingdee.BOS.Core.BusinessFlow.PlugIn.Args.BeforeSaveWriteBackDataEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.PreCalcData(Kingdee.BOS.Core.BusinessFlow.PlugIn.Args.AfterCommitAmountEventArgs)">
+            <summary>
+            准备要反写的数据
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.DoCalcQty(Kingdee.BOS.Core.BusinessFlow.PlugIn.Args.BeforeSaveWriteBackDataEventArgs)">
+            <summary>
+            干预反写
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.sourceFormId">
+            <summary>
+            源单编码
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.isNeedCalc">
+            <summary>
+            是否需要重算反写数量
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.CalcQtyInfo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.CalcQtyInfo.changeRate">
+            <summary>
+            换算比例
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BillConvert.WriteBackQtyForOperProcBalance.CalcQtyInfo.unitInfo">
+            <summary>
+            单位
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FTaxAmountFor">
+            <summary>
+            表头税额
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FTaxAmount">
+            <summary>
+            表头税额本位币
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FTaxAmountFor_D">
+            <summary>
+            表体税额
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FAmountFor">
+            <summary>
+            表头不含税金额
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FAmount">
+            <summary>
+            表头不含税金额本位币
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FAmountFor_D">
+            <summary>
+            表体不含税金额
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FAllAmountFor">
+            <summary>
+            表头价税合计
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FAllAmount">
+            <summary>
+            表头价税合计本位币
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.FAllAmountFor_D">
+            <summary>
+            表体价税合计
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.targetFormID">
+            <summary>
+            目标单据
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.convertRule">
+            <summary>
+            转换规则Key
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.OnInitVariable(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.InitVariableEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvert.AfterConvert(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.AfterConvertEventArgs)">
+            <summary>
+            单据转换完成后的事件，用于选单后计算汇率及本位币
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck">
+            <summary>
+            蓝字发票推红字发票检查：（主要是检查暂估模式下财务单据下推的蓝字发票，不允许推红字发票）
+            正确的应用流程：（1）财务应付－蓝字发票    （2）财务应付－负财务应付－红字发票
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.OnInitVariable(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.InitVariableEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.OnQueryBuilderParemeter(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.QueryBuilderParemeterEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.OnGetSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetSourceDataEventArgs)">
+            <summary>
+            下推时获取源单数据
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.OnGetDrawSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetDrawSourceDataEventArgs)">
+            <summary>
+            选单时获取源单数据
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.SrcBillCheck(Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            检查源单数据是否是财务应收、付
+            </summary>
+            <param name="docSrcData"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.OnAfterCreateLink(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.CreateLinkEventArgs)">
+            <summary>
+            主单据体的字段携带完毕，与源单的关联关系创建好之后，触发此事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.AfterConvert(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.AfterConvertEventArgs)">
+            <summary>
+            单据转换完成后的事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.SrcFormID">
+            <summary>
+            源单FORMID
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.TargetFormID">
+            <summary>
+            目标单FORMID
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.SrcIsBlueAndFIN">
+            <summary>
+            源单是否是蓝字发票，并且来源于财务应收、付
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.BlueIVToRedIVConvertCheck.TableName">
+            <summary>
+            应收付单据表头表表名
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.BillConvert.HandleReceiveInvoiceInfoWhenConvert">
+            <summary>
+            收票信息处理：下推单据时
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.BillConvert.HandleReceiveInvoiceInfoWhenConvert.AfterConvert(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.AfterConvertEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.BillConvert.HandleReceiveInvoiceInfoWhenConvert.GetBaseDateObject(System.Object,Kingdee.BOS.Core.Metadata.FieldElement.BaseDataField)">
+            <summary>
+            获取基础资料的实体信息
+            </summary>
+            <param name="id"></param>
+            <param name="field"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert">
+            <summary>
+            下推金税开票单单据转换插件
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.sourceFormID">
+            <summary>
+            源单单据
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.taxCode_Dic">
+            <summary>
+            税收分类字典
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.OnBeforeGetSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.BeforeGetSourceDataEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.OnQueryBuilderParemeter(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.QueryBuilderParemeterEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.OnAfterCreateLink(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.CreateLinkEventArgs)">
+            <summary>
+            主单据体的字段携带完毕，与源单的关联关系创建好之后，触发此事件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.AfterConvert(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.AfterConvertEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.RemoveZeroAmountEntryRow(Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            删除金额税额均为0的明细行
+            </summary>
+            <param name="entryCol"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.HandleDeduction(Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{System.String},System.Boolean,System.Boolean,System.Boolean,System.Boolean@)">
+            <summary>
+            处理差额开票
+            </summary>
+            <param name="entryCol"></param>
+            <param name="sourceBillNos"></param>
+            <param name="isElectronicIV"></param>
+            <param name="isRed"></param>
+            <param name="includeTax"></param>
+            <param name="existsDeduction"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.CheckEntryRowsAndSetDefaultValue(System.Boolean,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{System.String},System.Boolean)">
+            <summary>
+            检查分录数据合法行，以及设置缺省值
+            </summary>
+            <param name="isElectronicIV"></param>
+            <param name="entryCol"></param>
+            <param name="sourceBillNos"></param>
+            <param name="isEnableSingleDiscount"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.HandleSingleDiscount(System.Boolean,System.Boolean,System.Boolean,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{System.String},Kingdee.BOS.Core.Enums.BOSEnums.Enu_RoundType,System.Int32)">
+            <summary>
+            处理单行内的折扣历史版本
+            </summary>
+            <param name="isElectronicIV"></param>
+            <param name="isRed"></param>
+            <param name="includeTax"></param>
+            <param name="entryCol"></param>
+            <param name="sourceBillNos"></param>
+            <param name="roundType"></param>
+            <param name="amountPrecision"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.HandleSingleDiscount(System.Boolean,System.Boolean,System.Boolean,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{System.String},Kingdee.BOS.Core.Enums.BOSEnums.Enu_RoundType,System.Int32,System.Decimal,System.Int32,System.Boolean)">
+            <summary>
+            处理单行内的折扣
+            </summary>
+            <param name="isElectronicIV"></param>
+            <param name="isRed"></param>
+            <param name="includeTax"></param>
+            <param name="entryCol"></param>
+            <param name="sourceBillNos"></param>
+            <param name="roundType"></param>
+            <param name="amountPrecision"></param>
+            <param name="maxTaxAmountDiff"></param>
+            <param name="amountPrecisionSaleIV"></param>
+            <param name="enableDiscountAmountForCalc"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.HandleMultipleDiscount(System.Boolean,System.Boolean,System.Boolean,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{System.String},Kingdee.BOS.Core.Enums.BOSEnums.Enu_RoundType,System.Int32)">
+            <summary>
+            处理多行折扣的拆分 历史版本
+            </summary>
+            <param name="isElectronicIV"></param>
+            <param name="isRed"></param>
+            <param name="includeTax"></param>
+            <param name="entryCol"></param>
+            <param name="sourceBillNos"></param>
+            <param name="roundType"></param>
+            <param name="amountPrecision"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.SaleIVToGTInvoiceConvert.HandleMultipleDiscount(System.Boolean,System.Boolean,System.Boolean,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection,System.Collections.Generic.List{System.String},Kingdee.BOS.Core.Enums.BOSEnums.Enu_RoundType,System.Int32,System.Decimal,System.Int32,System.Boolean)">
+            <summary>
+            处理多行折扣的拆分
+            </summary>
+            <param name="isElectronicIV"></param>
+            <param name="isRed"></param>
+            <param name="includeTax"></param>
+            <param name="entryCol"></param>
+            <param name="sourceBillNos"></param>
+            <param name="roundType"></param>
+            <param name="amountPrecision"></param>
+            <param name="maxTaxAmountDiff"></param>
+            <param name="amountPrecisionSaleIV"></param>
+            <param name="enableDiscountAmountForCalc"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.DiscountLine">
+            <summary>
+            折扣行信息
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.DiscountLine.amount">
+            <summary>
+            金额
+            </summary>
+        </member>
+        <member name="P:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.DiscountLine.taxAmount">
+            <summary>
+            税额
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceDelete">
+            <summary>
+            金税开票单删除插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceDelete.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            删除后更新上游开票单：已重新生成（状态）
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceNetControl">
+            <summary>
+            金税开票网控清除插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceNetControl.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            预留清除网控操作
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceNetControl.BatchDeleteIVNetControlData(Kingdee.BOS.Context,System.Collections.Generic.List{System.String})">
+            <summary>
+            批量删除金税开票单生成的网控数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="pkList"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceSave">
+            <summary>
+            金税开票单保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceSave.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceSave.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTInvoiceSave.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            保存后更新上游开票单：已重新生成（状态）
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTSettingSave">
+            <summary>
+            金税连接设置保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.GTSettingSave.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandlePiaoZoneInvoiceStatusWhenOperate">
+            <summary>
+            票无忧发票状态处理
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandlePiaoZoneInvoiceStatusWhenOperate.billId_InvoiceSerialNoListDicBeforeOperate">
+            <summary>
+            用来收集事务之前每张单据关联的发票流水号 
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandlePiaoZoneInvoiceStatusWhenOperate.billId_InvoiceSerialNoListDicAfterOperate">
+            <summary>
+            用来收集事务之后每张单据关联的发票流水号 
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandlePiaoZoneInvoiceStatusWhenOperate.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandlePiaoZoneInvoiceStatusWhenOperate.BeforeExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeforeExecuteOperationTransaction)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandlePiaoZoneInvoiceStatusWhenOperate.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandlePiaoZoneInvoiceStatusWhenOperate.BuildBillId_InvoiceSerialNoListDic(System.Collections.Generic.List{System.Int64})">
+            <summary>
+            构建字典（单据ID, 发票流水号集合）
+            </summary>
+            <param name="billIdList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandlePiaoZoneInvoiceStatusWhenOperate.AddIntoOrgId_paraList(System.Collections.Generic.Dictionary{System.Int32,System.Collections.Generic.List{System.Tuple{Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperSaveBillPara,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperUpdateStatusPara,System.String,System.String}}},System.Int32,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperSaveBillPara,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperUpdateStatusPara,System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="dic"></param>
+            <param name="orgId"></param>
+            <param name="para1"></param>
+            <param name="para2"></param>
+            <param name="currentFormId">当前单据</param>
+            <param name="invoiceStatus">反写发票云状态</param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandleReceiveInvoiceInfoWhenDelete">
+            <summary>
+            收票信息处理：删除单据时
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandleReceiveInvoiceInfoWhenDelete.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandleReceiveInvoiceInfoWhenDelete.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandleReceiveInvoiceInfoWhenDelete.AfterExecuteOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AfterExecuteOperationTransaction)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandleReceiveInvoiceInfoWhenSave">
+            <summary>
+            收票信息处理：保存单据时
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandleReceiveInvoiceInfoWhenSave.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandleReceiveInvoiceInfoWhenSave.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.HandleReceiveInvoiceInfoWhenSave.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.ReceivedInvoiceSave">
+            <summary>
+            收票单保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.ReceivedInvoiceSave.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.ReceivedInvoiceSave.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            更新分录金额合计
+            </summary>
+            <param name="e"></param>8
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Validator.GTInvoiceAmountValidator">
+            <summary>
+            金税开票单的明细金额校验器
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Validator.GTInvoiceAmountValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Validator.GTSettingSaveValidator">
+            <summary>
+            金税连接设置校验器
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Validator.GTSettingSaveValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.MatchAPSchemeSave">
+            <summary>
+            匹配应付方案保存
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Operation.MatchAPSchemeSave.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Validator.MatchAPSchemeSaveValidator">
+            <summary>
+            匹配应付方案保存校验
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Validator.MatchAPSchemeSaveValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Validator.ReceiveInvoiceLinkValidator">
+            <summary>
+            校验收票信息中的收票单是否已经关联其他单据
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.GoldenTax.Validator.ReceiveInvoiceLinkValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.MaterialMatch.Audit">
+            <summary>
+            物料对应表-审核插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.MaterialMatch.Audit.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            数据加载前，确保需要的属性被加载
+            在列表上执行操作时，单据的字段并没有被完全加载
+            如果操作插件用到了未被加载的字段，一定会中断
+            本事件允许插件，强制要求加载某些字段，避免中断
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.MaterialMatch.Audit.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            操作执行后，事务结束前
+            1.此事件在操作执行代码之后，操作的内部逻辑已经执行完毕
+            2.此事件在操作事务提交之前
+            3.此事件中的数据库处理，受操作的事务保护
+            4.通常此事件，可以用来做同步数据，如同步生成其他单据，而且需要受事务保护
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.MaterialMatch.Save">
+            <summary>
+            物料对应表-保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.MaterialMatch.Save.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            数据加载前，确保需要的属性被加载
+            在列表上执行操作时，单据的字段并没有被完全加载
+            如果操作插件用到了未被加载的字段，一定会中断
+            本事件允许插件，强制要求加载某些字段，避免中断
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.MaterialMatch.Save.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            操作执行后，事务结束前
+            1.此事件在操作执行代码之后，操作的内部逻辑已经执行完毕
+            2.此事件在操作事务提交之前
+            3.此事件中的数据库处理，受操作的事务保护
+            4.通常此事件，可以用来做同步数据，如同步生成其他单据，而且需要受事务保护
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Audit">
+            <summary>
+            采购普通发票/采购增值税专用发票的审核操作插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Audit.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            付款单审核成功后自动核销
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.IVDateCheck">
+            <author>seven</author>
+            <summary>
+            发票保存的检验器，判断业务日期是否大于结算组织的结账日期，用来让用户在bos自选
+            </summary>
+            <remarks>
+            
+            </remarks>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.IVDateCheck.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.IVDateCheck.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Delete">
+            <summary>
+            采购普通发票/采购增值税专用发票的删除操作插件
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.DeleteScanImg">
+            <summary>
+            采购发票删除影像操作插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.DeleteScanImg.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenAudit">
+            <summary>
+            发票审核时，入库单自动生成应付单 此应用场景已cancel by way
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenUnAudit">
+            <summary>
+            反审核删除自动生成的应付单
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenUnAudit.cancelOperation">
+            <summary>
+            为true，则不执行审核操作
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenUnAudit.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenUnAudit.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenUnAudit.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            控制发票是否反审核成功
+            但是这个在EndOperationTransaction之前执行，不起作用
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenUnAudit.GetDownBillInfo(Kingdee.BOS.Context,System.String,System.String,System.String)">
+            <summary>
+            获取下游单据集合
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="srcBillType"></param>
+            <param name="srcBillNo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenUnAudit.GetBillToDeleete(Kingdee.BOS.Orm.DataEntity.DynamicObject[],System.String)">
+            <summary>
+            获取要删除的单据的FID
+            </summary>
+            <param name="objs"></param>
+            <param name="srcBillType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.InStockToPayableWhenUnAudit.GetInstockPKIDs(Kingdee.BOS.Orm.DataEntity.DynamicObject[])">
+            <summary>
+            根据发票获取源单FID
+            </summary>
+            <param name="objs"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurchaseIVUnAudit">
+            <summary>
+            采购发票反审核校验插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurchaseIVUnAudit.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.QtyValidator">
+            <summary>
+            保存操作的校验器：保存前验证发票分录是否符合条件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.QtyValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.UnAudit">
+            <summary>
+            反审核
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.UnAudit.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            自动核销
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.UnAuditMatchAP">
+            <summary>
+            反审核反写应付匹配记录
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.UnAuditMatchAP.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.UnAuditMatchAP.BatchUpdateMatchAPStatus(System.Collections.Generic.List{System.Int64},System.String)">
+            <summary>
+            批量更新匹配应付执行记录状态
+            </summary>
+            <param name="Ids"></param>
+            <param name="tableName"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.UnAuditMatchAP.GetMatchApExRecord(Kingdee.BOS.Context,System.Int64[])">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="Ids"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.CommonOperation">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.CommonOperation.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.CommonOperation.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.CommonOperation.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.Delete">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.DeleteScanImg">
+            <summary>
+            费用发票删除影像操作插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.DeleteScanImg.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.Save">
+            <summary>
+            费用发票保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.Save.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.Save.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.Save.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            其他应付单下推的费用发票不需要进行核销，在这里处理核销金额、核销状态
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurExpInv.Save.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.RedIV.RedIVBFlowPlugIn">
+            <summary>
+            发票反写插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.RedIV.RedIVBFlowPlugIn.BeforeCheckHighLimit(Kingdee.BOS.Core.BusinessFlow.PlugIn.Args.BeforeCheckHighLimitEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.CommonOperation">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.CommonOperation.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.CommonOperation.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.CommonOperation.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.Delete">
+            <summary>
+            销售费用发票的删除插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.Delete.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            销售费用发票的删除插件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.Save">
+            <summary>
+            销售费用发票保存插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.Save.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.Save.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleExpIV.Save.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            销售费用发票的保存插件
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert">
+            <author>翁林建</author>
+            <createDate>创建日期 2012-08-14</createDate>
+            <alteration>变更记录</alteration>
+            <summary>
+            销售发票引出金税接口单据插件
+            说明：由于目前平台还不支持源单字段字符串相加汇总至目标字段，
+                  也不支持表体字段直接映射到表头字段因此添加此插件
+            思路：配置好源单两个基础资料属性（字符串）相加后，在插件中截获此公式，并储存到字典中；
+                  然后根据获取源单信息，通过此公式，进行计算，并与目标源单编号，一起储存到另外的字典中；
+                  最后付值给目标单的值。
+            </summary>
+            <remarks>
+            位置：财务会计-发票管理-销售普通发票/销售专用发票/采购普通发票/采购专用发票
+            </remarks>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.BaseMapDic">
+            <summary>
+            记录字符串需要相加处理的目标字段以及计算公式
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.IDList">
+            <summary>
+            记录源单FID
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.BaseMapSourceDic">
+            <summary>
+            记录每张源单，目标字段计算后的值
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.OnInitVariable(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.InitVariableEventArgs)">
+            <summary>
+            初始化变量，这个事件可以得到转换规则，源单和目标单的BussinessInfo
+            </summary>
+            <param name="e">事件参数包</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.OnGetSourceData(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.GetSourceDataEventArgs)">
+            <summary>
+            下推时获取源单数据
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.AfterConvert(Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.AfterConvertEventArgs)">
+            <summary>
+            给目标单重新赋值
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.DicCopy(System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            复制字典
+            </summary>
+            <param name="sourceDic"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.ReCalculationDic(Kingdee.BOS.Core.Metadata.BusinessInfo)">
+             <summary>
+            根据公式重新计算
+             </summary>
+             <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.CalculateFormula(System.String,System.Int64,Kingdee.BOS.Core.Metadata.BusinessInfo)">
+            <summary>
+            根据表达式计算值，此处只针对于简单的字符串相加
+            </summary>
+            <param name="sFormula"></param>
+            <param name="lBillID"></param>
+            <param name="e"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.GetBasePerpty(Kingdee.BOS.Context,Kingdee.BOS.Core.Metadata.BusinessInfo,System.Collections.Generic.List{System.String},System.Int64,System.String)">
+            <summary>
+            获取基础资料属性
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceInfo"></param>
+            <param name="keys"></param>
+            <param name="billId"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.HaveBaseID(System.String,Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.InitVariableEventArgs)">
+            <summary>
+            判断表达式是否是包含基础资料
+            </summary>
+            <param name="sFormula"></param>
+            <param name="e"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICExportConvert.IsBaseID(System.String,Kingdee.BOS.Core.Metadata.ConvertElement.PlugIn.Args.InitVariableEventArgs)">
+            <summary>
+            判断Key值是否是基础资料
+            </summary>
+            <param name="sFkey"></param>
+            <param name="e"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICStateTrackerPlugIn">
+            <author>杨照华</author>
+            <createDate>创建日期 2011-09-01</createDate>
+            <alteration>变更记录</alteration>
+            <summary>
+            发票的反写插件类
+            用于下推发票保存时处理对应收（付）单多字段反写
+            2011-9-22修改：
+            添加对采购发票的反写支持
+            </summary>
+            <remarks>
+            位置：财务会计-发票管理-销售普通发票/销售专用发票/采购普通发票/采购专用发票
+            </remarks>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICStateTrackerPlugIn.AfterCustomReadFields(Kingdee.BOS.Core.Bill.PlugIn.WriteBackArgs.AfterCustomReadFieldsEventArgs)">
+            <summary>
+            添加待反写的字段
+            </summary>
+            <param name="bsArgs"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesICStateTrackerPlugIn.AfterConvertLinkWriteback(Kingdee.BOS.Core.Bill.PlugIn.WriteBackArgs.AfterConvertLinkWritebackEventArgs)">
+            <summary>
+            根据表达式计算值，此处只针对于简单的字符串相加
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Save">
+            <author>杨照华</author>
+            <createDate>创建日期 2011-10-14</createDate>
+            <alteration>变更记录</alteration>
+            <summary>
+            采购发票保存操作插件
+            1.根据反写应付单的发票数量计算发票价税合计
+            2.借项通知单优先并且全额反写，标准/贷项的自上而下进行分配
+            </summary>
+            <remarks>
+            位置：税务管理-发票
+            </remarks>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Save.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Save.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Save.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Save.GetPayableQty(Kingdee.BOS.Context,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String},System.String)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="listSrcEntryId"></param>
+            <param name="listEntryId"></param>
+            <param name="statusName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Purchase.Save.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Audit">
+            <summary>
+            销售普通发票/销售增值税专用发票的审核操作插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Audit.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            付款单审核成功后自动核销
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Delete">
+            <summary>
+            销售普通发票/采购增值税专用发票的删除操作插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Delete.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.DeleteScanImg">
+            <summary>
+            销售发票删除影像操作插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.DeleteScanImg.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.QtyValidator">
+            <summary>
+            保存操作的校验器：保存前验证发票分录是否符合条件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.QtyValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesIVUnAudit">
+            <summary>
+            销售发票反审核校验插件
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesIVUnAudit.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Save">
+            <author>杨照华</author>
+            <createDate>创建日期 2011-10-14</createDate>
+            <alteration>变更记录</alteration>
+            <summary>
+            销售发票保存操作插件
+            1.根据反写应收单的发票数量计算发票价税合计
+            2.贷项通知单优先并且全额反写，标准/借项的自上而下进行分配
+            </summary>
+            <remarks>
+            位置：税务管理-发票
+            </remarks>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Save.OnPreparePropertys(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.PreparePropertysEventArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Save.OnAddValidators(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.AddValidatorsEventArgs)">
+            <summary>
+            根据表达式计算值，此处只针对于简单的字符串相加
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Save.BeginOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.BeginOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Save.GetReceivableQty(Kingdee.BOS.Context,System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String},System.String)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="listSrcEntryId"></param>
+            <param name="listEntryId"></param>
+            <param name="statusName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.Save.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.UnAudit">
+            <summary>
+            反审核
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Sale.UnAudit.EndOperationTransaction(Kingdee.BOS.Core.DynamicForm.PlugIn.Args.EndOperationTransactionArgs)">
+            <summary>
+            自动核销
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.InvoiceAllArrivedValidator">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.InvoiceAllArrivedValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.IVDateValidator">
+            <summary>
+            发票保存的检验器，判断业务日期是否大于结算组织的结账日期
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.IVDateValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.IVSaveLimitValidator">
+            <summary>
+            应收应付单下推，限制3000行（发票保存时每张发票单据中所关联的应收应付分录行数不可以超过3000行）
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.IVSaveLimitValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            下推发票分录数校验器
+            应收应付下推的业务发票增加限制，默认3000
+            add by chenjun 20200813
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.IVSaveLimitValidator.GetBASSYSTEMPROFILEValue(Kingdee.BOS.Context,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="fkey"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurchaseIVUnAuditValidator">
+            <summary>
+            采购发票反审核的检验器，判断是否下推了红字发票
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.PurchaseIVUnAuditValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Validator.PurchaseSaveValidator">
+            <summary>
+            采购发票保存校验
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Validator.PurchaseSaveValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Validator.SaleExpIVSaveValidator">
+            <summary>
+            销项费用发票保存校验
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Validator.SaleExpIVSaveValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleInvoiceLimitValidator">
+            <summary>
+            销售发票保存的检验器，判断总金额与分录行数是否超过发票参数中的阀值
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SaleInvoiceLimitValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Validator.SaleIVSaveValidator">
+            <summary>
+            销售发票保存校验
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Validator.SaleIVSaveValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesIVUnAuditValidator">
+            <summary>
+            销售发票反审核的检验器，判断是否下推了红字发票
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.SalesIVUnAuditValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.App.ServicePlugIn.Validator.SaleSpecialBusinessValidator">
+            <summary>
+            销售发票特定业务类型保存校验
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.App.ServicePlugIn.Validator.SaleSpecialBusinessValidator.Validate(Kingdee.BOS.Core.ExtendedDataEntity[],Kingdee.BOS.Core.Validation.ValidateContext,Kingdee.BOS.Context)">
+            <summary>
+            
+            </summary>
+            <param name="dataEntities"></param>
+            <param name="validateContext"></param>
+            <param name="ctx"></param>
+        </member>
+    </members>
+</doc>

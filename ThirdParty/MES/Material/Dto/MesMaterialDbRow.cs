@@ -22,6 +22,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material.Dto
         public string ExpUnit { get; set; }
         public string DefaultStockNumber { get; set; }
         public string ProduceUnitNumber { get; set; }
+        public string ProduceUnitName { get; set; }
         public decimal MinPackQty { get; set; }
 
         /// <summary>单据头 F_nsp_Consignor（BD_Customer / BD_Supplier / BD_OwnerOrg）。</summary>
@@ -39,7 +40,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.Material.Dto
         /// <summary>NSP_LWCPPLPCDZB.F_WLLBPCBM 物料类别批次编码。</summary>
         public string MaterialCategoryBatchCode { get; set; }
 
-        /// <summary>物料附件完整访问地址（WJUrl + FRELATIVEPATH），无附件时为空。</summary>
+        /// <summary>物料图片/附件完整访问地址（优先图片页签，其次附件面板），无文件时为空。</summary>
         public string AttachmentLink { get; set; }
     }
 }

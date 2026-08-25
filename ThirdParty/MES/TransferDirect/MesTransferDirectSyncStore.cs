@@ -96,6 +96,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect
                 }
 
                 LoadEntryDates(ctx, billId, entryId, out string produceDate, out string expiryDate);
+                string destStockStatusName = LoadDestStockStatusName(ctx, billId, entryId, localeId);
 
                 entries.Add(new MesTransferDirectEntryDbRow
                 {
@@ -107,6 +108,7 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect
                     BatchNo = LoadEntryBatchNo(ctx, billId, entryId),
                     ProduceDate = produceDate,
                     ExpiryDate = expiryDate,
+                    DestStockStatusName = destStockStatusName,
                     Remark = string.Empty
                 });
             }
@@ -426,6 +428,62 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.TransferDirect
             DynamicObject row = rows[0];
             produceDate = ReadDateField(row, produceDateField);
             expiryDate = ReadDateField(row, expiryDateField);
+        }
+
+        /// <summary>读取调入库存状态中文名称（FDESTSTOCKSTATUSID → T_BD_STOCKSTATUS_L.FNAME）。</summary>
+        private static string LoadDestStockStatusName(
+            Context ctx,
+            string billId,
+            string entryId,
+            int localeId)
+        {
+            if (string.IsNullOrWhiteSpace(entryId) || string.IsNullOrWhiteSpace(billId))
+            {
+                return string.Empty;
+            }
+
+            string statusId = string.Empty;
+            try
+            {
+                string sql = string.Format(
+                    "SELECT FDESTSTOCKSTATUSID AS DestStockStatusId FROM {0} WHERE FID = {1} AND FENTRYID = {2}",
+                    MesTransferDirectFormConfig.EntryTable,
+                    billId,
+                    entryId);
+                DynamicObjectCollection rows = DBUtils.ExecuteDynamicObject(ctx, sql);
+                if (rows != null && rows.Count > 0)
+                {
+                    statusId = ReadString(rows[0], "DestStockStatusId");
+                }
+            }
+            catch
+            {
+                return string.Empty;
+            }
+
+            if (string.IsNullOrWhiteSpace(statusId))
+            {
+                return string.Empty;
+            }
+
+            try
+            {
+                string nameSql = string.Format(
+                    "SELECT FNAME AS Result FROM T_BD_STOCKSTATUS_L WHERE FSTOCKSTATUSID = {0} AND FLOCALEID = {1}",
+                    statusId,
+                    localeId);
+                string name = QuerySingleResult(ctx, nameSql);
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    return name;
+                }
+            }
+            catch
+            {
+                // 多语言表不可用时不再回退编码，MES 需要中文名称
+            }
+
+            return string.Empty;
         }
 
         private static string ReadDateField(DynamicObject row, string fieldName)

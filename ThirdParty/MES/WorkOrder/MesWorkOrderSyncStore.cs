@@ -1,6 +1,7 @@
 using Kingdee.BOS;
 using Kingdee.BOS.App.Data;
 using Kingdee.BOS.Orm.DataEntity;
+using NSP.Robin.WebApi.ThirdParty.MES.Department;
 using NSP.Robin.WebApi.ThirdParty.MES.WorkOrder.Dto;
 using System;
 using System.Globalization;
@@ -25,7 +26,8 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder
             int localeId = ctx.UserLocale?.LCID ?? DefaultLocaleId;
             string sql = string.Format(
                 "SELECT P.FID AS BillId, P.FBILLNO AS BillNo, " +
-                "P.FPLANSTARTDATE AS PlanStartDate, P.FPLANFINISHDATE AS PlanFinishDate, " +
+                "P.FFIRMSTARTDATE AS FirmStartDate, P.FFIRMFINISHDATE AS FirmFinishDate, " +
+                "ISNULL(CONVERT(VARCHAR(20), P.FPRDDEPTID), '0') AS PrdDeptId, " +
                 "ISNULL(D.FNUMBER, '') AS ProductionDepartmentCode, " +
                 "ISNULL(CONVERT(VARCHAR(10), P.F_DSSCDD), '0') AS IsCommerceBom, " +
                 "ISNULL(M.FNUMBER, '') AS MaterialCode, ISNULL(P.FFIRMQTY, 0) AS OrderQty, " +
@@ -51,8 +53,9 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder
                 BillId = ReadString(row, "BillId"),
                 BillNo = ReadString(row, "BillNo"),
                 Remark = LoadRemark(ctx, billId),
-                PlanStartDate = ReadDateTime(row, "PlanStartDate"),
-                PlanFinishDate = ReadDateTime(row, "PlanFinishDate"),
+                FirmStartDate = ReadDateTime(row, "FirmStartDate"),
+                FirmFinishDate = ReadDateTime(row, "FirmFinishDate"),
+                PrdDeptId = ReadString(row, "PrdDeptId"),
                 ProductionDepartmentCode = ReadString(row, "ProductionDepartmentCode"),
                 IsCommerceBom = ReadString(row, "IsCommerceBom"),
                 SaleOrderNo = LoadSaleOrderNo(ctx, billId),
@@ -117,6 +120,19 @@ namespace NSP.Robin.WebApi.ThirdParty.MES.WorkOrder
             {
                 return string.Empty;
             }
+        }
+
+        /// <summary>
+        /// 生产车间（PrdDeptId）对应部门 F_NSP_System = MES_ERP 时才同步计划订单至 MES。
+        /// </summary>
+        public static bool IsPrdDeptMesEnabled(Context ctx, string prdDeptId)
+        {
+            if (string.IsNullOrWhiteSpace(prdDeptId) || prdDeptId == "0")
+            {
+                return false;
+            }
+
+            return MesDepartmentSyncStore.IsMesErpDepartment(ctx, prdDeptId);
         }
 
         public static bool IsAudited(Context ctx, string billId)

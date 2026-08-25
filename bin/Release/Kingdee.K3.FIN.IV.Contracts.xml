@@ -1,0 +1,1874 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Kingdee.K3.FIN.IV.Contracts</name>
+    </assembly>
+    <members>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.IArchiveService">
+            <summary>
+            归档服务接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetCloseYearPeriodByAccountBook(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            根据账簿内码获取已结账的会计年期
+            </summary>
+            <param name="ctx"></param>
+            <param name="accountBookId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetLastArchiveRecord(Kingdee.BOS.Context,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            根据账簿及年期获取最后一次归档操作的记录
+            </summary>
+            <param name="ctx"></param>
+            <param name="acctBookId"></param>
+            <param name="year"></param>
+            <param name="period"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.SubmitArchiveTask(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.ArchiveTaskPara,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            启动归档任务
+            </summary>
+            <param name="ctx"></param>
+            <param name="archiveTaskPara"></param>
+            <param name="operateResults"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetBookAccountSystemInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取账簿及其关联的会计核算体系信息（按核算体系编码+账簿编码排序）
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetBookInfo(Kingdee.BOS.Context,System.Int64,System.Int64)">
+            <summary>
+            获取账簿信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="acctSysId">会计核算体系内码</param>
+            <param name="bookId">账簿内码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetArchiveSettingEntry(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            根据账簿内码获取归档系统设置明细
+            </summary>
+            <param name="ctx"></param>
+            <param name="bookId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetArchiveSystemUrl(Kingdee.BOS.Context)">
+            <summary>
+            获取归档系统设置中的归档中心地址
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetArchiveSystemLoginUrl(Kingdee.BOS.Context)">
+            <summary>
+            获取归档系统设置中的归档中心登录地址
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetPiaoZoneArchiveDomain(Kingdee.BOS.Context)">
+            <summary>
+            获取发票云归档系统的Domain，用于拼接打开归档系统的域名
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.StartDeArchive(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.ArchiveTaskPara,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            发起反归档通知
+            </summary>
+            <param name="ctx"></param>
+            <param name="archiveTaskPara"></param>
+            <param name="operateResults"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetArchiveSystemHomePageUrl(Kingdee.BOS.Context)">
+            <summary>
+            获取电子会计档案系统首页地址（免登陆）
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IArchiveService.GetPeriodArchiveStatus(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.ArchiveTaskPara,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            获取某个期属数据的归档状态
+            </summary>
+            <param name="ctx"></param>
+            <param name="archiveTaskPara"></param>
+            <param name="operateResults"></param>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.IClientGoldenTaxService">
+            <summary>
+            客户端小程序收票服务接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IClientGoldenTaxService.ClientGetIVUserKeyPara(Kingdee.BOS.Context,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            构建获取发票助手UserKey的参数【客户端小程序使用】
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="taxNumber"></param>
+            <param name="companyName"></param>
+            <param name="billNumber"></param>
+            <param name="billKey"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IClientGoldenTaxService.ClientGenerateIVQueryDetailPara(Kingdee.BOS.Context,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            构建获取发票详细信息接口的参数【客户端小程序使用】 
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="taxNumber"></param>
+            <param name="companyName"></param>
+            <param name="billNumber"></param>
+            <param name="billKey"></param>
+            <param name="invoiceSerialNoList"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.IDeductTaxService">
+            <summary>
+            可抵扣税额服务接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IDeductTaxService.GetIVDeductTaxData(Kingdee.BOS.Context,Kingdee.BOS.Core.CommonFilter.FilterParameter)">
+            <summary>
+            获取发票可抵扣税额数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IDeductTaxService.SaveDeductTaxData(Kingdee.BOS.Context,System.Data.DataTable)">
+            <summary>
+            保存可抵扣金额数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="deductTaxData"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService">
+            <summary>
+            金税发票服务接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetHttpResponse(Kingdee.BOS.Context,System.String,System.String,System.String@,System.String,System.Boolean,System.Int32)">
+            <summary>
+            建立HTTP请求并返回结果
+            </summary>
+            <param name="ctx"></param>
+            <param name="url">请求的URL</param>
+            <param name="json">要发送的JSON数据</param>
+            <param name="result"></param>
+            <param name="methodType">请求的类型，POST或GET</param>
+            <param name="jsonNeedUrlEncode">json需要转码</param>
+            <param name="timeoutSeconds">默认100秒（100000毫秒）</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.UpdateCACode(Kingdee.BOS.Context,System.Int32,System.String)">
+            <summary>
+            更新金税设置的CACode
+            </summary>
+            <param name="ctx"></param>
+            <param name="entryId"></param>
+            <param name="CACode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.UpdateDiskInfo(Kingdee.BOS.Context,System.Int32,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTDiskInfo)">
+            <summary>
+            更新金税盘信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="entryId"></param>
+            <param name="diskInfo"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.PushGTInvoice(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Boolean,System.String)">
+            <summary>
+            生成金税开票单
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="targetFormId"></param>
+            <param name="srcBills"></param>
+            <param name="operateResults"></param>
+            <param name="isElectronicIV"></param>
+            <param name="diskNumber"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.PushGTInvoice(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Boolean,System.String,System.Int64)">
+            <summary>
+            生成金税开票单(带组织)
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="targetFormId"></param>
+            <param name="srcBills"></param>
+            <param name="operateResults"></param>
+            <param name="isElectronicIV"></param>
+            <param name="diskNumber"></param>
+            <param name="orgId"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.PushGTInvoice(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Boolean,System.String,System.Int64,System.Collections.Generic.Dictionary{System.String,Kingdee.BOS.Orm.DataEntity.DynamicObject})">
+            <summary>
+            生成金税开票单(带组织)
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="targetFormId"></param>
+            <param name="srcBills"></param>
+            <param name="operateResults"></param>
+            <param name="isElectronicIV"></param>
+            <param name="diskNumber"></param>
+            <param name="orgId"></param>
+            <param name="billId_BillObj_Dic"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryDiskIVInfo(Kingdee.BOS.Context,System.Boolean,System.Int32,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            获取金税盘发票信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="isSpecial"></param>
+            <param name="settleOrgId"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.PrintIVInfo(Kingdee.BOS.Context,System.String,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOperateType,System.Collections.Generic.Dictionary{System.String,System.String},System.Int32,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            打印金税发票或者发票清单，根据参数中的操作类型确定
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="operateType"></param>
+            <param name="IVList"></param>
+            <param name="settleOrgId"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.InvalidIVInfo(Kingdee.BOS.Context,System.String,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOperateType,System.Collections.Generic.Dictionary{System.String,System.String},System.Int32,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            作废金税发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="operateType"></param>
+            <param name="IVList"></param>
+            <param name="settleOrgId"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.PreviewGTInvoice(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Boolean,System.String,System.Boolean)">
+            <summary>
+            预览金税开票单
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="targetFormId"></param>
+            <param name="srcBills"></param>
+            <param name="operateResults"></param>
+            <param name="isElectronicIV"></param>
+            <param name="diskNumber"></param>
+            <param name="allowOverLimit"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.PreviewGTInvoice(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.Dictionary{System.String,System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Boolean,System.String,System.Boolean,System.Int64)">
+            <summary>
+            预览金税开票单(带组织)
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="targetFormId"></param>
+            <param name="srcBills"></param>
+            <param name="operateResults"></param>
+            <param name="isElectronicIV"></param>
+            <param name="diskNumber"></param>
+            <param name="allowOverLimit"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryElectronicIVInfo(Kingdee.BOS.Context,System.String,System.Int32,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOperateBillInfo},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            查询电子发票信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="settleOrgId"></param>
+            <param name="operateBillInfo"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CancelElectronicIV(Kingdee.BOS.Context,System.String,System.Int32,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOperateBillInfo},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            电子发票红冲（整单红冲）
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="settleOrgId"></param>
+            <param name="operateBillInfo"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.OpenGTDisk(Kingdee.BOS.Context,System.Int32,System.String@,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Boolean,System.String)">
+            <summary>
+            开启金税盘
+            </summary>
+            <param name="ctx"></param>
+            <param name="settleOrgId"></param>
+            <param name="url"></param>
+            <param name="operateResults"></param>
+            <param name="isElectronicIV"></param>
+            <param name="diskNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.OpenGTDisk(Kingdee.BOS.Context,System.Int32,System.String,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Boolean,System.String,System.String,System.String)">
+            <summary>
+            开启金税盘
+            </summary>
+            <param name="ctx"></param>
+            <param name="settleOrgId"></param>
+            <param name="url"></param>
+            <param name="operateResults"></param>
+            <param name="isElectronicIV"></param>
+            <param name="diskNumber"></param>
+            <param name="clientId">应传入客户自己的票无忧ClientId，用于身份认证，为空时直接使用金蝶云产品线的ClientId</param>
+            <param name="clientSecret">应传入客户自己的票无忧ClientSecret，用于身份认证，为空时直接使用金蝶云产品线的ClientSecret</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryIVInfo(Kingdee.BOS.Context,System.String,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOperateType,System.Collections.Generic.Dictionary{System.String,System.String},System.Int32,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            查询发票信息（纸质发票）
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="operateType"></param>
+            <param name="IVList"></param>
+            <param name="settleOrgId"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.ReceiveElectronicIV(Kingdee.BOS.Context,System.Int32,System.String,System.String,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            接收电子发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="settleOrgId"></param>
+            <param name="startDate"></param>
+            <param name="endDate"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CheckIVNumberExists(Kingdee.BOS.Context,System.String)">
+            <summary>
+            检查发票号在系统内的采购发票及进项费用发票中是否存在
+            存在返回false，否则检查通过，结果为true
+            </summary>
+            <param name="ctx"></param>
+            <param name="IVNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetTidByOrgId(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            根据结算组织ID获取对应的云通行证企业ID
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.UpdateCloudOrgInfo(Kingdee.BOS.Context,System.Int32,System.String,System.String)">
+            <summary>
+            更新结算组织对应的云平台的企业信息，包括企业名称及TID
+            </summary>
+            <param name="ctx"></param>
+            <param name="entryId"></param>
+            <param name="tid"></param>
+            <param name="tname"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetOrgName(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            根据组织ID获取组织名称
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryGTDiskNumberByOrgId(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            根据组织ID获取金税盘机号列表
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetInvoiceVerifyParamPairs(Kingdee.BOS.Context)">
+            <summary>
+            获取当前数据中心级开票校验参数
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryGTSettingByOrgId(Kingdee.BOS.Context,System.Int32,System.String)">
+            <summary>
+            根据组织ID获取对应的金税连接设置
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="diskNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetPiaoZoneAccessToken(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTGetPiaoZoneAccessTokenPara)">
+            <summary>
+            获取票无忧的AccessToken
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.ClearReceivedInvLinkInfoByBillNo(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64},System.String)">
+            <summary>
+            根据FormId跟单据Id清空收票单的关联发票信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="billIdList"></param>
+            <param name="sourceFormId"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.UpdateReceivedInvLinkInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.RecInvLinkInvInfo})">
+            <summary>
+            更新收票单的关联发票信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="linkInfoList"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetRecInvLinkInfo(Kingdee.BOS.Context,Kingdee.BOS.Core.CommonFilter.FilterParameter)">
+            <summary>
+            获取收票单关联采购发票的信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="filter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetCheckedUnConfirmInvoiceInfo(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取已勾选未确认收票单信息（确认操作的界面使用）
+            </summary>
+            <param name="ctx"></param>
+            <param name="taxNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetRregisterAddressName(Kingdee.BOS.Context,System.String)">
+            <summary>
+            获取税盘登记地址的中文名称
+            </summary>
+            <param name="ctx"></param>
+            <param name="registerAddressId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GTReceiveInvoice(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTReceiveInvoicePara,System.Int32)">
+            <summary>
+            接收发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GTReceiveInvoiceNoTaxDisk(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.ReceiveInvoiceNoTaxDiskRequest,System.Int32,System.String)">
+            <summary>
+            接收发票--无税盘
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <param name="accessToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GTReceiveAuthenticatedInvoice(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.ReceiveAuthenticatedInvoicePara,System.Int32)">
+            <summary>
+            接收已认证发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GTCheckInvoice(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTCheckInvoicePara,System.Int32,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOperateType)">
+            <summary>
+            勾选或取消勾选发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <param name="operateType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GTConfirmInvoice(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTConfirmInvoicePara,System.Int32)">
+            <summary>
+            勾选确认发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GTExamineInvoice(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTExamineInvoicePara},System.Int32)">
+            <summary>
+            查验发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="invoicesToExamine"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.AutoReceiveInvoice(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32},System.Boolean)">
+            <summary>
+            执行智能收票
+            </summary>
+            <param name="ctx"></param>
+            <param name="autoReceiveParaIdList"></param>
+            <param name="isAutoExecute"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.AutoReceiveInvoiceNoTaxDisk(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32},System.Boolean)">
+            <summary>
+            执行智能收票--无税盘
+            </summary>
+            <param name="ctx"></param>
+            <param name="autoReceiveParaIdList"></param>
+            <param name="isAutoExecute"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePurchaseIV(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32},System.String)">
+            <summary>
+            根据收票单ID，智能生成采购发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="SPDIdListToGeneratePurchaseIV"></param>
+            <param name="targetFormId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePayable(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32},System.String)">
+            <summary>
+            根据收票单ID，智能生成应付单
+            </summary>
+            <param name="ctx"></param>
+            <param name="SPDIdListToGeneratePayable"></param>
+            <param name="targetFormId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetTop1SalesInvoiceForRobotCreateInvoice(Kingdee.BOS.Context,System.Int32,System.String)">
+            <summary>
+            财务机器人开票：按业务日期升序，获取第一张未开具金税发票的销售增值税专用发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="customerName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetGoldenTaxInfoBySalesInvoiceId(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            根据销售发票FID获取对应的发票号码
+            </summary>
+            <param name="ctx"></param>
+            <param name="salesInvoiceId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetSPDInfoByInvoiceNumber(Kingdee.BOS.Context,System.String[])">
+            <summary>
+            根据发票号码获取收票单信息，可以用来判断发票号码是否已经存在对应的收票单
+            </summary>
+            <param name="ctx"></param>
+            <param name="invoiceNumberList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetOrgIdByTaxNumber(Kingdee.BOS.Context,System.String)">
+            <summary>
+            根据纳税识别号，在金税连接设置中按序号升序获取第一个匹配的主盘的组织ID
+            </summary>
+            <param name="ctx"></param>
+            <param name="taxNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.DownloadRedInvInfoTable(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTDownloadRedInvoiceInfoTablePara,System.Int32,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            接收红字专票信息表
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.UpdateSaleInvoiceInfoTableNumber(Kingdee.BOS.Context,System.Int32,System.String,System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            匹配红字信息表
+            </summary>
+            <param name="ctx"></param>
+            <param name="fid"></param>
+            <param name="formId"></param>
+            <param name="invoiceCode"></param>
+            <param name="invoiceNumber"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetInfoTableByInfoTableNumber(Kingdee.BOS.Context,System.Collections.Generic.List{System.String})">
+            <summary>
+            根据红字信息表编码获取红字信息表，可以用来判断编码是否已经存在对应的红字信息表
+            </summary>
+            <param name="ctx"></param>
+            <param name="infoTableNumberList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetInvoiceCreateDate(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            根据发票号码及代码获取系统内最新的开票单开票日期
+            </summary>
+            <param name="ctx"></param>
+            <param name="invoiceCode"></param>
+            <param name="invoiceNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CreateRedInvInfoTable(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTCreateRedInvoiceInfoTablePara,System.Int32,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            申请红字发票信息表
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetPiaoZoneAccessToken_ByClientIdSecret(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTGetPiaoZoneAccessTokenPara_ByClientIdSecret)">
+            <summary>
+            通过ClientId，ClientSecret获取票无忧的AccessToken
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.UpdatePiaoZoneInvoiceLinkInfo(Kingdee.BOS.Context,System.String,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.UpdatePiaoZoneInvoiceLinkInfoPara)">
+            <summary>
+            （发票无忧助手)更新单据编号和发票的关联关系
+            </summary>
+            <param name="ctx"></param>
+            <param name="piaoZoneAccessToken"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryPiaoZoneCompleteInvoiceData(Kingdee.BOS.Context,System.String,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.QueryPiaoZoneCompleteInvoiceDataPara)">
+            <summary>
+            （发票无忧助手)获取完整发票数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="piaoZoneAccessToken"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.DeletePiaoZoneInvoiceLinkInfo(Kingdee.BOS.Context,System.String,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.DeletePiaoZoneInvoiceLinkInfoPara)">
+            <summary>
+            （发票无忧助手)删除单据编号和发票的关联关系
+            </summary>
+            <param name="ctx"></param>
+            <param name="piaoZoneAccessToken"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetInvoiceSerialNumberList(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32})">
+            <summary>
+            根据收票单ID获取相应收票单的流水号
+            </summary>
+            <param name="ctx"></param>
+            <param name="recInvIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.IsTestingGoldenTax(Kingdee.BOS.Context)">
+            <summary>
+            判断是否在测试金税接口
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.IsUsingGoldenTaxTestURL(Kingdee.BOS.Context)">
+            <summary>
+            判断是否使用测试环境的URL
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryTaxInfo(Kingdee.BOS.Context,System.String,System.String,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            获取开票信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="piaoZoneAccessToken"></param>
+            <param name="titleToSearch"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CheckGoldenTaxSetting(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            检查指定组织的金税连接设置
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SetReceiveInvoiceBaseParaInfo(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTReceiveInvoiceBase,System.Int32,System.String)">
+            <summary>
+            设置收票，勾选，取消勾选，勾选确认等操作的基本参数信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="operation"></param>
+            <param name="orgId"></param>
+            <param name="piaoZoneAccessToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CheckDiskAvailableCount(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject[],System.String,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            检查剩余的发票（纸质发票）
+            </summary>
+            <param name="ctx"></param>
+            <param name="bills"></param>
+            <param name="formId"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CheckDiskAvailableCount(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject[],System.String,Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String,System.Boolean)">
+            <summary>
+            检查剩余的发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="bills"></param>
+            <param name="formId"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+            <param name="isElectronicIV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SetBaseOperationInfo(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTDiskOperation,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOperateType,System.Boolean,System.Int32,System.String,System.String,System.String)">
+            <summary>
+            设置金税操作的基本信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="operation"></param>
+            <param name="czlx"></param>
+            <param name="isElectronicIV"></param>
+            <param name="orgId"></param>
+            <param name="diskNumber">分机号</param>
+            <param name="clientId">应传入客户自己的票无忧ClientId，用于身份认证，为空时直接使用金蝶云产品线的ClientId</param>
+            <param name="clientSecret">应传入客户自己的票无忧ClientSecret，用于身份认证，为空时直接使用金蝶云产品线的ClientSecret</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.BuildGTIVInfo(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.List{System.String},System.Boolean,System.Int32,System.String)">
+            <summary>
+            构建开具发票的内容
+            </summary>
+            <param name="ctx"></param>
+            <param name="obj"></param>
+            <param name="sourceBillNos"></param>
+            <param name="isElectronicIV"></param>
+            <param name="orgId"></param>
+            <param name="diskNumber">分机号</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SplitInvoice(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.SplitInvoicePara,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            发票拆分
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceBill"></param>
+            <param name="splitInvoicePara"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SaveSplitInvoice(Kingdee.BOS.Context,System.String,System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject},System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject},Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            （纸质发票）保存拆分结果，全部保存成功时，上游销售发票的发票号码代码清空，开票状态置为”已拆分开票“
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="savedInvoices"></param>
+            <param name="splitInvoices"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SaveSplitInvoice(Kingdee.BOS.Context,System.String,System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject},System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Boolean)">
+            <summary>
+            保存拆分结果，全部保存成功时，上游销售发票的发票号码代码清空，开票状态置为”已拆分开票“
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="savedInvoices"></param>
+            <param name="splitInvoices"></param>
+            <param name="operateResults"></param>
+            <param name="isElectronicIV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CreateInvoiceAfterSplit(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject},Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            拆分结果保存后，调用这个方法进行开票
+            </summary>
+            <param name="ctx"></param>
+            <param name="savedSplitInvoices"></param>
+            <param name="operateResults"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.RecordOperateUser(Kingdee.BOS.Context,System.String)">
+            <summary>
+            记录操作用户
+            </summary>
+            <param name="ctx"></param>
+            <param name="operateKey"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QeuryElectronicInvoiceResult(Kingdee.BOS.Context,System.String,System.Int32,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOperateBillInfo},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String,System.Boolean@)">
+            <summary>
+            获取开票结果（目前用于百望的托管电票）
+            </summary>
+            <param name="ctx"></param>
+            <param name="sourceFormId"></param>
+            <param name="settleOrgId"></param>
+            <param name="operateBillInfo"></param>
+            <param name="operateResults"></param>
+            <param name="diskNumber"></param>
+            <param name="needReloadData"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryInvoiceVolume(Kingdee.BOS.Context,System.Int32,System.String,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            获取发票卷信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="diskNumber"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SetInvoiceVolume(Kingdee.BOS.Context,System.Int32,System.String,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.SetInvoiceVolumeParaDetail,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            设置发票卷信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="diskNumber"></param>
+            <param name="sjd"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SkipInvoiceVolumeSetting(Kingdee.BOS.Context)">
+            <summary>
+            是否跳过发票卷设置
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetSaleInoviceGTStatus(Kingdee.BOS.Context,System.String,System.Int64)">
+            <summary>
+            获取指定销售发票的金税开票状态
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="billId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetPiaoZoneUserKey(Kingdee.BOS.Context,System.String,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTGetPiaoZoneUserKeyPara_ByToken)">
+            <summary>
+            根据AccessToken获取票无忧的userkey
+            </summary>
+            <param name="ctx"></param>
+            <param name="piaoZoneAccessToken"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetPiaozoneApiBaseUrl(Kingdee.BOS.Context)">
+            <summary>
+            获取发票云接口的基础Url,缺省值是 https://api.piaozone.com
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePiaoZoneHelperUserKeyPara(Kingdee.BOS.Context,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            构建获取发票助手UserKey的参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="taxNumber"></param>
+            <param name="companyName"></param>
+            <param name="billNumber"></param>
+            <param name="billKey"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePiaoZoneHelperUserKeyPara(Kingdee.BOS.Context,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            构建获取发票助手UserKey的参数，有发票序列号参数，针对选择发票，弹出四宫格时携带已存在的发票到四宫格
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="taxNumber"></param>
+            <param name="companyName"></param>
+            <param name="billNumber"></param>
+            <param name="billKey"></param>
+            <param name="formId"></param>
+            <param name="invoiceSerialNos">发票序列号</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePiaoZoneHelperUpdateStatusPara(Kingdee.BOS.Context,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            构建发票助手更新发票状态接口的参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="taxNumber"></param>
+            <param name="billNumber"></param>
+            <param name="billKey"></param>
+            <param name="invoiceStatus"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetPiaoZoneHelperUserKey(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.GetPiaoZoneHelperUserKeyPara)">
+            <summary>
+            获取发票助手的UserKey
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetPiaoZoneHelperLinkKey(Kingdee.BOS.Context)">
+            <summary>
+            获取发票助手的LinkKey
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetPiaoZoneHelperFilterPara(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            获取发票助手导入发票的过滤规则，格式如：1101
+            ticketParam 参数规则顺序： 0 不允许 1 允许
+            第1位：已报销过的发票是否允许导入
+            第2位：发票抬头与企业名称不一致的发票是否允许导入
+            第3位：发票抬头与税号不一致发票是否允许导入
+            第4位：发票查验不通过的发票是否允许导入
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePiaoZoneHelperQueryDetailPara(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            构建获取发票详细信息接口的参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="invoiceSerialNoList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePiaoZoneHelperSaveBillPara(Kingdee.BOS.Context,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            构建发票助手保存单据关联发票接口的参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="taxNumber"></param>
+            <param name="billNumber"></param>
+            <param name="billKey"></param>
+            <param name="formId"></param>
+            <param name="invoiceSerialNoList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePiaoZoneHelperCacheBillPara(Kingdee.BOS.Context,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            构建发票助手缓存单据关联发票接口的参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="taxNumber"></param>
+            <param name="billNumber"></param>
+            <param name="billKey"></param>
+            <param name="formId"></param>
+            <param name="invoiceSerialNoList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CachePiaoZoneInvoiceLinkInfo(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperCacheBillPara)">
+            <summary>
+            （发票无忧助手)缓存单据与发票的关系
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SavePiaoZoneInvoiceLinkInfo(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperSaveBillPara)">
+            <summary>
+            （发票无忧助手)保存单据与发票的关系
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.UpdatePiaoZoneInvoiceStatus(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperUpdateStatusPara)">
+            <summary>
+            （发票无忧助手)更新发票状态
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryPiaoZoneInvoiceDetail(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperQueryDetailPara)">
+            <summary>
+            （发票无忧助手)获取发票详情
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GeneratePiaoZoneHelperDeleteBillPara(Kingdee.BOS.Context,System.Int64,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            构建发票助手删除单据接口的参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="clientId"></param>
+            <param name="clientSecret"></param>
+            <param name="taxNumber"></param>
+            <param name="billNumber"></param>
+            <param name="billKey"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.DeletePiaoZoneInvoiceLinkInfo(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperDeleteBillPara)">
+            <summary>
+            （发票无忧助手)删除单据
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetSPDInfoByIVCodeNumber(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.IV.Common.Core.GoldenTax.IVCodeNumberTuple})">
+            <summary>
+            根据发票号码+发票代码获取对应的收票单信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="ivCodeNumberList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetWeChatQRCode(Kingdee.BOS.Context,System.String,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.WeChatQRCodePara)">
+            <summary>
+            获取扫一扫收票的小程序二维码
+            </summary>
+            <param name="ctx"></param>
+            <param name="piaozoneAccessToken"></param>
+            <param name="para"></param>
+            <returns>返回数据中的data即为二维码图片在服务器上的地址</returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.PiaoZoneHelperCloseInform(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.PiaoZoneHelperCloseInformPara)">
+            <summary>
+            （发票无忧助手)关闭发票助手时通知发票云
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetGTInvalidSrcBillNo(Kingdee.BOS.Context,System.String,System.Int64)">
+            <summary>
+            获取开票单上游已完成金税发票作废的单据编号
+            </summary>
+            <param name="ctx"></param>
+            <param name="srcFormId"></param>
+            <param name="GTInvoiceId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.ReceiveInputInvoice(Kingdee.BOS.Context,System.Int32,Kingdee.K3.FIN.IV.Common.Core.GoldenTax.ReceiveInputInvoicePara,System.String,System.String)">
+            <summary>
+            进项发票下载
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="para"></param>
+            <param name="piaoZoneEncryptKey"></param>
+            <param name="piaoZoneAccessToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GenerateSPD(Kingdee.BOS.Context,System.Int32,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.QueryPiaoZoneCompleteInvoiceDataResultItem},System.Collections.Generic.List{System.Int64},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String)">
+            <summary>
+            生成收票单
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="invoiceDataList"></param>
+            <param name="spdIdList">传入非空集合，生成成功或已存在的收票单内码将添加到该集合中</param>
+            <param name="operateResults">传入非空集合，处理结果将添加到该集合中</param>
+            <param name="generateType">1：票无忧收票组件  2：金蝶云扫一扫收票  3：发票无忧助手  4：进项发票下载</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.ApplyStatistics(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTReceiveInvoiceBase,System.Int32,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            增值税发票认证-申请统计
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <param name="operateResults"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CancelStatistics(Kingdee.BOS.Context,Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTReceiveInvoiceBase,System.Int32,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            增值税发票认证-撤销统计
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+            <param name="orgId"></param>
+            <param name="operateResults"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SplitRedInvoice(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject,System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},System.Collections.Generic.List{System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            发票拆分（红字发票） 目前的逻辑只支持完全红冲，根据原蓝字开票单构建红字开票数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="redGTInvoice">红字发票单据下推生成的金税开票单</param>
+            <param name="sourceIVCodeList">传入非空集合，原蓝字发票代码集合</param>
+            <param name="sourceIVNumberList">传入非空集合，原蓝字发票号码集合</param>
+            <param name="infoTableNumberList">传入非空集合，信息表编号集合</param>
+            <param name="operateResults">传入非空集合</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SaveRedInfoTable(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject},System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTCreateRedInvoiceInfoTablePara},Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            保存红字专票信息表
+            </summary>
+            <param name="ctx"></param>
+            <param name="savedInfoTables">传入非空集合</param>
+            <param name="infoTableDataList"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SubmitRedInfoTable(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Orm.DataEntity.DynamicObject},Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            申请红字专票信息表
+            </summary>
+            <param name="ctx"></param>
+            <param name="savedInfoTables"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryGTSettingByOrgIds(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64})">
+            <summary>
+            根据组织内码集合获取金税连接设置
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryIsTaxDiskByOrgId(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            该组织是否无税盘报税
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.QueryDiskInvoiceInfo(Kingdee.BOS.Context,System.Int32,System.String,System.Boolean,System.Boolean,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            获取金税盘发票信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="diskNumber"></param>
+            <param name="isSpecial"></param>
+            <param name="isElectronicIV"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.UpdateAutoReceiveParaStatus(Kingdee.BOS.Context)">
+            <summary>
+            根据判断是否存在智能收票方案更新智能收票执行计划状态
+            </summary>
+            <param name="ctx"></param>        
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetReceivedInvCodeFromDB(Kingdee.BOS.Context,System.String,System.Int64)">
+            <summary>
+            获取收票时当前单据保存在数据库的唯一编码
+            </summary>
+            <param name="ctx"></param>
+            <param name="strFormId">当前单据的FormId</param>
+            <param name="lngBillFid">当前单据内码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetSubSysId(Kingdee.BOS.Context,System.String)">
+            <summary>
+            根据单据FormId获取模块标识
+            </summary>
+            <param name="ctx"></param>
+            <param name="strFormId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetReceivedInvCode(Kingdee.BOS.Context,System.String,System.Int64)">
+            <summary>
+            获取收票唯一编码
+            </summary>
+            <param name="ctx"></param>
+            <param name="strFormId">单据FormId</param>
+            <param name="fid">单据内码</param>
+            <returns>收票唯一编码</returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.InsertReceivedInvCode(Kingdee.BOS.Context,System.String,System.Int64,System.String)">
+            <summary>
+            单据保存或者暂存时，将收票唯一编码保存到数据库
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="strFormId">单据标识</param>
+            <param name="fid">单据内码</param>
+            <param name="strCode">收票唯一编码</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.BeginNetworkControl(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.List{System.String},System.Collections.Generic.Dictionary{System.String,System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Collections.Generic.List{Kingdee.BOS.Core.NetworkCtrl.NetworkCtrlResult}@)">
+            <summary>
+            
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId"></param>
+            <param name="operationKey"></param>
+            <param name="mutexOperationKeyList"></param>
+            <param name="billId_BillNo_Dic"></param>
+            <param name="operateResults"></param>
+            <param name="networkControlResultList"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetReceivedInvCodeInsertToDB(Kingdee.BOS.Context,System.String,System.Int64,System.String)">
+            <summary>
+            获取收票唯一编码，在创建或者暂存之外的状态下，数据没有获取到，则新增一笔到数据库
+            </summary>
+            <param name="ctx"></param>
+            <param name="strFormId"></param>
+            <param name="fid"></param>
+            <param name="status">单据状态</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GenerateSPD(Kingdee.BOS.Context,System.Int32,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.QueryPiaoZoneCompleteInvoiceDataResultItem},System.Collections.Generic.List{System.Int64},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.String,System.String,System.Int64)">
+            <summary>
+            生成收票单
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgId"></param>
+            <param name="invoiceDataList"></param>
+            <param name="spdIdList">传入非空集合，生成成功或已存在的收票单内码将添加到该集合中</param>
+            <param name="operateResults">传入非空集合，处理结果将添加到该集合中</param>
+            <param name="generateType">1：票无忧收票组件  2：金蝶云扫一扫收票  3：发票无忧助手  4：进项发票下载</param>
+            <param name="strFormId">单据标识</param>
+            <param name="lngFid">单据内码</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetRedInfoTableNumber(Kingdee.BOS.Context,System.Collections.Generic.List{System.String})">
+            <summary>
+            获取发票对应的红字发票信息表
+            </summary>
+            <param name="ctx"></param>
+            <param name="infoTableNumbers"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetLastGTOpenInfo(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64},System.String)">
+            <summary>
+            获取发票开具发票对应的发票代码等
+            </summary>
+            <param name="ctx"></param>
+            <param name="sBillId"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetSourceGTOpenInfo(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64},System.String,System.String)">
+            <summary>
+            获取原发票开具发票对应的发票代码等
+            </summary>
+            <param name="ctx"></param>
+            <param name="sBillId"></param>
+            <param name="formId"></param>
+            <param name="redCheck">1：已红冲，0：未红冲，其他：不区分是否红冲状态</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.DeleteSourceOpenInfo(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64},System.String)">
+            <summary>
+            删除T_IV_GTINVOICESOURCEOPEN记录
+            </summary>
+            <param name="ctx"></param>
+            <param name="sBillId"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.SaveGTInvoiceOpenInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.GTOpenSourceInfo},System.Boolean)">
+            <summary>
+            保存发票号码、原发票代码
+            </summary>
+            <param name="ctx"></param>
+            <param name="OpenInfoDatas"></param>
+            <param name="isSource"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.ResendEmailElectronicInvoice(Kingdee.BOS.Context,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            重新发送电子发票
+            </summary>
+            <param name="ctx"></param>
+            <param name="token"></param>
+            <param name="encryptKey"></param>
+            <param name="serialNum"></param>
+            <param name="invoiceCode"></param>
+            <param name="invoiceNo"></param>
+            <param name="phoneNumber"></param>
+            <param name="email"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.CheckInvoices(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.Core.Object.IV.GoldenTax.CheckInvoicesInfoPara},System.Int32)">
+            <summary>
+            再次查验发票【关联单据的发票调用】
+            </summary>
+            <param name="ctx"></param>
+            <param name="invoicesToExamine"></param>
+            <param name="orgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.GetGTInvoiceDate(Kingdee.BOS.Context,System.String,System.String)">
+            <summary>
+            根据发票代码、发票号码获取金税开票单的开票日期
+            </summary>
+            <param name="ctx"></param>
+            <param name="invoiceCode"></param>
+            <param name="invoiceNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.BeginIVNetworkControl(Kingdee.BOS.Context,System.String,System.String,System.Collections.Generic.List{System.String},System.Collections.Generic.Dictionary{System.String,System.String},Kingdee.BOS.Core.DynamicForm.OperateResultCollection,System.Collections.Generic.List{Kingdee.BOS.Core.NetworkCtrl.NetworkCtrlResult}@)">
+            <summary>
+            开启网控
+            </summary>
+            <param name="ctx"></param>
+            <param name="formId">业务对象</param>
+            <param name="operationKey">操作key</param>
+            <param name="mutexOperationKeyList">互斥操作key列表</param>
+            <param name="billId_BillNo_Dic">单据id和单据编号字典</param>
+            <param name="operateResults">批量操作结果集合；每个节点代表一行对象的操作反馈</param>
+            <param name="networkControlResultList">网控结果信息列表</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.InsertIVNetControlData(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Core.NetworkCtrl.NetworkCtrlResult})">
+            <summary>
+            批量插入金税开票单生成网控数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="ivNetControlInfoDatas"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IGoldenTaxService.BatchDeleteIVNetControlData(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.BOS.Core.NetworkCtrl.NetworkCtrlResult})">
+            <summary>
+            批量删除金税开票单生成的网控数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="netControlCollection"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.IMatchAPService">
+            <summary>
+            收票单匹配应付接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IMatchAPService.UpdateMatchAPScheme(Kingdee.BOS.Context,System.String)">
+            <summary>
+            匹配应付方案保存：更新默认方案
+            </summary>
+            <param name="ctx"></param>
+            <param name="billNo"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IMatchAPService.GetSPDMaterialInfo(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32},System.Int32,System.Int32)">
+            <summary>
+            根据收票单ID，组织ID，供应商ID，获取收票单对应的物料
+            </summary>
+            <param name="ctx"></param>
+            <param name="SPDIdListToGeneratePurchaseIV"></param>
+            <param name="orgID"></param>
+            <param name="supplierID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IMatchAPService.UpdateMaterialMapping(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64},System.Collections.Generic.List{Kingdee.K3.FIN.IV.Common.Core.MatchAPCommon.UpdateMatTabResult}@)">
+            <summary>
+            物料对应表-自动更新对应表功能
+            </summary>
+            <param name="ctx"></param>
+            <param name="recInvIDList"></param>
+            <param name="updateResult"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IMatchAPService.UpdateMappingCrspIntegrity(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64})">
+            <summary>
+            更新物料对应表的上次更新时间和对应关系完成度
+            </summary>
+            <param name="ctx"></param>
+            <param name="MTIDList"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IMatchAPService.GeneratePayableNew(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32},System.String,System.Collections.Generic.List{System.String},Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            根据收票单ID，智能生成应付单新的处理逻辑
+            </summary>
+            <param name="ctx"></param>
+            <param name="SPDIdListToGeneratePayable"></param>
+            <param name="targetFormId"></param>
+            <param name="paraList"></param>
+            <param name="apList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IMatchAPService.GeneratePayableNewMethod(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32},System.String,Kingdee.K3.FIN.IV.Common.Core.UserSettingPara,Kingdee.BOS.Orm.DataEntity.DynamicObjectCollection)">
+            <summary>
+            根据收票单ID，智能生成应付单新的处理逻辑
+            </summary>
+            <param name="ctx"></param>
+            <param name="SPDIdListToGeneratePayable"></param>
+            <param name="targetFormId"></param>
+            <param name="userSettingPara"></param>
+            <param name="apList"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService">
+            <summary>
+            名称：集成苍穹税务云服务
+            作者：shengwang_yang
+            日期：2020-08-20
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.SubmitTaxCollectionTask(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntegrationTax.TaxCollectionParam,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            提交涉税数据采集任务
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="taskParam">任务参数</param>
+            <param name="operateResults">操作结果对象</param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.GetTaxCloudAccessToken(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntegrationTax.ConnectionParam,System.String,System.String)">
+            <summary>
+            获取苍穹税务云接口令牌
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="connParam">连接配置参数</param>
+            <param name="user">用户</param>
+            <param name="userType">用户类型</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.GetRedirestTaxCloudUrl(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntegrationTax.ConnectionParam,Kingdee.K3.FIN.IV.Common.Core.IntegrationTax.Model.RedirectRequest)">
+            <summary>
+            获取跳转苍穹税务云系统界面路径
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="connParam">连接配置参数</param>
+            <param name="request">请求参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.DoTestTaxCloudConnSetting(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntegrationTax.ConnectionParam)">
+            <summary>
+            测试连接配置信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="connParam">连接配置参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.GetTaxCloudConnSetting(Kingdee.BOS.Context)">
+            <summary>
+            获取连接配置信息
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.GetLastCollectionRecord(Kingdee.BOS.Context,System.Int64,System.Int32,System.Int32)">
+            <summary>
+            获取最近一次采集记录
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="acctBookId">账簿内码</param>
+            <param name="acctYear">会计年份</param>
+            <param name="acctPeriod">会计期间</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.GetAllBookInfo(Kingdee.BOS.Context,System.Int64,System.Int64)">
+            <summary>
+            获取账簿信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="acctSystemId">会计核算体系内码</param>
+            <param name="acctBookId">账簿内码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.GetCloseYearPeriodByAccountBook(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            根据账簿内码获取已结账的会计年期
+            </summary>
+            <param name="ctx"></param>
+            <param name="acctBookId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntegrationTax.ITaxItgService.GetSingleBookInfo(Kingdee.BOS.Context,System.Int64)">
+            <summary>
+            通过账簿ID获取单个账簿信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="acctBookId"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService">
+            <summary>
+            智能报税服务接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.SaveBaseInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.TaxReportBaseInfo})">
+            <summary>
+            保存基础信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="baseInfoList"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.DeleteBaseInfo(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.TaxReportBaseInfo)">
+            <summary>
+            删除基础信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="operateInfo"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.UnAuditBaseInfo(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.TaxReportBaseInfo})">
+            <summary>
+            反审核基础信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="operateInfoList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.QueryBaseInfo(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.BaseInfoQueryCondition)">
+            <summary>
+            查询基础信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.GetExistsPeriod(Kingdee.BOS.Context)">
+            <summary>
+            获取已存在申报记录的年月
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.QueryDeclareDetail(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.DeclareDetailQueryCondition)">
+            <summary>
+            查询报税明细信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="condition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.GetDeclareCountInfo(Kingdee.BOS.Context,System.Int32,System.Int32)">
+            <summary>
+            按年月获取申报统计信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="year"></param>
+            <param name="month"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.GetDeclareStatus(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int32})">
+            <summary>
+            获取申报状态信息
+            </summary>
+            <param name="ctx"></param>
+            <param name="fids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.GetTemplateList(Kingdee.BOS.Context)">
+            <summary>
+            获取模板列表
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.GetBaseInfoPara(Kingdee.BOS.Context)">
+            <summary>
+            获取基础信息头部的参数
+            </summary>
+            <param name="ctx"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.SaveBaseInfoPara(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.BaseInfoPara)">
+            <summary>
+            保存基础信息参数
+            </summary>
+            <param name="ctx"></param>
+            <param name="para"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.UpdateTaskInfo(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.UpdateTaskPara)">
+            <summary>
+            更新任务状态
+            </summary>
+            <param name="ctx"></param>
+            <param name="taskInfo"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.MatchRpaRobot(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.MatchRpaRobotEntryInfo})">
+            <summary>
+            匹配RPA机器人
+            </summary>
+            <param name="ctx"></param>
+            <param name="entryInfoList"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.SyncTaskExecuteInfo(Kingdee.BOS.Context)">
+            <summary>
+            同步RPA任务执行情况
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.GetTerminalList(Kingdee.BOS.Context,Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.RpaAuthorizationInfo,Kingdee.BOS.Core.DynamicForm.OperateResultCollection)">
+            <summary>
+            获取机器人终端列表
+            </summary>
+            <param name="ctx"></param>
+            <param name="authorizationInfo"></param>
+            <param name="operateResults"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.RpaLoginByApp(Kingdee.BOS.Context)">
+            <summary>
+            登录RPA平台(应用授权方式)
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.SubmitRobotTask(Kingdee.BOS.Context,System.Collections.Generic.List{Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.StartTaskInfo},Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.RpaAuthorizationInfo,Kingdee.K3.FIN.IV.Common.Core.IntelligentTaxReport.QueryTerminalListResultData)">
+            <summary>
+            创建机器人任务
+            </summary>
+            <param name="ctx"></param>
+            <param name="entryInfoList"></param>
+            <param name="authorizationInfo"></param>
+            <param name="selectedTerminal"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IntelligentTaxReport.ITaxReportService.IsEnableRobotMessage(Kingdee.BOS.Context)">
+            <summary>
+            判断是否启用了小K的消息
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.IPiaoZoneOnlineService">
+            <summary>
+            发票云在线购买激活服务接口
+            作者：rd_shengwang_yang  2021.07.06
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IPiaoZoneOnlineService.GetPiaoZoneBuyActiveUrl(Kingdee.BOS.Context)">
+            <summary>
+            获取发票云在线购买激活的地址
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IPiaoZoneOnlineService.SavePiaoZoneBuyActiveInfo(Kingdee.BOS.Context)">
+            <summary>
+            保存发票云在线购买激活的结果信息
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.IPiaoZoneOnlineService.UpdatePiaoZoneBuyActiveInfo(Kingdee.BOS.Context)">
+            <summary>
+            更新发票云在线购买激活的授权信息
+            </summary>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.ITaxManagementService">
+            <summary>
+            对接税务管理系统服务接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxManagementService.GetSchemeFilterString(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            根据方案ID获取过滤条件字符串
+            </summary>
+            <param name="ctx"></param>
+            <param name="schemeId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxManagementService.SetSchemeFilterString(Kingdee.BOS.Context,System.Int32,System.String)">
+            <summary>
+            根据方案ID更新过滤条件字符串
+            </summary>
+            <param name="ctx"></param>
+            <param name="schemeId"></param>
+            <param name="filterString"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.ITaxService">
+            <summary>
+            发票服务接口
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetSettleOrgsForF7(Kingdee.BOS.Context)">
+            <summary>
+            获取已经设置了纳税信息的结算组织ID，用于F7的过滤
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.UpdateUnitMappingTable(Kingdee.BOS.Context,System.Collections.Generic.Dictionary{System.String,System.String})">
+            <summary>
+            更新计量单位对应表
+            </summary>
+            <param name="ctx">上下文</param>
+            <param name="unitMappingInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetUnitMappingInfo(Kingdee.BOS.Context)">
+            <summary>
+            获取计量单位对应表数据
+            </summary>
+            <param name="ctx">上下文</param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetItemMappingInfo(Kingdee.BOS.Context,System.Collections.Generic.List{System.String},System.String,System.String)">
+            <summary>
+            获取物料或者费用项目的对应表数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="supplierName"></param>
+            <param name="settleOrgId"></param>
+            <param name="invoiceType"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetSupplierMappingInfo(Kingdee.BOS.Context,System.Collections.Generic.List{System.String},System.String)">
+            <summary>
+            获取供应商的对应数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="supplierName"></param>
+            <param name="settleOrgId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetBusinessInfo(Kingdee.BOS.Context,System.String)">
+            <summary>
+            根据FormID获取业务元数据
+            </summary>
+            <param name="ctx"></param>
+            <param name="sFormID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetBillNo(Kingdee.BOS.Context,Kingdee.BOS.Orm.DataEntity.DynamicObject[],System.String)">
+            <summary>
+            获取单据编号
+            </summary>
+            <param name="ctx"></param>
+            <param name="objs"></param>
+            <param name="sFormID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetMaterialBaseUnit(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            获取指定物料的基本单位ID
+            </summary>
+            <param name="ctx"></param>
+            <param name="materialID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetMaterialMasterID(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            获取指定物料的MasterID
+            </summary>
+            <param name="ctx"></param>
+            <param name="materialID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetMaterialName(Kingdee.BOS.Context,System.Int32,System.Int32)">
+            <summary>
+            获取指定物料的名称
+            </summary>
+            <param name="ctx"></param>
+            <param name="materialID"></param>
+            <param name="LCID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.ConvertToBaseUnit(Kingdee.BOS.Context,System.Int32,System.Decimal,System.Int32)">
+            <summary>
+            根据当前单位，当前单位数量，基本单位，计算得到基本单位数量
+            </summary>
+            <param name="ctx"></param>
+            <param name="curUnitID"></param>
+            <param name="curQty"></param>
+            <param name="baseUnitID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetTokenInfo(Kingdee.BOS.Context,System.Int32)">
+            <summary>
+            获取对应组织的FCLIENTID(appID)和FCLIENTSECRET(密钥)
+            </summary>
+            <param name="ctx"></param>
+            <param name="orgID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetJoinIdByIvId(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64},System.String)">
+            <summary>
+            获取开票核销对应的应收应付单内码
+            </summary>
+            <param name="ctx"></param>
+            <param name="ids"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ITaxService.GetJoinIdByIVEntryID(Kingdee.BOS.Context,System.Collections.Generic.List{System.Int64},System.String)">
+            <summary>
+            通过发票分录ID获取开票核销对应的应收应付单分录ID
+            </summary>
+            <param name="ctx"></param>
+            <param name="ids"></param>
+            <param name="formId"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Kingdee.K3.FIN.IV.Contracts.ServiceFactory">
+            <summary>
+            应用服务器服务组件创建工厂
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.Contracts.ServiceFactory._mapServer">
+            <summary>
+            服务接口-实现类 映射关系
+            </summary>
+        </member>
+        <member name="F:Kingdee.K3.FIN.IV.Contracts.ServiceFactory.noRegistered">
+            <summary>
+            是否已注册标识
+            </summary>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ServiceFactory.GetService``1(Kingdee.BOS.Context)">
+            <summary>
+            获取指定接口实现类实例
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="ctx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ServiceFactory.CloseService(System.Object)">
+            <summary>
+            销毁服务类实例
+            </summary>
+            <param name="service"></param>
+        </member>
+        <member name="M:Kingdee.K3.FIN.IV.Contracts.ServiceFactory.RegisterService">
+            <summary>
+            注册服务
+            </summary>
+        </member>
+    </members>
+</doc>
